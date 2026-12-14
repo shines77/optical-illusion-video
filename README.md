@@ -1,0 +1,62 @@
+# Optical Illusion Video
+
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+
+| 简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
+
+**让奔跑的狗在暂停时消失。** Optical Illusion Video 是一套供 AI Agent 使用的视错觉视频制作技能，支持运动显形、似动、旋转反转、透视、色彩和图案错觉。中英文技能版本均为 `1.0.0`。
+
+**[观看原版《奔跑的狗》 · 播放后试着暂停](skills/optical-illusion-video/examples/running-dog.mp4)**
+
+狗身上的彩色笔触随骨骼运动，背景笔触向左平移。两者的颜色、大小和密度分布接近。播放时，相邻笔触的共同运动勾勒出狗的轮廓。暂停后，运动线索消失。这是本项目复现该效果的方法。
+
+## 快速开始
+
+[简体中文 · optical-illusion-video](skills/optical-illusion-video/SKILL.md) · [English · optical-illusion-video-en](skills/optical-illusion-video-en/SKILL.md)
+
+选择一个语言包。可以直接让 Agent 读取对应的 `SKILL.md`，也可以把整个技能目录复制到宿主的技能目录，例如 Codex 的 `~/.codex/skills/`。保留其中的脚本、参考资料和示例。
+
+在支持技能的会话里输入下面的请求。
+
+```text
+$optical-illusion-video
+一句话要求：帮我制作一个宽高比 16:9，1080p，60帧/秒，时长15秒的 Mp4 视频，动画效果是一匹奔跑中的马。
+```
+
+也可以只发送技能名。Agent 会询问**动画效果和要求、视频规格、ImageGen 工具和模型**，展示参考片和可用选项，再确认作品名与版本。可指定 MCP、其他技能或选择不生图。要先审动作，可在请求中加上“先给我骨骼分镜，确认后再渲染”。
+
+## 从骨骼分镜到成片
+
+以奔马为例，v3 把笔触固定在各骨段的局部坐标里。v4 增加固定骨长、逆运动学和落蹄约束。下图直接取自渲染用的姿态函数。青绿和橙色分别表示近侧和远侧，白色表示主轴与尾巴。检查完分镜和整个动作周期后，再绑定纹理、试渲染并验证成片。
+
+[v3 骨骼与局部纹理](skills/optical-illusion-video/references/skeletal-animation.md) · [v4 骨骼分镜与落蹄约束](skills/optical-illusion-video/references/gallop-v4.md)
+
+![v4 骨骼分镜与落蹄约束](skills/optical-illusion-video/examples/vanishing-gallop-v4/rig-board.png)
+
+制作需要 Python 3.10+、NumPy、OpenCV、FFmpeg、ffprobe 和 libx264。在仓库根目录执行以下命令可只读检查依赖和下一版号。移除 `--check-only` 后，预检脚本会尝试安装缺失依赖。
+
+```sh
+python -B skills/optical-illusion-video/scripts/preflight.py --check-only
+python -B skills/optical-illusion-video/scripts/version.py vanishing-dog
+```
+
+## 输出和版本管理
+
+每个作品保存在 `output/{video_title}/`。素材、可重跑脚本、试片和诊断结果按 `v1`、`v2` 依次归档。下例展示本地输出结构，成片和历史资源不会随仓库分发。
+
+```text
+output/vanishing-dog/
+├── assets/v1/
+├── source/v1/
+├── analysis/v1/
+└── vanishing-dog-v1.mp4
+```
+
+## 项目仓库
+
+- `GitHub`：[https://github.com/shines77/optical-illusion-video](https://github.com/shines77/optical-illusion-video)
+- `Gitee` ：[https://gitee.com/shines77/optical-illusion-video](https://gitee.com/shines77/optical-illusion-video)
+
+## 开源协议
+
+本项目采用 [MIT 许可证](LICENSE)。作者为 [shines77](mailto:gz_shines@msn.com)。

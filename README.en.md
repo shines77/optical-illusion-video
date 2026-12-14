@@ -1,0 +1,62 @@
+# Optical Illusion Video
+
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+
+| [简体中文](README.md) | [繁體中文](README.zh-TW.md) | English | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
+
+**Watch a running dog disappear when you pause.** Optical Illusion Video is an AI agent skill for motion camouflage, apparent motion, rotation reversal, perspective, color and pattern illusions. Both language packs are at version `1.0.0`.
+
+**[Play the original running dog clip, then pause it](skills/optical-illusion-video-en/examples/running-dog.mp4)**
+
+In our reconstruction, colored strokes follow the dog's bones while the background moves left. Both layers have similar distributions of color, size and density. During playback, groups of strokes moving together reveal the dog. Pausing removes that cue.
+
+## Quick start
+
+[简体中文 · optical-illusion-video](skills/optical-illusion-video/SKILL.md) · [English · optical-illusion-video-en](skills/optical-illusion-video-en/SKILL.md)
+
+Choose one language pack. Ask your agent to read its `SKILL.md` directly or copy the entire skill directory into the host's skill folder, such as `~/.codex/skills/` for Codex. Keep the scripts, references and examples together.
+
+Try this request in a session that supports skills.
+
+```text
+$optical-illusion-video-en
+Make a 16:9, 1080p, 60 fps, 15-second MP4 video of a galloping horse.
+```
+
+Or invoke the skill by name alone. The agent asks about **the effect and action, video settings and image tools or models**, shows the reference and available options, then confirms the title and revision. You can specify MCP, another skill or no image generation. To review the motion first, add “Show me the skeleton storyboard and wait for approval before rendering.”
+
+## From rig to video
+
+In the horse example, v3 anchors strokes in each bone's local coordinates. V4 adds fixed lengths, inverse kinematics and hoof contact constraints. The board below uses the same pose function as the renderer. Cyan and orange mark the near and far sides. White traces the spine and tail. Review the poses and the complete cycle before binding textures, testing a short clip and verifying the full render.
+
+[V3 skeleton and local textures](skills/optical-illusion-video-en/references/skeletal-animation.md) · [V4 storyboard and hoof contact](skills/optical-illusion-video-en/references/gallop-v4.md)
+
+![V4 storyboard and hoof contact](skills/optical-illusion-video-en/examples/vanishing-gallop-v4/rig-board.png)
+
+Production requires Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe and libx264. From the repository root, check dependencies and the next available revision without writing files. Omit `--check-only` to let preflight attempt to install missing dependencies.
+
+```sh
+python -B skills/optical-illusion-video-en/scripts/preflight.py --check-only
+python -B skills/optical-illusion-video-en/scripts/version.py vanishing-dog
+```
+
+## Output and revisions
+
+Each project lives in `output/{video_title}/`. Assets, reproducible scripts, trials and diagnostics are grouped by revision, starting at `v1`. This example shows local output. Generated movies and production history stay outside the repository.
+
+```text
+output/vanishing-dog/
+├── assets/v1/
+├── source/v1/
+├── analysis/v1/
+└── vanishing-dog-v1.mp4
+```
+
+## Project repositories
+
+- `GitHub` [https://github.com/shines77/optical-illusion-video](https://github.com/shines77/optical-illusion-video)
+- `Gitee` [https://gitee.com/shines77/optical-illusion-video](https://gitee.com/shines77/optical-illusion-video)
+
+## License
+
+Released under the [MIT License](LICENSE) by [shines77](mailto:gz_shines@msn.com).
