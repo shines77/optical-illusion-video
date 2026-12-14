@@ -8,21 +8,34 @@
 
 ## 项目设定
 
-占位
+- `optical-illusion-video` 是通用视错觉视频制作技能，按用户提供的动画效果、视频规格和生图偏好制作与验收，采用 [MIT 许可证](LICENSE)。
+- 区分技能发布版本（如 `1.0.0`）和作品迭代编号（如 `v1`）。用户明确要求审核分镜时，等其确认再绑定纹理和渲染。
 
 ## 架构设计与项目目录
 
-- 占位
+- [中文技能](skills/optical-illusion-video/SKILL.md) 与 [纯英文技能](skills/optical-illusion-video-en/SKILL.md) 可独立使用。同步维护元数据、入口、脚本和示例，英文包内的说明和提示使用英文。
+- [原始样片](examples/) 保留原文件名。各技能的 `examples/` 只收录原版 `running-dog.mp4` 这一部视频，另附奔马脚本和分镜。
+- 制作文件归入 `output/{video_title}/`，按技能中的目录规范保留每版素材、脚本、诊断与成片，不提交本地输出。
 
 ## 项目命令
 
-- 占位
+在仓库根目录运行，英文包可替换技能目录。需要安装缺失依赖时去掉 `--check-only`，后续用预检返回的 Python 解释器。
+
+```powershell
+$s = 'skills/optical-illusion-video/scripts'
+python -B "$s/preflight.py" --check-only
+python -B "$s/version.py" vanishing-dog
+```
+
+- 预留版本、分析参考片、检查成片的命令见 [技能主流程](skills/optical-illusion-video/SKILL.md)。区分规格检查、逐帧分析与实际观看结果。
 
 ## 项目文档
 
 详细说明按需放入 `docs/`，此处保留索引和简短介绍。
 
-- 占位
+- [简体中文首页](README.md) 和 [英文首页](README.en.md) 随日常变更同步更新。其余十种语言在阶段性定稿时统一更新。每页保留标题下的徽章、语言栏和项目仓库链接，当前语言不加链接。
+- [局部纹理绑定](skills/optical-illusion-video/references/skeletal-animation.md) 与 [定长骨骼及接地检查](skills/optical-illusion-video/references/gallop-v4.md) 说明奔马示例和复现方法。
+- [原始需求](docs/project-prompt.md) 与 [提示词历史](docs/prompt-logs.md) 供按需追溯，历史名称和路径保持原样。
 
 ## 沟通规则
 
