@@ -533,3 +533,86 @@ ImageGen 默认提示已改为「Codex 默认使用 `gpt-image-2.6 或更高版�
 
 ## Me
 
+```text
+- README.md 中，关于 skill 的安装，保留原来的说明不便，在后面新加：
+
+```text
+请帮我安装 https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video 这个 skill 到当前仓库或空间。
+```
+如果是 `简体中文` 和 `繁体中文` 以外的语种，请改为 `optical-illusion-video-en` 这个 skill 名称。
+
+如果是 "简体中文" 语种，还要加上，如果无法访问 github，则使用 gitee(国内) 的地址安装：
+
+```text
+请帮我安装 https://gitee.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video 这个 skill 到当前仓库或空间。
+```
+
+- 根据项目目前的情况和历史记录，并且参照 `docs/project-prompt.md`，帮我反推出项目新版的提示词，一句话要求是：帮我制作一个宽高比 16:9，1080p，60帧/秒，时长15秒的 Mp4 视频，动画效果是一匹奔跑中的马。并按奔跑的马的第4版的最终经验（制作前面的视频也要用这个要求，帮我完善提示词），完成中英文两个版本的通用 skill。把总结的提示词保存到 `docs/reverse-prompt.md`。
+
+- 你分析的差距也基本是我看到的问题，那就针对你分析出来的差距，制作第2版奔跑的狗的视错觉视频吧，尽量让奔跑速度、四肢动作、尾巴摆动和杂色纹理的粗细、深浅都跟原版保持一致，视频规格和时长不变。先制作骨骼动画分镜图，确认后再制作视频，保留所有历史版本的资源和脚本。
+```
+
+## AI
+
+## 一、奔跑的狗 v2 骨骼分镜
+
+已根据原版视频重新调整步态、四肢轨迹、脊柱起伏和尾巴摆动。
+
+![奔跑的狗 v2 骨骼动画分镜](output/vanishing-dog/analysis/v2/rig-board.png)
+
+### 与原版、第一版对比
+
+从左到右分别为原版运动轮廓、v1 剪影、v2 剪影。
+
+![原版与两个版本的动作对比](output/vanishing-dog/analysis/v2/reference-comparison.png)
+
+| 对比项目 | v1 | v2 |
+|---|---:|---:|
+| 奔跑周期 | 3.00 秒 | 2.81 秒 |
+| 尾巴骨段 | 8 段 | 10 段 |
+| 整体轮廓重合度 | 69.12% | 79.66% |
+| 小腿区域重合度 | 55.39% | 63.19% |
+| 尾部区域重合度 | 36.10% | 77.59% |
+
+以上重合度基于原片运动差分轮廓与骨骼剪影的交并比。全部 900 个预定骨骼姿态均已通过检查。
+
+### 下一步的纹理调整方案
+
+- 笔触尺度较 v1 增加约 **29%**。
+- 降低中间调亮度，减少偏蓝色彩，适当增强对比度。
+- 参考原版重新调整背景滚动速度，避免脚掌着地时消失。
+- 保持 1920×1080、60 FPS、15 秒的规格。
+
+**有一项取舍需要说明**。原版每轮约 168.8 帧，15 秒约为 5.33 轮。本版优先匹配原版速度，因此整片首尾无法完全无缝循环。
+
+[制作资源](output/vanishing-dog/source/v2) · [骨骼检查报告](output/vanishing-dog/analysis/v2/rig-check.json) · [纹理分析数据](output/vanishing-dog/analysis/v2/texture-baseline.json)
+
+## 二、README 更新完成
+
+全部 12 种语言均已保留原有安装说明，并追加可直接复制的安装提示词。
+
+- 简体中文提供 GitHub 和 Gitee 两种安装地址。
+- 繁体中文使用中文技能地址。
+- 其余十种语言使用英文技能地址。
+
+[简体中文 README](README.md) · [英文 README](README.en.md)
+
+## 三、新版项目提示词与双语 Skill
+
+已完成 [docs/reverse-prompt.md](docs/reverse-prompt.md)，包含一句话要求、完整中文项目提示词和英文项目提示词。
+
+将奔马第四版的最终经验直接应用于首次制作，涵盖固定骨长、逆运动学、接地约束、骨骼分镜、局部纹理绑定和成片验收。
+
+同时更新了两套通用 Skill，新增参考纹理测量工具及分镜确认流程。
+
+- [中文版 Skill](skills/optical-illusion-video/SKILL.md)
+- [英文版 Skill](skills/optical-illusion-video-en/SKILL.md)
+
+已完成三个独立 Git 提交，未推送，历史制作资源和脚本全部保留。
+
+---
+
+**请确认奔狗 v2 的骨骼分镜及原速优先方案是否合适？** 确认后再进行纹理绑定和视频制作。
+
+## Me
+
