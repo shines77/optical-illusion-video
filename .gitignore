@@ -183,6 +183,14 @@ deploy/compose.env
 # Local full-resolution tour export (npm run video)
 /output
 
+# Keep only the original running dog video in the skill.
+/skills/optical-illusion-videos/**/*.[mM][pP]4
+/skills/optical-illusion-videos/**/*.[mM][oO][vV]
+/skills/optical-illusion-videos/**/*.[wW][eE][bB][mM]
+/skills/optical-illusion-videos/**/*.[mM][kK][vV]
+/skills/optical-illusion-videos/**/*.[aA][vV][iI]
+!/skills/optical-illusion-videos/examples/running-dog.mp4
+
 # Ship the self-contained offline build.
 !/dist/
 /dist/*
