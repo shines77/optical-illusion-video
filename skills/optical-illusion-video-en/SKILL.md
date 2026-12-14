@@ -1,0 +1,110 @@
+---
+name: optical-illusion-video-en
+description: >-
+  Design, render, verify and revise optical illusion videos from an animation brief, video specifications and image generation preferences. Use for English-language workflows involving motion camouflage, articulated animation with bone-bound textures, apparent motion, perspective, color or pattern illusions.
+metadata:
+  version: "1.0.0"
+  author: "shines77(gz_shines@msn.com)"
+  github: "https://github.com/shines77/optical-illusion-video"
+---
+
+# Optical illusion video
+
+Start with what viewers should perceive. Choose a technique, subject, visual style and delivery format that fit this request. Deliver a playable video when production is authorized.
+
+## Check and install dependencies first
+
+For analysis or production, locate Python 3.10 or later. If needed, use an available uv installation to run `uv python install 3.12` and `uv python find 3.12`. Otherwise use the system package manager to install a supported Python with venv. Planning discussions need no installations.
+
+Run [preflight.py](scripts/preflight.py) from the workspace root. Set `$skill` to the installed skill directory and `$python` to the interpreter you located. The commands use PowerShell. Use equivalent commands on other shells.
+
+```powershell
+$s = Join-Path $skill 'scripts'
+$envInfo = & $python -B "$s/preflight.py" | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$envInfo.python -or $envInfo.missing) { throw "Check preflight results" }
+$py = $envInfo.python
+```
+
+The default check attempts to supply missing NumPy, OpenCV, FFmpeg, ffprobe and H.264 encoding support. It reuses a working environment or creates a virtual environment in the user cache for Python packages. Use the returned `$py` throughout. Refresh PATH and check again if needed. Install any additional dependencies for the selected technique. If permissions, connectivity or authorization prevent installation, explain what is missing and complete independent work. Use `--check-only` for a read-only check. Environment setup does not confirm a revision.
+
+## Collect the brief and confirm the revision
+
+Read the request and conversation first. Discover image tools as described below. If the user invokes the skill without requirements, present these three items, include a clickable link to the original reference and wait for a reply. Before confirmation, do not create a project folder, images, scripts or renders.
+
+1. **Effect and animation.** What should viewers see? Ask about subject, action, illusion, visual style and pace. Invite reference images or videos and ask what to retain or improve.
+2. **Video settings.** Ask for aspect ratio, resolution, frame rate, duration, file format, loop and sound. Offer to suggest unspecified settings.
+3. **Image generation.** Will the project need generated assets? Show the host default first, then all other available tools and versions. Allow custom models, MCP, another skill or no generated assets.
+
+In the brief and when troubleshooting motion camouflage, link to the actual [original running dog](examples/running-dog.mp4). Explain that the animal appears during playback and dissolves into texture when paused. Invite the user to describe another illusion. Keep only this video in the skill. Save trials and finished videos in their own `output/{video_title}/` folders. Examples may include storyboards and scripts.
+
+When no requirements are supplied, end the reply with the exact example below, after all questions, reference links and available models. For an incomplete brief, ask only about missing items and optionally finish with the same example. Append nothing after it. These example settings and the horse do not establish defaults.
+
+```text
+One-line request: Make a 16:9, 1080p, 60 fps, 15-second MP4 video of a galloping horse.
+```
+
+After receiving the answers, derive a short `video_title` or reuse the existing project directory. Inspect its history without writing. Summarize the effect, settings, image tool choice, title and next revision. Ask whether to make this revision and wait for explicit confirmation. Update the summary if the user changes the plan. Silence does not grant approval.
+
+For a specific initial request, reuse stated details and carry forward unchanged settings. Only ask about gaps or conflicts that affect the result. Proceed directly if the user has already specified and requested the revision. Start new projects at v1. For existing projects use the next number above the highest revision. Explain conflicts before proceeding and preserve earlier work.
+
+## Discover image generation options
+
+Identify the host and present the following defaults even if the interface does not expose the model version. They describe the skill's preferences. Report actual calls using the information returned by the tool.
+
+| Host | Default wording |
+| --- | --- |
+| Codex | gpt-image-2.6 or later |
+| Antigravity | Nano Banana 3 or later |
+| Doubao or Doubao Work | SeeDream 5.0 Pro, SeeDream 5.5 or later |
+| Other or unknown | Discover available models and let the user choose |
+
+1. Check built-in tools, connectors, MCP, related skills and configured local models. Prefer tool descriptions, parameter enums or read-only provider listings. Never generate test images, send user assets or display secrets during discovery.
+2. List **all discoverable image models and versions** by entry point. Merge duplicates and explain limits. If only the default tool is available, state whether versions can be listed or selected. Show any detected version that differs from the default. Distinguish configured defaults from verified versions.
+3. Accept unlisted models, versions, MCP servers or skills. Verify availability, authorization and version selection. Explain any uncertainty and ask only for missing information. Do not substitute a model without permission. Use procedural rendering when images are unnecessary. Record the tool, known version, prompts and asset paths in the revision's source folder. Mark unavailable version details as unknown.
+
+## Plan the output
+
+Run [version.py](scripts/version.py) from the workspace root with a title using letters, numbers, underscores or hyphens.
+
+```powershell
+& $py -B "$s/version.py" "$title"
+```
+
+This only reports the next available revision. After confirmation set `$rev` to the approved revision, such as `v2`, and reserve it once. Reconfirm if the revision has changed.
+
+```powershell
+& $py -B "$s/version.py" "$title" --reserve "$rev"
+```
+
+Keep all generated files inside `output/{video_title}/`. Reservation creates the revision's source directory. Create the others as needed and use appropriate extensions.
+
+| Contents | Relative path |
+| --- | --- |
+| Finished video | `{video_title}-vN.mp4` |
+| Images, textures, models and audio | `assets/vN/` |
+| Reproducible scripts, settings, seeds and dependencies | `source/vN/` |
+| Trials, keyframes, diagnostics and checks | `analysis/vN/` |
+
+Preserve scripts and inputs per revision. Copy earlier scripts before editing. Record the source revision of any reused read-only asset. Keep templates and completed revisions intact. Resume interrupted work in its existing unfinished revision. Check for conflicts if a movie already exists.
+
+## Build the animation
+
+Write one sentence defining success, specifying what changes in the frames, what stays invariant and what the viewer should perceive. Measure reference timing, tonal range, scale and trajectories. Distinguish observations from inferred production techniques.
+
+- **Articulated motion and camouflage.** Read [skeletons and local textures](references/skeletal-animation.md). For fixed lengths, contact or grip, follow the [v4 inverse kinematics workflow](references/gallop-v4.md). Generate a [storyboard](examples/vanishing-gallop-v4/rig-board.png) from the actual pose function. Inspect it and test lengths, contacts, angles and the loop frame by frame. Fix the rig before binding persistent texture elements to each segment. For disappearance on pause, match foreground and background color, density, size, orientation distribution and sharpness. Relative motion reveals the subject. Single rigid bodies can use one transform.
+- **Apparent motion, aliasing and rotation reversal.** Compute the phase increment at the target frame rate. Account for rotational symmetry. Test normal playback and frame skipping. Avoid interpolation or frame rate conversions that alter the illusion.
+- **Perspective, size and occlusion.** Keep a fixed reference. Check world dimensions and projected sizes separately. Design occlusion and camera position around the target viewpoint. Keep comparison frames.
+- **Color, brightness and contrast.** Identify the identical patches, brightness values or spacings and their changing surroundings. Resample after decoding to catch color space, range and compression changes.
+- **Other effects.** Choose tests based on the intended perceptual mechanism. Generate external assets only as needed using the chosen tool. Check motion and composition, render a short trial, then the full video. Sample integer cycles without duplicating the endpoint. Confirm material trade-offs between timing and seamless looping.
+
+## Verify and deliver
+
+Use [verify.py](scripts/verify.py) with FFmpeg and ffprobe on PATH. Supply the expected dimensions, precise frame rate and duration. It checks stream dimensions, average frame rate, decoded frame count and duration, and fully decodes the video. Check the container, sound, loop seam and special constraints separately.
+
+```powershell
+& $py -B "$s/verify.py" "$movie" --size "${width}x${height}" --fps "$fps" --seconds "$seconds"
+```
+
+Test under the requested playback conditions. Compare several stills and consecutive frames for motion camouflage. For approximately translating backgrounds, run [analyze.py](scripts/analyze.py) with `--frame` and `--diagnostic` using OpenCV and NumPy. Compare textures in the same bone's local coordinates, excluding occlusion. Test other illusions against their own success criteria.
+
+Link the movie and revision directory. Summarize changes, actual settings and verification limits. State when evaluation used decoding and frame analysis alone. If the effect is weak, align adjacent frames of the original dog clip and compare subject motion, background speed and paused frames. Check seams and occlusion against the [v4 pose solver](examples/vanishing-gallop-v4/horse.py) and [renderer](examples/vanishing-gallop-v4/render.py). Give users specific things to look for and links for comparison.
