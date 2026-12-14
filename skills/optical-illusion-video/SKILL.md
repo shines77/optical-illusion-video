@@ -1,12 +1,12 @@
 ---
-name: optical-illusion-videos
+name: optical-illusion-video
 description: >-
   Design, render, verify and revise optical illusion videos from an animation brief, video specifications and image generation preferences. Use for motion camouflage, skeletal animation with bound textures, apparent motion, perspective, color and pattern illusions.
   按动画效果、视频规格和生图工具偏好制作与迭代视错觉视频，支持骨骼动画与纹理绑定、运动显形、似动、旋转反转、透视、色彩和图案错觉。
 metadata:
-  version: "v1.0.0"
+  version: "1.0.0"
   author: "shines77(gz_shines@msn.com)"
-  github: "https://github.com/shines77/optical-illusion-videos"
+  github: "https://github.com/shines77/optical-illusion-video"
 ---
 
 # 视错觉视频制作

@@ -95,7 +95,7 @@ def main():
         type=Path,
         default=Path.home()
         / ".cache"
-        / "optical-illusion-videos"
+        / "optical-illusion-video"
         / f"py{sys.version_info.major}{sys.version_info.minor}",
     )
     args = ap.parse_args()
