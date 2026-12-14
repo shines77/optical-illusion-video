@@ -19,7 +19,7 @@
 
 一、分析和准备
 先检查 Python 3.10+、NumPy、OpenCV、FFmpeg、ffprobe 和 libx264，缺什么先尝试补装并复检。复用可用环境，新增 Python 包优先放入隔离环境。记录解释器、复现命令和随机种子。
-参考 examples/GPT-6.3-Astra制作的视错觉视频，暂停视频，狗就消失了.mp4，也可用技能中的 examples/running-dog.mp4。对比暂停画面与连续帧。测量背景平移，按该位移对齐相邻帧并取绝对差，观察相对运动。用多轮重复姿态测量动作周期。比较相同主体显示尺寸下的笔触尺度、方向、密度、色彩和明暗。把从成片测得的现象与推测的制作手法分开说明。
+参考 `examples/GPT-6.3-Astra-running-dog.mp4`。对比暂停画面与连续帧。测量背景平移，按该位移对齐相邻帧并取绝对差，观察相对运动。用多轮重复姿态测量动作周期。比较相同主体显示尺寸下的笔触尺度、方向、密度、色彩和明暗。把从成片测得的现象与推测的制作手法分开说明。
 奔马示范采用侧视跟拍，1920×1080、60 fps、15 秒、900 帧、无声 H.264 MP4，5 个完整周期，每周期 180 帧。沿用奔马 v4 的深色底、红蓝金短笔触、种子 77 和每帧向左 14 像素的背景。已有示例时复用其调色板和密度。其他主体按参考重新测量。
 
 二、先做能驱动成片的骨骼分镜
@@ -49,7 +49,7 @@ One-line request: Make a 16:9, 1080p, 60 fps, 15-second MP4 video of a galloping
 
 The horse runs to the right in a tracked side view. Viewers should recognize its head, body, four legs, mane and tail in motion. On any paused frame they should see only colored strokes. Avoid outlines, shadows, labels and playback-state tricks.
 
-Check Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe and libx264. Install missing dependencies when possible, recheck them and record the interpreter, commands and seed. Study the original running dog in examples/ or the skill's examples/running-dog.mp4. Estimate background translation and align adjacent frames before differencing. Measure the stride across multiple repetitions. Compare stroke scale, orientation, density, color and tone at matched subject sizes. Separate observations from hypotheses about the original production.
+Check Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe and libx264. Install missing dependencies when possible, recheck them and record the interpreter, commands and seed. Study the original running dog in `examples/GPT-6.3-Astra-running-dog.mp4`. Estimate background translation and align adjacent frames before differencing. Measure the stride across multiple repetitions. Compare stroke scale, orientation, density, color and tone at matched subject sizes. Separate observations from hypotheses about the original production.
 
 Use the final horse v4 method from the first revision. For this example use 1920×1080, 60 fps, 900 frames, silent H.264 MP4, five 180-frame strides, seed 77, red, blue and gold strokes on a dark field and a background moving left 14 pixels per frame. Adapt these choices to other briefs.
 
