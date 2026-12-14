@@ -20,21 +20,36 @@ metadata:
 ```powershell
 $s = "skills/optical-illusion-videos/scripts"
 $ref = (Get-ChildItem -LiteralPath samples -Filter "*.mp4" | Select-Object -First 1).FullName
-python -B "$s/analyze.py" "$ref" --frame 180 --diagnostic output/reference-motion.png
+python -B "$s/analyze.py" "$ref" --frame 180 --diagnostic output/vanishing-gallop/analysis/reference-motion.png
 ```
 
 多份样片时明确指定目标路径。选择几个有后续帧的位置，对比原始静帧和运动差分图。脚本在上下边带寻找平移量，对齐背景后取灰度绝对差。原始狗样片在第 180、412 帧附近每帧向左平移约 9 像素，差分中狗的身体与四肢显现。遇到边带被遮挡、背景旋转或匹配分数低时，另选背景块或改用局部光流。差分图只用于诊断。
 
+## 对齐奔跑节奏
+
+背景速度和动物步频要分开测量。将连续帧按背景位移对齐后取绝对差，缩小并平滑差分图，在腿部区域减去时间均值，比较不同帧间隔下的归一化相关性。按前后腿伸展、着地、收拢的顺序确认完整周期，避免把左右腿交替误判成一轮。若帧率不同，按秒换算周期。
+
+狗样片的前后两段均在间隔 169 帧时出现完整步态复现，60 fps 下约 2.82 秒。第一版奔马的 48 帧周期使腿部摆速过快。要匹配样片，使用 `--stride 169 --cycles 5`，保持背景每帧移动 10 像素，重新插值姿态。另查落地阶段彩条是否与背景同向同速，必要时缩小腿部纹理的水平位移，保持马蹄轨迹连续。
+
 ## 复现奔马
 
 ```powershell
-$out = "output/vanishing-gallop.mp4"
+$out = "output/vanishing-gallop/vanishing-gallop-v1.mp4"
 python -B "$s/render.py" "$out" --seed 77 --stride 48 --cycles 18 --crf 16
 python -B "$s/check.py" "$out" --stride 48 --cycles 18
 ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,avg_frame_rate,nb_frames,duration "$out"
 ```
 
 渲染器需要未占用的输出路径。默认输出 1920×1080、60 fps、H.264、yuv420p 的无声 MP4。时长等于步幅帧数乘以周期数再除以帧率，示例共 864 帧、14.4 秒。改变 `--stride` 调整步频，改变 `--cycles` 调整周期数，检查时传入相同参数。当前背景每帧左移 10 像素，纹理周期宽度等于总帧数乘以 10，至少需要 196 帧以覆盖画面和边距。
+
+将两个版本的成片、分析图和渲染源码快照放在 `output/vanishing-gallop/`。第二版还调整了小腿宽度、后蹄轨迹和纹理位移。已有本地快照时，用下列命令复现，避免用第一版脚本只改步频来替代第二版。
+
+```powershell
+$root = "output/vanishing-gallop"
+$out = "$root/vanishing-gallop-v2-replay.mp4"
+python -B "$root/source/v2/render.py" "$out" --stride 169 --cycles 5
+python -B "$root/source/v2/check.py" "$out" --stride 169 --cycles 5
+```
 
 ## 迁移到其他主体
 
