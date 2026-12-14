@@ -1,65 +1,74 @@
 ---
 name: optical-illusion-videos
 description: >-
-  Analyze and create motion-defined optical illusion videos where a moving subject appears during playback and disappears into matching texture when paused. Includes a reproducible galloping horse example and encoded-video checks.
-  分析和制作“播放显形、暂停消失”的运动视错觉视频，适用于彩条或粒子纹理中的隐形主体、奔马动画复现与成片检查。
+  Design, render, verify and revise optical illusion videos from the user's animation brief and video specifications. Use for motion camouflage, apparent motion, ambiguous rotation, perspective, color, pattern and other visual illusions.
+  根据用户的动画效果要求和视频规格，设计、制作、验证并逐版改进视错觉视频。适用于运动显形、似动、旋转反转、透视、色彩、图案等视觉错觉。
 metadata:
   version: "v1.0.0"
   author: "shines77(gz_shines@msn.com)"
   github: "https://github.com/shines77/optical-illusion-videos"
 ---
 
-# 运动显形视错觉视频
+# 视错觉视频制作
 
-让观看者凭一组纹理的共同运动看见主体。单独取出任何一帧，主体和背景都应有相近的颜色、密度、方向分布和清晰度。视频本身无需检测播放器是否暂停。
+从观众应该看到的效果出发，选择合适的动画机制并交付可播放的视频。主体、视觉风格、错觉原理和视频规格由本次需求决定。
 
-## 分析样片
+## 收集需求与确认版本
 
-准备带 NumPy、OpenCV 的 Python 环境，以及支持 libx264 的 FFmpeg 和 ffprobe。以下命令从仓库根目录执行，独立安装时将脚本目录换成此技能的实际路径。缺少 Python 依赖时可在项目虚拟环境中运行 `python -m pip install numpy opencv-python-headless`。
+先读当前请求和已有对话。用户只调用技能、没有给出要求时，先发出下面两项提示，然后停下等待回答。此时不创建目录、不生成图片或脚本、不渲染。
 
-```powershell
-$s = "skills/optical-illusion-videos/scripts"
-$ref = (Get-ChildItem -LiteralPath samples -Filter "*.mp4" | Select-Object -First 1).FullName
-python -B "$s/analyze.py" "$ref" --frame 180 --diagnostic output/vanishing-gallop/analysis/reference-motion.png
-```
+1. **动画效果和要求**　想让观众看到什么？请描述主体、动作、视觉错觉、风格和节奏。可以附参考视频或图片，指出希望保留或改进的地方。
+2. **视频规格**　希望使用什么画幅或宽高比、分辨率、帧率、时长和文件格式？是否需要循环或声音？没有偏好的项可以交给我建议。
 
-多份样片时明确指定目标路径。选择几个有后续帧的位置，对比原始静帧和运动差分图。脚本在上下边带寻找平移量，对齐背景后取灰度绝对差。原始狗样片在第 180、412 帧附近每帧向左平移约 9 像素，差分中狗的身体与四肢显现。遇到边带被遮挡、背景旋转或匹配分数低时，另选背景块或改用局部光流。差分图只用于诊断。
+收到回答后，从效果描述提炼短标题 `video_title`，沿用同作品现有的目录名。只读检查历史，汇总效果、规格、标题和下一版号，明确问用户是否按这版制作。等待明确确认后再开始。若用户修改方案，更新摘要和待确认版本。无回复不视为同意。
 
-## 对齐奔跑节奏
+若用户一开始就给出具体需求，优先使用已明确的信息。只追问会改变结果的缺项或冲突，迭代时继承未变的参数。已明确指定并要求制作的版本可直接执行，避免重复确认。新作品从 v1 起，已有作品在最高编号上加一。目标版号冲突时先说明情况，不覆盖旧版。
 
-背景速度和动物步频要分开测量。将连续帧按背景位移对齐后取绝对差，缩小并平滑差分图，在腿部区域减去时间均值，比较不同帧间隔下的归一化相关性。按前后腿伸展、着地、收拢的顺序确认完整周期，避免把左右腿交替误判成一轮。若帧率不同，按秒换算周期。
+## 规划输出
 
-狗样片的前后两段均在间隔 169 帧时出现完整步态复现，60 fps 下约 2.82 秒。第一版奔马的 48 帧周期使腿部摆速过快。要匹配样片，使用 `--stride 169 --cycles 5`，保持背景每帧移动 10 像素，重新插值姿态。另查落地阶段彩条是否与背景同向同速，必要时缩小腿部纹理的水平位移，保持马蹄轨迹连续。
-
-## 复现奔马
+在工作区根目录运行 [version.py](scripts/version.py)。`$s` 是此技能的 scripts 目录，`$title` 是作品目录名，支持中英文、数字、连字符和下划线。
 
 ```powershell
-$out = "output/vanishing-gallop/vanishing-gallop-v1.mp4"
-python -B "$s/render.py" "$out" --seed 77 --stride 48 --cycles 18 --crf 16
-python -B "$s/check.py" "$out" --stride 48 --cycles 18
-ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,avg_frame_rate,nb_frames,duration "$out"
+python -B "$s/version.py" "$title"
 ```
 
-渲染器需要未占用的输出路径。默认输出 1920×1080、60 fps、H.264、yuv420p 的无声 MP4。时长等于步幅帧数乘以周期数再除以帧率，示例共 864 帧、14.4 秒。改变 `--stride` 调整步频，改变 `--cycles` 调整周期数，检查时传入相同参数。当前背景每帧左移 10 像素，纹理周期宽度等于总帧数乘以 10，至少需要 196 帧以覆盖画面和边距。
-
-将两个版本的成片、分析图和渲染源码快照放在 `output/vanishing-gallop/`。第二版还调整了小腿宽度、后蹄轨迹和纹理位移。已有本地快照时，用下列命令复现，避免用第一版脚本只改步频来替代第二版。
+上面的命令只查看下一版。版本确定后，将 `$rev` 设为已确定的值（例如 `v2`），再执行一次预留。若期间版号变化，重新确认，不自动跳号。
 
 ```powershell
-$root = "output/vanishing-gallop"
-$out = "$root/vanishing-gallop-v2-replay.mp4"
-python -B "$root/source/v2/render.py" "$out" --stride 169 --cycles 5
-python -B "$root/source/v2/check.py" "$out" --stride 169 --cycles 5
+python -B "$s/version.py" "$title" --reserve "$rev"
 ```
 
-## 迁移到其他主体
+每部作品的所有生成文件都保存在 `output/{video_title}/` 内。预留命令只创建本版源码目录，其他目录按需创建。按以下路径归档，扩展名由实际格式决定。
 
-1. 先检查一个动作周期的剪影，确保特征部位清楚、关节相连、接地位置稳定。奔马示例在 [horse.py](scripts/horse.py) 中用 16 组关键姿态做周期插值，左右腿错相，鬃尾延迟摆动。渲染一轮时取相位区间 `[0, 1)`，避免重复末帧。
-2. 在工作副本中替换 `gallop(phase)`。返回二维 uint8 区域图与各区域的位移。0 是背景，1 是躯干，2 到 5 是四肢。躯干使用水平位移和逐列竖直位移，四肢使用二维跟踪中心。更换部位数或画幅时同步修改 [render.py](scripts/render.py) 中的粒子场数量、覆盖范围与位置计算。若用外部剪影，只取形状和动作，不把其原色混入画面。
-3. 各区域使用同一套彩条参数，给每个区域独立生成可连续跟踪的粒子。按中心点决定整根彩条是否出现，按相同颜色顺序跨区域绘制，最后统一柔化。逐帧重随机会破坏运动连续性，沿轮廓裁断彩条会泄露边界。
-4. 播放时轮廓弱，先调大主体和背景的相对位移，检查肢体纹理是否跟随关节。暂停仍露形，检查区域间色差、遮罩切口、压缩模糊和粒子覆盖缺口。对最终转码文件重复检查。
+| 内容 | 相对作品目录的路径 |
+| --- | --- |
+| 正片 | `{video_title}-vN.mp4` |
+| 图片、纹理、模型、音频等素材 | `assets/vN/` |
+| 可重跑脚本、参数、随机种子和依赖说明 | `source/vN/` |
+| 试片、关键帧、诊断图、验证记录 | `analysis/vN/` |
 
-## 验收
+每版都保留自己的制作脚本和输入。复制旧版再改，复用只读素材时记录来源版本。不要直接改技能模板或旧版来制作新片。调整已有作品时保留原目录和历史链接。仅在当前未完成版本内续做中断任务。若输出路径已有成片，先检查冲突。
 
-- 用 [analyze.py](scripts/analyze.py) 检查多组相邻帧。原帧应只有杂乱纹理，对齐背景后应能恢复运动主体。检查首尾衔接，避免全屏跳动。
-- [check.py](scripts/check.py) 专用于随附的奔马渲染器。它逐帧解码，在半分辨率下补偿背景位移，比较马内外灰度变化、亮度、对比度和细节，并计算差分区域与目标剪影的交并比（IoU）。默认样例的运动变化均值约为 47 和 1.6，亮度差约 0.63，平均 IoU 约 0.85。数值用于同配置回归，不是通用感知阈值。改主体或速度时同时调整参考遮罩、补偿量和阈值。
-- 按目标帧率播放并随机暂停，检查细肢、头部和尾部。若仅完成数值和抽帧检查，说明验证范围。交付时提供成片路径、时长、规格和简明原理。
+## 从效果到动画
+
+先用一句话写下验收条件，区分画面中真实变化的量、应保持不变的量和预期知觉。参考视频可用于测量周期、色阶、空间比例和轨迹。区分可测现象与推测的制作方法。
+
+- **运动显形、暂停消失**　前景和背景共享颜色、密度、尺寸、方向分布和清晰度。让运动成为识别线索。粒子初始化一次，保持身份，按中心点选择整颗粒子，避免遮罩切出轮廓。细长肢体用分节骨骼，各段在局部坐标中保存粒子位置、方向和颜色，随骨段旋转和平移。处理遮挡和关节接缝，留意落地时与背景同速导致的局部隐形。
+- **似动、旋转反转、相位错觉**　以目标帧率计算每帧相位变化。重复图案的对称阶数会影响表观方向。先短测正常播放和抽帧后的效果，避免补帧或帧率转换改变结果。
+- **透视、大小与深度错觉**　固定参照物及相机参数，分别核对世界尺寸和投影尺寸。按目标设计遮挡与视角，保留能验证几何关系的对照帧。
+- **色彩、明暗与图案错觉**　明确需要相同的色块、亮度或间距，改变周围环境。解码后重新采样目标区域，排查色域转换、色度抽样与压缩带来的偏差。
+- 其他效果按实际机制制定测试。仅在需要时生成外部素材，遵守用户指定的来源、工具或模型。先检查动作和构图，再制作短试片，最后渲染完整版本。循环片按整数周期采样，不复制终点帧。若时长与节奏冲突，保留用户指定的优先项，重大取舍先确认。
+
+## 验收与交付
+
+用 [verify.py](scripts/verify.py) 和 PATH 中的 FFmpeg、ffprobe 检查成片。传入实际文件路径、约定的宽高、精确帧率和秒数。工具检查视频流尺寸、平均帧率、解码帧数和时长，并完整解码。另行核对封装、音频、循环接缝和用户的特殊约束。
+
+```powershell
+python -B "$s/verify.py" "$movie" --size "${width}x${height}" --fps "$fps" --seconds "$seconds"
+```
+
+按目标播放条件核对错觉。运动显形类比较多处静帧与连续帧。背景近似平移时可用 [analyze.py](scripts/analyze.py) 的 `--frame` 和 `--diagnostic` 生成对齐差分图，需要 OpenCV 和 NumPy。关节纹理稳定性要在同一骨段的局部坐标中比较，排除遮挡。其他错觉按各自验收条件验证。
+
+交付成片和版本目录链接，概述版本变化、实际规格与验证边界。若只做了解码和抽帧分析，不声称已完成主观观看验证。
+
+需要查看历史彩条算法时，可读 [早期运动显形示例](examples/vanishing-gallop-v1/render.py)。该示例使用整腿平移，参数仅适用于原示例。新作品按用户的主体和目标重建。
