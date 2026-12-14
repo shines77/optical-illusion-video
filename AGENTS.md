@@ -36,6 +36,7 @@ python -B "$s/version.py" vanishing-dog
 - [简体中文首页](README.md) 和 [英文首页](README.en.md) 随日常变更同步更新。其余十种语言在阶段性定稿时统一更新。每页保留标题下的徽章、语言栏和项目仓库链接，当前语言不加链接。
 - [局部纹理绑定](skills/optical-illusion-video/references/skeletal-animation.md) 与 [定长骨骼及接地检查](skills/optical-illusion-video/references/gallop-v4.md) 说明奔马示例和复现方法。
 - [原始需求](docs/project-prompt.md) 与 [提示词历史](docs/prompt-logs.md) 供按需追溯，历史名称和路径保持原样。
+- [新版项目提示词](docs/reverse-prompt.md) 提供可直接复用的中英文要求，将奔马第四版经验用于首次制作。
 
 ## 沟通规则
 
