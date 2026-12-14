@@ -1,4 +1,4 @@
 interface:
   display_name: "Optical Illusion Videos"
-  short_description: "按动画效果和视频规格制作视错觉视频，逐版保存素材、脚本与成片"
-  default_prompt: "使用 $optical-illusion-videos 帮我制作一段视错觉视频。"
+  short_description: "选择动画效果、视频规格与生图模型，参考原版奔跑的狗和骨骼分镜制作视错觉视频"
+  default_prompt: "使用 $optical-illusion-videos 制作视错觉视频，请先检查依赖，展示原版奔跑的狗参考视频，询问动画效果、视频规格和生图工具，并在确认版本后制作。"

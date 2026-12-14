@@ -1,8 +1,8 @@
 ---
 name: optical-illusion-videos
 description: >-
-  Design, render, verify and revise optical illusion videos from the user's animation brief and video specifications. Use for motion camouflage, apparent motion, ambiguous rotation, perspective, color, pattern and other visual illusions.
-  根据用户的动画效果要求和视频规格，设计、制作、验证并逐版改进视错觉视频。适用于运动显形、似动、旋转反转、透视、色彩、图案等视觉错觉。
+  Design, render, verify and revise optical illusion videos from an animation brief, video specifications and image generation preferences. Use for motion camouflage, skeletal animation with bound textures, apparent motion, perspective, color and pattern illusions.
+  按动画效果、视频规格和生图工具偏好制作与迭代视错觉视频，支持骨骼动画与纹理绑定、运动显形、似动、旋转反转、透视、色彩和图案错觉。
 metadata:
   version: "v1.0.0"
   author: "shines77(gz_shines@msn.com)"
@@ -13,29 +13,62 @@ metadata:
 
 从观众应该看到的效果出发，选择合适的动画机制并交付可播放的视频。主体、视觉风格、错觉原理和视频规格由本次需求决定。
 
+## 先检查并补齐依赖
+
+制作或分析视频时，先检查 Python 3.10+。若没有合适的解释器，优先用现有的 uv 执行 `uv python install 3.12` 并用 `uv python find 3.12` 取得路径。没有 uv 时用当前系统可用的包管理器安装受支持的 Python 和 venv。仅讨论方案时无需安装。
+
+从工作区根目录运行 [preflight.py](scripts/preflight.py)。`$skill` 为本技能实际安装目录，`$python` 为上一步找到的 Python 可执行文件路径。下面是 PowerShell 写法，其他终端使用等效命令。
+
+```powershell
+$s = Join-Path $skill 'scripts'
+$envInfo = & $python -B "$s/preflight.py" | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$envInfo.python -or $envInfo.missing) { throw "请检查预检结果" }
+$py = $envInfo.python
+```
+
+默认检查并补装 NumPy、OpenCV、FFmpeg、ffprobe 及 H.264 编码支持。优先复用可用环境，Python 缺包时使用用户缓存下的独立虚拟环境，后续统一使用返回的 `$py`。若安装后可执行文件未加入 PATH，更新当前会话 PATH 再复检。按所选方案检查额外依赖，缺什么先补什么。权限、网络或授权受阻时，说明具体缺项并先完成不依赖它的工作。使用 `--check-only` 可只读诊断。环境准备不代表作品或版本已获确认。
+
 ## 收集需求与确认版本
 
-先读当前请求和已有对话。用户只调用技能、没有给出要求时，先发出下面两项提示，然后停下等待回答。此时不创建目录、不生成图片或脚本、不渲染。
+先读当前请求和已有对话，按下节检测生图工具。用户只调用技能、没有给出要求时，向用户展示以下三项，附上可点击的原始参考视频，然后停下等待回答。确认前不创建作品目录、不生成图片或脚本、不渲染。
 
 1. **动画效果和要求**　想让观众看到什么？请描述主体、动作、视觉错觉、风格和节奏。可以附参考视频或图片，指出希望保留或改进的地方。
 2. **视频规格**　希望使用什么画幅或宽高比、分辨率、帧率、时长和文件格式？是否需要循环或声音？没有偏好的项可以交给我建议。
+3. **ImageGen 生图工具和模型**　需要生成图片素材吗？请从下方检测到的工具和版本中选择，也可自定义模型、指定 MCP 或相关 Skill，或选择不生图。此处实际列出平台默认建议、可用清单和版本未公开的工具。
 
-收到回答后，从效果描述提炼短标题 `video_title`，沿用同作品现有的目录名。只读检查历史，汇总效果、规格、标题和下一版号，明确问用户是否按这版制作。等待明确确认后再开始。若用户修改方案，更新摘要和待确认版本。无回复不视为同意。
+在提示和运动显形排错时，给用户提供 [原版《奔跑的狗》](examples/running-dog.mp4) 和 [第三版奔马](examples/vanishing-gallop-v3/vanishing-gallop-v3.mp4) 的实际路径链接。可说明“播放时能看见动物，暂停时只剩纹理。可以指出想复现的细节，也可以提出其他错觉。” 对照原片能分析视觉效果，第三版示例提供可运行的实现。
+
+收到回答后，从效果描述提炼短标题 `video_title`，沿用同作品现有的目录名。只读检查历史，汇总效果、规格、生图选择、标题和下一版号，明确问用户是否按这版制作。等待明确确认后再开始。若用户修改方案，更新摘要和待确认版本。无回复不视为同意。
 
 若用户一开始就给出具体需求，优先使用已明确的信息。只追问会改变结果的缺项或冲突，迭代时继承未变的参数。已明确指定并要求制作的版本可直接执行，避免重复确认。新作品从 v1 起，已有作品在最高编号上加一。目标版号冲突时先说明情况，不覆盖旧版。
+
+## 检测和展示 ImageGen 选项
+
+以下是用户指定的默认偏好。先识别当前宿主，展示对应建议和本次会话的实测清单。建议与当前可调用性分列说明。
+
+| 宿主 | 默认建议 |
+| --- | --- |
+| Codex | gpt-image-2.6 或后续版本 |
+| Antigravity | Nano Banana 3 或后续版本 |
+| 豆包、豆包工作 | SeeDream 5.0 Pro、SeeDream 5.5 或后续版本 |
+| 其他或无法识别 | 根据实际可调用的工具列出候选，由用户选择 |
+
+1. 检查会话内置生图工具、可用连接器、MCP、相关 Skill 及已配置的本地模型。优先读取工具说明、参数枚举和提供方的只读模型列表。查询能力时不试生成、不发送用户素材、不展示密钥。
+2. 对所有宿主列出当前能发现的**全部可用生图模型和版本**，包括非默认选项。按调用入口列出模型名、版本和必要限制，合并重复项。仅能确认工具存在时写“工具可用，版本未公开”，不推断版本或假称支持切换。默认建议未检出时明确标注。无枚举接口时说明清单边界。
+3. 始终允许用户填写清单之外的模型、版本、MCP 或 Skill。先核实入口、权限和版本参数。指定版本无法验证时说明限制，缺少必要信息才追问。不可擅自改用别的模型。若无需图片，可直接进行程序化渲染。把实际使用的入口、已知版本、提示词和素材路径记入当版源码目录；未公开版本如实记录。
 
 ## 规划输出
 
 在工作区根目录运行 [version.py](scripts/version.py)。`$s` 是此技能的 scripts 目录，`$title` 是作品目录名，支持中英文、数字、连字符和下划线。
 
 ```powershell
-python -B "$s/version.py" "$title"
+& $py -B "$s/version.py" "$title"
 ```
 
 上面的命令只查看下一版。版本确定后，将 `$rev` 设为已确定的值（例如 `v2`），再执行一次预留。若期间版号变化，重新确认，不自动跳号。
 
 ```powershell
-python -B "$s/version.py" "$title" --reserve "$rev"
+& $py -B "$s/version.py" "$title" --reserve "$rev"
 ```
 
 每部作品的所有生成文件都保存在 `output/{video_title}/` 内。预留命令只创建本版源码目录，其他目录按需创建。按以下路径归档，扩展名由实际格式决定。
@@ -53,7 +86,7 @@ python -B "$s/version.py" "$title" --reserve "$rev"
 
 先用一句话写下验收条件，区分画面中真实变化的量、应保持不变的量和预期知觉。参考视频可用于测量周期、色阶、空间比例和轨迹。区分可测现象与推测的制作方法。
 
-- **运动显形、暂停消失**　前景和背景共享颜色、密度、尺寸、方向分布和清晰度。让运动成为识别线索。粒子初始化一次，保持身份，按中心点选择整颗粒子，避免遮罩切出轮廓。细长肢体用分节骨骼，各段在局部坐标中保存粒子位置、方向和颜色，随骨段旋转和平移。处理遮挡和关节接缝，留意落地时与背景同速导致的局部隐形。
+- **骨骼动画和运动显形**　有关节或分段运动时，先读 [骨骼分镜与局部纹理绑定](references/skeletal-animation.md)。从实际关节轨迹生成分镜并检查接地、骨长和遮挡，再把固定身份的纹理绑定到各骨段。可参考 [第三版分镜](examples/vanishing-gallop-v3/rig-board.png)。暂停消失类需让前景和背景共享颜色、密度、尺寸、方向分布和清晰度，用相对运动显形。简单刚体无需拆成多段。
 - **似动、旋转反转、相位错觉**　以目标帧率计算每帧相位变化。重复图案的对称阶数会影响表观方向。先短测正常播放和抽帧后的效果，避免补帧或帧率转换改变结果。
 - **透视、大小与深度错觉**　固定参照物及相机参数，分别核对世界尺寸和投影尺寸。按目标设计遮挡与视角，保留能验证几何关系的对照帧。
 - **色彩、明暗与图案错觉**　明确需要相同的色块、亮度或间距，改变周围环境。解码后重新采样目标区域，排查色域转换、色度抽样与压缩带来的偏差。
@@ -64,11 +97,11 @@ python -B "$s/version.py" "$title" --reserve "$rev"
 用 [verify.py](scripts/verify.py) 和 PATH 中的 FFmpeg、ffprobe 检查成片。传入实际文件路径、约定的宽高、精确帧率和秒数。工具检查视频流尺寸、平均帧率、解码帧数和时长，并完整解码。另行核对封装、音频、循环接缝和用户的特殊约束。
 
 ```powershell
-python -B "$s/verify.py" "$movie" --size "${width}x${height}" --fps "$fps" --seconds "$seconds"
+& $py -B "$s/verify.py" "$movie" --size "${width}x${height}" --fps "$fps" --seconds "$seconds"
 ```
 
 按目标播放条件核对错觉。运动显形类比较多处静帧与连续帧。背景近似平移时可用 [analyze.py](scripts/analyze.py) 的 `--frame` 和 `--diagnostic` 生成对齐差分图，需要 OpenCV 和 NumPy。关节纹理稳定性要在同一骨段的局部坐标中比较，排除遮挡。其他错觉按各自验收条件验证。
 
 交付成片和版本目录链接，概述版本变化、实际规格与验证边界。若只做了解码和抽帧分析，不声称已完成主观观看验证。
 
-需要查看历史彩条算法时，可读 [早期运动显形示例](examples/vanishing-gallop-v1/render.py)。该示例使用整腿平移，参数仅适用于原示例。新作品按用户的主体和目标重建。
+运动显形效果不理想时，Agent 可自行对齐原版狗视频的相邻帧，比较主体运动、背景速度与暂停画面。再检查 [第三版渲染器](examples/vanishing-gallop-v3/render.py) 和本版脚本的纹理投影、关节接缝与遮挡处理。需要主观反馈时提供对照链接和具体观察点。
