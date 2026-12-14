@@ -16,6 +16,12 @@ In our reconstruction, colored strokes follow the dog's bones while the backgrou
 
 Choose one language pack. Ask your agent to read its `SKILL.md` directly or copy the entire skill directory into the host's skill folder, such as `~/.codex/skills/` for Codex. Keep the scripts, references and examples together.
 
+You can also ask your agent to install the skill.
+
+```text
+Please install the skill at https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video-en in the current repository or workspace.
+```
+
 Try this request in a session that supports skills.
 
 ```text

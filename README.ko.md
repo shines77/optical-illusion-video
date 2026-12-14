@@ -16,6 +16,12 @@
 
 언어 팩을 하나 선택하세요. 에이전트에게 해당 `SKILL.md`를 읽도록 요청하거나 스킬 폴더 전체를 앱의 스킬 디렉터리에 복사하세요. Codex에서는 `~/.codex/skills/`를 사용합니다. 스크립트와 참고 자료, 예제를 함께 보관하세요.
 
+에이전트에게 설치를 요청할 수도 있습니다.
+
+```text
+https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video-en 에 있는 스킬을 현재 저장소 또는 작업 공간에 설치해 주세요.
+```
+
 스킬을 지원하는 세션에서 다음과 같이 요청해 보세요.
 
 ```text

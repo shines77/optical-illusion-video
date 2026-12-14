@@ -16,6 +16,12 @@ Trong bản mô phỏng, các nét màu di chuyển theo bộ xương của chó
 
 Chọn một gói ngôn ngữ. Yêu cầu tác nhân đọc tệp `SKILL.md` tương ứng hoặc sao chép toàn bộ thư mục kỹ năng vào nơi lưu kỹ năng của ứng dụng, chẳng hạn `~/.codex/skills/` trên Codex. Giữ nguyên các tập lệnh, tài liệu tham khảo và ví dụ.
 
+Bạn cũng có thể yêu cầu tác nhân cài đặt kỹ năng.
+
+```text
+Hãy cài đặt kỹ năng tại https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video-en vào kho mã hoặc không gian làm việc hiện tại.
+```
+
 Thử yêu cầu sau trong một phiên hỗ trợ kỹ năng.
 
 ```text

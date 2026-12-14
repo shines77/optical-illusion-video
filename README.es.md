@@ -16,6 +16,12 @@ En nuestra recreación, los trazos de colores siguen los huesos del perro mientr
 
 Elige una edición. Pide al agente que lea su `SKILL.md` o copia la carpeta completa en el directorio de habilidades de la aplicación, por ejemplo `~/.codex/skills/` en Codex. Conserva los scripts, las referencias y los ejemplos.
 
+También puedes pedir al agente que instale la habilidad.
+
+```text
+Instala la habilidad de https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video-en en el repositorio o espacio de trabajo actual.
+```
+
 Prueba esta petición en una sesión compatible.
 
 ```text

@@ -16,6 +16,12 @@
 
 言語を一つ選び、エージェントに該当する `SKILL.md` を読ませるか、スキルのフォルダー全体をアプリのスキル用ディレクトリにコピーします。Codex の場合は `~/.codex/skills/` です。スクリプト、参考資料、サンプルも一緒に配置してください。
 
+エージェントにインストールを依頼することもできます。
+
+```text
+https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video-en のスキルを現在のリポジトリまたはワークスペースにインストールしてください。
+```
+
 スキルが使えるセッションで次のように依頼します。
 
 ```text

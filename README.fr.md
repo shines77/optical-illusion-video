@@ -16,6 +16,12 @@ Dans notre reconstitution, les traits colorés du chien suivent son squelette ta
 
 Choisissez une édition. Demandez à votre agent de lire son fichier `SKILL.md` ou copiez le dossier complet dans le répertoire des compétences, par exemple `~/.codex/skills/` pour Codex. Conservez les scripts, références et exemples.
 
+Vous pouvez aussi demander à votre agent d’installer la compétence.
+
+```text
+Installe la compétence disponible à l’adresse https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video-en dans le dépôt ou l’espace de travail actuel.
+```
+
 Essayez cette demande dans une session compatible.
 
 ```text

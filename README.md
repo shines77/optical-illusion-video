@@ -16,6 +16,18 @@
 
 选择一个语言包。可以直接让 Agent 读取对应的 `SKILL.md`，也可以把整个技能目录复制到宿主的技能目录，例如 Codex 的 `~/.codex/skills/`。保留其中的脚本、参考资料和示例。
 
+也可以直接请 Agent 安装。
+
+```text
+请帮我安装 https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video 这个 skill 到当前仓库或空间。
+```
+
+如果无法访问 GitHub，请使用 Gitee（国内）地址安装。
+
+```text
+请帮我安装 https://gitee.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video 这个 skill 到当前仓库或空间。
+```
+
 在支持技能的会话里输入下面的请求。
 
 ```text

@@ -16,6 +16,12 @@ In unserer Umsetzung folgen farbige Striche den Knochen des Hundes, während sic
 
 Wähle ein Sprachpaket. Lass den Agenten die zugehörige `SKILL.md` lesen oder kopiere den gesamten Skill-Ordner in das Skill-Verzeichnis der Anwendung, bei Codex etwa nach `~/.codex/skills/`. Behalte Skripte, Referenzen und Beispiele zusammen.
 
+Du kannst auch den Agenten mit der Installation beauftragen.
+
+```text
+Bitte installiere den Skill von https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video-en im aktuellen Repository oder Arbeitsbereich.
+```
+
 Probiere in einer Sitzung mit Skill-Unterstützung diese Anfrage aus.
 
 ```text

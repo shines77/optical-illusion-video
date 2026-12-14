@@ -16,6 +16,12 @@
 
 選擇一個語言套件。可讓代理直接讀取對應的 `SKILL.md`，或將整個技能目錄複製到平台的技能資料夾，例如 Codex 的 `~/.codex/skills/`。請保留腳本、參考資料與範例。
 
+也可以直接請 Agent 安裝。
+
+```text
+請幫我安裝 https://github.com/shines77/optical-illusion-video/tree/master/skills/optical-illusion-video 這個 skill 到目前的儲存庫或工作區。
+```
+
 在支援技能的對話中輸入以下要求。
 
 ```text
