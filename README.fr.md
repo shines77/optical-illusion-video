@@ -6,7 +6,7 @@
 
 **Le chien court, puis disparaît dès que vous mettez la vidéo en pause.** Optical Illusion Video est une compétence pour agents IA qui permet de créer des illusions de mouvement, de rotation inversée, de perspective, de couleur et de motif. Les deux éditions sont en version `1.0.0`.
 
-**[Lancer la vidéo originale du chien, puis la mettre en pause](skills/optical-illusion-video-en/examples/running-dog.mp4)**
+**[Lancer la vidéo originale du chien, puis la mettre en pause](examples/GPT-6.3-Astra-running-dog.mp4)**
 
 Dans notre reconstitution, les traits colorés du chien suivent son squelette tandis que le fond défile vers la gauche. Leurs couleurs, tailles et densités se ressemblent. Le mouvement commun des traits dessine la silhouette. Cet indice disparaît à l’arrêt.
 

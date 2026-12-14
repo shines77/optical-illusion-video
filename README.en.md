@@ -6,7 +6,7 @@
 
 **Watch a running dog disappear when you pause.** Optical Illusion Video is an AI agent skill for motion camouflage, apparent motion, rotation reversal, perspective, color and pattern illusions. Both language packs are at version `1.0.0`.
 
-**[Play the original running dog clip, then pause it](skills/optical-illusion-video-en/examples/running-dog.mp4)**
+**[Play the original running dog clip, then pause it](examples/GPT-6.3-Astra-running-dog.mp4)**
 
 In our reconstruction, colored strokes follow the dog's bones while the background moves left. Both layers have similar distributions of color, size and density. During playback, groups of strokes moving together reveal the dog. Pausing removes that cue.
 

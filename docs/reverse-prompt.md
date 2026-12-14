@@ -71,4 +71,4 @@ End an empty-brief prompt with the one-line example in the skill's language. For
 ## 复现与检查入口
 
 - [中文版](../skills/optical-illusion-video/SKILL.md) · [English](../skills/optical-illusion-video-en/SKILL.md)
-- [原版参考](../skills/optical-illusion-video/examples/running-dog.mp4) · [奔马 v4 分镜](../skills/optical-illusion-video/examples/vanishing-gallop-v4/rig-board.png) · [姿态与接地求解](../skills/optical-illusion-video/references/gallop-v4.md) · [局部纹理绑定](../skills/optical-illusion-video/references/skeletal-animation.md)
+- [原版参考](../examples/GPT-6.3-Astra-running-dog.mp4) · [奔马 v4 分镜](../skills/optical-illusion-video/examples/vanishing-gallop-v4/rig-board.png) · [姿态与接地求解](../skills/optical-illusion-video/references/gallop-v4.md) · [局部纹理绑定](../skills/optical-illusion-video/references/skeletal-animation.md)

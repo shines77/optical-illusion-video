@@ -6,7 +6,7 @@
 
 **Der Hund läuft und verschwindet, sobald das Video pausiert.** Optical Illusion Video ist ein Skill für KI-Agenten. Er erzeugt Bewegungstarnung, Scheinbewegungen, Drehrichtungsumkehr sowie Perspektiv-, Farb- und Mustertäuschungen. Beide Sprachpakete haben die Version `1.0.0`.
 
-**[Das Originalvideo des laufenden Hundes abspielen und anhalten](skills/optical-illusion-video-en/examples/running-dog.mp4)**
+**[Das Originalvideo des laufenden Hundes abspielen und anhalten](examples/GPT-6.3-Astra-running-dog.mp4)**
 
 In unserer Umsetzung folgen farbige Striche den Knochen des Hundes, während sich der Hintergrund nach links bewegt. Farben, Größen und Dichte der Striche sind ähnlich verteilt. Die gemeinsame Bewegung lässt den Umriss erkennen. Im Standbild fehlt dieser Hinweis.
 

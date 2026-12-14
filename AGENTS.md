@@ -14,7 +14,7 @@
 ## 架构设计与项目目录
 
 - [中文技能](skills/optical-illusion-video/SKILL.md) 与 [纯英文技能](skills/optical-illusion-video-en/SKILL.md) 可独立使用。同步维护元数据、入口、脚本和示例，英文包内的说明和提示使用英文。
-- [原始样片](examples/) 保留原文件名。各技能的 `examples/` 只收录原版 `running-dog.mp4` 这一部视频，另附奔马脚本和分镜。
+- 项目文档使用仓库根目录的 [原始样片](examples/GPT-6.3-Astra-running-dog.mp4)。各技能的 `examples/` 只收录原版 `running-dog.mp4` 这一部视频，另附奔马脚本和分镜。
 - 制作文件归入 `output/{video_title}/`，按技能中的目录规范保留每版素材、脚本、诊断与成片，不提交本地输出。
 
 ## 项目命令

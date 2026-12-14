@@ -6,7 +6,7 @@
 
 **El perro corre y desaparece al pausar el vídeo.** Optical Illusion Video es una habilidad para agentes de IA que permite crear camuflaje por movimiento, movimiento aparente, inversión del giro e ilusiones de perspectiva, color y patrones. Ambas ediciones están en la versión `1.0.0`.
 
-**[Reproduce el vídeo original del perro y ponlo en pausa](skills/optical-illusion-video-en/examples/running-dog.mp4)**
+**[Reproduce el vídeo original del perro y ponlo en pausa](examples/GPT-6.3-Astra-running-dog.mp4)**
 
 En nuestra recreación, los trazos de colores siguen los huesos del perro mientras el fondo se desplaza hacia la izquierda. Las dos capas tienen colores, tamaños y densidades similares. El movimiento conjunto revela la silueta. Al pausar, esa pista desaparece.
 

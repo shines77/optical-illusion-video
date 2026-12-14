@@ -6,7 +6,7 @@
 
 **Chú chó đang chạy sẽ biến mất khi bạn tạm dừng video.** Optical Illusion Video là kỹ năng dành cho tác nhân AI để tạo ảo giác về chuyển động, chiều quay, phối cảnh, màu sắc và hoa văn. Cả hai gói ngôn ngữ đều có phiên bản `1.0.0`.
 
-**[Phát video gốc về chú chó đang chạy rồi tạm dừng](skills/optical-illusion-video-en/examples/running-dog.mp4)**
+**[Phát video gốc về chú chó đang chạy rồi tạm dừng](examples/GPT-6.3-Astra-running-dog.mp4)**
 
 Trong bản mô phỏng, các nét màu di chuyển theo bộ xương của chó còn nền trôi sang trái. Hai lớp có phân bố màu sắc, kích thước và mật độ tương tự nhau. Các nét chuyển động cùng nhau làm hiện rõ hình dáng chú chó. Khi tạm dừng, dấu hiệu này biến mất.
 
