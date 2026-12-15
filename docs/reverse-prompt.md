@@ -34,7 +34,7 @@
 
 四、保存作品并交付两个通用技能
 所有作品按 output/{video_title}/ 保存，成片命名为 {video_title}-vN.mp4，素材、脚本与诊断分别放入 assets/vN/、source/vN/、analysis/vN/。从 v1 开始，迭代时检查最高版本再递增，不覆盖历史文件。保留原始样片。每个技能的 examples/ 只放原版 running-dog.mp4 这一部视频，另可附示例脚本和分镜。
-中文技能放在 skills/optical-illusion-video/，名称 optical-illusion-video，中文正文和中英文描述。纯英文技能放在 skills/optical-illusion-video-en/，名称 optical-illusion-video-en。两者独立可用，版本 1.0.0，作者 shines77(gz_shines@msn.com)，项目 https://github.com/shines77/optical-illusion-video。分别提供 SKILL.md、agents/openai.yaml、scripts/、references/ 和 examples/。验证元数据、相对链接、脚本、依赖预检和行为一致性。
+中文技能放在 skills/optical-illusion-video/，名称 optical-illusion-video，中文正文和中英文描述。纯英文技能放在 skills/optical-illusion-video-en/，名称 optical-illusion-video-en。两者独立可用，版本 1.0.0，作者 shines77(gz_shines@msn.com)，项目 `https://github.com/shines77/optical-illusion-video`。分别提供 SKILL.md、agents/openai.yaml、scripts/、references/ 和 examples/。验证元数据、相对链接、脚本、依赖预检和行为一致性。
 允许用户指定其他主体、动作、错觉机制和视频规格。按需选择运动显形、似动、旋转反转、透视或色彩等实现。骨骼、步频、配色及画幅随需求改变。简单刚体或色彩实验无须建立动物骨架。
 没有需求时，依次询问动画效果与要求、视频规格、ImageGen 工具与模型。给出可点击的原版狗参考，列出当前平台默认项与实际可用的其他模型，允许自定义模型、MCP、其他技能或不生图。Codex 默认 gpt-image-2.6 或更高版本，Antigravity 默认 Nano Banana 3 或更高版本，豆包和豆包工作默认 SeeDream 5.0 Pro、SeeDream 5.5 或更高版本。未知平台先探测。区分配置偏好与已验证的模型版本。示范作品可程序化制作，如需图片素材则按用户指定的工具生成。
 信息不全时仅追问影响结果的缺项。无需求时把开头的一句话要求原样放在提示末尾，英文技能用英文等义句。等待回答后汇总方案、作品名和版本再确认。用户已经明确指定执行的，按授权范围开始。若用户只批准分镜，停在分镜阶段。
@@ -61,7 +61,7 @@ Draw stable part IDs from back to front. Partition joint seams by adjacent segme
 
 Keep all work under output/{video_title}/ with assets/vN/, source/vN/, analysis/vN/ and {video_title}-vN.mp4. Start at v1, increment existing revisions and preserve all history. Each skill may ship scripts and storyboards. The original running-dog.mp4 is the only bundled movie.
 
-Deliver skills/optical-illusion-video/ with a bilingual description and Chinese instructions, plus skills/optical-illusion-video-en/ entirely in English. Match each skill name to its directory. Use version 1.0.0, author shines77(gz_shines@msn.com) and https://github.com/shines77/optical-illusion-video. Include SKILL.md, agents/openai.yaml, scripts, references and examples in each pack. Test their metadata, links, scripts and behavior independently.
+Deliver skills/optical-illusion-video/ with a bilingual description and Chinese instructions, plus skills/optical-illusion-video-en/ entirely in English. Match each skill name to its directory. Use version 1.0.0, author shines77(gz_shines@msn.com) and `https://github.com/shines77/optical-illusion-video`. Include SKILL.md, agents/openai.yaml, scripts, references and examples in each pack. Test their metadata, links, scripts and behavior independently.
 
 Support arbitrary subjects, formats and mechanisms including motion camouflage, apparent motion, reversal, perspective and color. Use rigging only when appropriate. If no brief is supplied, ask about effect and action, video settings and image generation. Link the dog reference. Show the host default and all discoverable alternatives. Codex defaults to gpt-image-2.6 or later, Antigravity to Nano Banana 3 or later and Doubao or Doubao Work to SeeDream 5.0 Pro, SeeDream 5.5 or later. Discover options on other hosts. Distinguish defaults from verified availability. Accept custom models, MCP, another skill or no generated images. Honor any specified image tool.
 
