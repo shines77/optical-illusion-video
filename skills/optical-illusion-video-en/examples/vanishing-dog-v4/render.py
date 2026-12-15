@@ -1,0 +1,181 @@
+"""Independent, persistent material maps for the running dog."""
+
+import cv2
+import numpy as np
+from coverage_mask import foreground, resolve
+from dog import FRAMES, STRIDE, TRACKS, pose, rot
+
+W, H = 1920, 1080
+FPS = 60
+# RGB, width in pixels, probability. Each depth group has a distinct exposure.
+# The darkest level is painted first. The order within levels mixes all hues.
+INK = [
+    ("101e58", 8, 9),
+    ("490116", 8, 8),
+    ("141a49", 7, 6),
+    ("64482b", 6, 3),
+    ("163555", 7, 4),
+    ("1a378a", 8, 8),
+    ("700913", 7, 7),
+    ("726438", 6, 4),
+    ("194571", 8, 6),
+    ("a90018", 7, 7),
+    ("2148b2", 7, 8),
+    ("a27a40", 6, 5),
+    ("34658c", 7, 5),
+    ("bd0a20", 7, 4),
+    ("2c64e7", 7, 5),
+    ("ce9f53", 6, 4),
+    ("468cbd", 7, 4),
+    ("fadb53", 6, 3),
+    ("729eb7", 6, 1),
+    ("eee79d", 6, 2),
+    ("3677e5", 7, 3),
+]
+PERIOD = 10128
+SCALE = 4
+DENSITY = 217
+HALF = (8.0, 15.0)
+BLUR = 0.94
+BASE = (10, 5, 7)
+
+
+class Field:
+    """Each short stroke has one permanent position, angle and ink in a bone's local frame."""
+
+    def __init__(self, rng, extent):
+        n = round(4 * extent[0] * extent[1] / DENSITY)
+        self.center = rng.uniform(-1, 1, (n, 2)) * extent
+        angle = rng.uniform(0, np.pi, n)
+        self.axis = np.stack((np.cos(angle), np.sin(angle)), axis=1) * rng.uniform(*HALF, (n, 1))
+        weights = np.cumsum([k[2] for k in INK])
+        self.color = np.searchsorted(weights, rng.integers(weights[-1], size=n), side="right")
+
+
+def paint(center, axis, ink, canvas_width, height):
+    lines = np.rint(16 * np.stack([center - axis, center + axis], axis=1)).astype("i")
+    base = np.empty((height, canvas_width, 3), np.uint8)
+    base[:] = BASE
+    # Overlapping pigment passes retain some of the lower layer at intersections.
+    # Each nib is angled to the stroke axis with a taper towards the dark end.
+    for color, (rgb, width, _) in enumerate(INK):
+        if color in (0, 7, 12, 17):
+            under = base.copy()
+        bgr = np.array(list(bytes.fromhex(rgb)[::-1])) * (0.865, 1.008, 1.036)
+        bgr *= (0.997, 1.012, 1.014)
+        if color in (12, 14, 16, 18, 20):
+            bgr += (0, 9, 5)
+        if color in (17, 19):
+            bgr -= (0, 12, 3)
+        if color in (1, 6, 9, 13):
+            bgr += (4, 6, 0)
+        if color >= 17:
+            bgr *= 0.82
+        batch = lines[ink == color]
+        delta = batch[:, 1] - batch[:, 0]
+        normal = np.column_stack((-delta[:, 1], delta[:, 0])) * 0.055
+        mid = np.rint(batch[:, 0] + 0.42 * delta + normal).astype("i")
+        # Dark rim extends beyond the core. A narrow edge catches the light.
+        outline = np.stack([batch[:, 0], mid, batch[:, 1]], axis=1)
+        cv2.polylines(base, outline, False, tint(bgr, 0.69), width, cv2.LINE_AA, 4)
+        stripe = np.rint(
+            np.stack([batch[:, 0] + 0.18 * delta - normal, batch[:, 1] + 0.4 * normal], axis=1)
+        ).astype("i")
+        cv2.polylines(base, stripe, False, tint(bgr, 1.10), width - 2, cv2.LINE_AA, 4)
+        stripe[:, 0] = np.rint(batch[:, 0] + 0.5 * delta - normal).astype("i")
+        stripe[:, 1] = np.rint(batch[:, 1] + 0.08 * delta - normal).astype("i")
+        cv2.polylines(base, stripe, False, tint(bgr, 1.24), width - 4, cv2.LINE_AA, 4)
+        if color in (6, 11, 16, 20):
+            base = cv2.addWeighted(base, 0.86, under, 0.14, 0)
+            if color == 11:
+                base = cv2.GaussianBlur(base, (9, 9), 1.55)
+    base = cv2.GaussianBlur(base, (7, 7), BLUR)
+    # A little warm undertone shows through the blue and carmine.
+    base = cv2.add(base, (0, 1, 1, 0))
+    # Softer chroma than luma. Use the same filter on every visible surface.
+    soft = cv2.GaussianBlur(base, (17, 17), 3.65)
+    detail = cv2.subtract(
+        cv2.cvtColor(base, cv2.COLOR_BGR2GRAY), cv2.cvtColor(soft, cv2.COLOR_BGR2GRAY), dtype=cv2.CV_16S
+    )
+    mixed = cv2.addWeighted(base, 0.15, soft, 0.85, 0)
+    return cv2.addWeighted(
+        mixed,
+        1,
+        cv2.merge((detail, detail, detail)),
+        0.94,
+        0,
+        dtype=cv2.CV_8U,
+    )
+
+
+def tint(color, gain):
+    return tuple(np.clip(np.rint(color * gain), 0, 255).tolist())
+
+
+class Scene:
+    def __init__(self, seed=77, period=PERIOD, sigma=2.0):
+        self.sigma = sigma
+        if period not in (10128, 9000):
+            raise ValueError("Choose the original loop strip or the independent 10 px/frame test.")
+        self.period = period
+        rng = np.random.default_rng(seed)
+        # Preserve the v3 loop's seeded field. Paint overlapping tiles so that
+        # the same strokes and filter support span both sides of the wrap.
+        sky = Field(rng, (6400, H // 2 + 20))
+        sky.center += [6400, H // 2]
+        xy = sky.center.copy()
+        xy[:, 0] = (xy[:, 0] + 20) % 12800 - 20
+        keep = xy[:, 0] < period - 20
+        xy = xy[keep]
+        sky_axis, sky_ink = sky.axis[keep], sky.color[keep]
+        strip = np.empty((H, period, 3), np.uint8)
+        pad = 48
+        for x in range(0, period, 1024):
+            width = min(1024, period - x)
+            local = xy.copy()
+            local[:, 0] = (local[:, 0] - x + pad) % period
+            select = local[:, 0] < width + 2 * pad
+            tile = paint(local[select], sky_axis[select], sky_ink[select], width + 2 * pad, H)
+            strip[:, x : x + width] = tile[:, pad : pad + width]
+        self.strip = np.concatenate((strip, strip[:, : W + 4]), axis=1)
+        self.maps = []
+        for name, _, _, extent in pose(0)[1]:
+            field = Field(rng, extent)
+            self.maps.append(
+                paint(field.center + extent, field.axis, field.color, 2 * extent[0], 2 * extent[1])
+            )
+
+    def layer(self, index):
+        phase = (index % STRIDE) / STRIDE
+        boxes = {}
+        owners, bones = pose(phase, mask_scale=SCALE, bounds=boxes)
+
+        def sample(k, x, y, w, h):
+            name, origin, axes, extent = bones[k - 1]
+            if name.endswith("-3") and name[:-2] in TRACKS:
+                start, duration, *_ = TRACKS[name[:-2]]
+                u = ((phase * 16 - start) % 16) / duration
+                if u < 1:
+                    angle = 0.26 * np.sin(2 * np.pi * u) * np.sin(np.pi * u)
+                    axes = rot(angle) @ axes
+            # Inverse sample at output pixel centers. All filtering stays on this map.
+            affine = np.column_stack([axes, axes @ ([x, y] - origin) + extent])
+            return cv2.warpAffine(
+                self.maps[k - 1],
+                affine,
+                (w, h),
+                flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP,
+                borderMode=cv2.BORDER_REFLECT_101,
+            )
+
+        return foreground(owners, sample, SCALE, boxes, self.sigma)
+
+    def background(self, index):
+        x, f = divmod((index % FRAMES) * self.period, FRAMES)
+        a = self.strip[:, x : x + W]
+        if not f:
+            return a.copy()
+        return cv2.addWeighted(a, 1 - f / FRAMES, self.strip[:, x + 1 : x + 1 + W], f / FRAMES, 0)
+
+    def render(self, index, layer=None):
+        return resolve(self.background(index), self.layer(index) if layer is None else layer, SCALE)

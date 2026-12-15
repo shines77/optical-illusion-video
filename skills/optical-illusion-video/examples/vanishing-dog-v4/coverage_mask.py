@@ -4,43 +4,71 @@ import cv2 as cv
 import numpy as np
 
 
-def composite(owners, background, sample):
-    """sample(part_id, x, y, w, h) supplies an opaque, uncut uint8 BGR patch.
+def foreground(owners, sample, scale, bounds=None, sigma=0):
+    """Return visible pixel indices, BGR sample sums and uncovered sample counts.
 
-    Generate strokes past every patch edge before cropping. Do not use the
-    stroke center to decide visibility, even for the background. Filter each
-    material separately before calling this function.
+    sample(part_id, x, y, w, h) supplies an opaque, uncut uint8 BGR patch.
+    Apply all texture filtering separately before resolving ownership.
+    Optional bounds are conservative high-resolution primitive rectangles.
     """
-    h, w, channels = background.shape
-    scale = owners.shape[0] // h
-    if (
-        scale not in (2, 4)
-        or owners.shape != (h * scale, w * scale)
-        or owners.dtype != np.uint8
-        or channels != 3
-        or background.dtype != np.uint8
-    ):
-        raise ValueError("Expected 2x or 4x uint8 ownership and an opaque uint8 BGR background.")
-    # Resolve ownership before averaging. Each subpixel belongs to exactly
-    # one material, so an interior seam cannot pick up the background.
+    hh, ww = owners.shape
+    if scale not in (2, 4) or hh % scale or ww % scale or owners.dtype != np.uint8:
+        raise ValueError("Expected a 2x or 4x uint8 ownership map.")
     area = scale**2
-    total = background.astype(np.int32) * area
+    # Only soften the coverage, never the material maps. Convolution of the
+    # partition of unity preserves the sum of all weights, including sky.
+    pad = int(np.ceil(3 * sigma))
+    total = np.zeros((hh // scale, ww // scale, 3), np.float32 if pad else np.uint16)
+    count = np.zeros(total.shape[:2], np.uint8)
     for part in range(1, int(owners.max()) + 1):
-        mask = cv.compare(owners, part, cv.CMP_EQ)
-        left, top, width, height = cv.boundingRect(mask)
+        a, c, d, e = bounds[part] if bounds is not None else (0, 0, ww, hh)
+        mask = cv.compare(owners[c:e, a:d], part, cv.CMP_EQ)
+        l, t, width, height = cv.boundingRect(mask)
         if not width:
             continue
-        x, y = left // scale, top // scale
-        right = (left + width + scale - 1) // scale
-        bottom = (top + height + scale - 1) // scale
+        left, top = l + a, t + c
+        x, y = max(0, left // scale - pad), max(0, top // scale - pad)
+        right = min(ww // scale, (left + width + scale - 1) // scale + pad)
+        bottom = min(hh // scale, (top + height + scale - 1) // scale + pad)
         roi = np.s_[y:bottom, x:right]
-        hi = mask[y * scale : bottom * scale, x * scale : right * scale]
-        # An area average of 0 and scale**2 is the exact number of covered samples.
-        bits = cv.bitwise_and(hi, area)
+        hi = owners[y * scale : bottom * scale, x * scale : right * scale]
+        bits = cv.bitwise_and(cv.compare(hi, part, cv.CMP_EQ), area)
         votes = cv.resize(bits, (right - x, bottom - y), interpolation=cv.INTER_AREA)
         patch = sample(part, x, y, right - x, bottom - y)
-        if patch.shape != background[roi].shape or patch.dtype != np.uint8:
+        if patch.shape != total[roi].shape or patch.dtype != np.uint8:
             raise ValueError(f"Invalid opaque patch for material {part}")
-        delta = patch.astype(np.int16) - background[roi]
-        total[roi] += votes[:, :, None] * delta
-    return ((total + area // 2) // area).astype(np.uint8)
+        count[roi] += votes
+        if pad:
+            votes = cv.GaussianBlur(
+                votes.astype(np.float32), (2 * pad + 1, 2 * pad + 1), sigma, borderType=cv.BORDER_CONSTANT
+            )
+        total[roi] += votes[:, :, None] * patch.astype(total.dtype)
+    if count.sum() != cv.countNonZero(owners) or count.max() > area:
+        raise ValueError("Visibility bounds lost samples or double counted a layer.")
+    if pad:
+        count = cv.GaussianBlur(
+            count.astype(np.float32), (2 * pad + 1, 2 * pad + 1), sigma, borderType=cv.BORDER_CONSTANT
+        )
+    ids = np.flatnonzero(count).astype(np.int32)
+    return ids, total.reshape(-1, 3)[ids], area - count.ravel()[ids]
+
+
+def resolve(background, data, scale):
+    """Composite onto a fresh background, using exact coverage at silhouettes."""
+    ids, sums, uncovered = data
+    area = scale**2
+    pixels = background.reshape(-1, 3)
+    mixed = sums + pixels[ids].astype(sums.dtype) * uncovered[:, None]
+    if sums.dtype == np.float32:
+        pixels[ids] = cv.convertScaleAbs(mixed, alpha=1 / area)
+    else:
+        pixels[ids] = (mixed + area // 2) // area
+    return background
+
+
+def composite(owners, background, sample):
+    h, w, channels = background.shape
+    scale = owners.shape[0] // h
+    if owners.shape != (h * scale, w * scale) or channels != 3 or background.dtype != np.uint8:
+        raise ValueError("Incompatible background.")
+    return resolve(background.copy(), foreground(owners, sample, scale), scale)

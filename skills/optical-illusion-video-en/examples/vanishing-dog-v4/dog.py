@@ -403,7 +403,7 @@ def fore_reach(name, t, rest, *, natural=True):
     return np.vstack((paw - np.cumsum(edges[::-1], axis=0)[::-1], paw))
 
 
-def pose(phase, joints=None, extend=True, *, natural=True, mask_scale=1):
+def pose(phase, joints=None, extend=True, *, natural=True, mask_scale=1, bounds=None):
     """Supersample only visibility. Joint and material coordinates stay in output pixels."""
     if mask_scale not in (1, 2, 4):
         raise ValueError("Use a mask scale of 1, 2 or 4.")
@@ -435,8 +435,18 @@ def pose(phase, joints=None, extend=True, *, natural=True, mask_scale=1):
         points = (np.asarray(v) * SCALE + OFFSET) * mask_scale + (mask_scale - 1) * 0.5
         return np.rint(points * 16).astype("i")
 
+    def include(k, lo, hi):
+        if bounds is not None:
+            x, y = np.maximum(lo // 16 - 2, 0)
+            r, b = np.minimum(hi // 16 + 3, labels.shape[::-1])
+            a, c, d, e = bounds.get(k, (x, y, r, b))
+            bounds[k] = (min(a, x), min(c, y), max(d, r), max(e, b))
+
     def poly(v, k):
-        cv.fillPoly(labels, [pixels(v)], k, shift=4)
+        pts = pixels(v)
+        if bounds is not None:
+            include(k, pts.min(axis=0), pts.max(axis=0))
+        cv.fillPoly(labels, [pts], k, shift=4)
 
     def contour(points, k):
         for _ in range(2):
@@ -445,6 +455,10 @@ def pose(phase, joints=None, extend=True, *, natural=True, mask_scale=1):
         poly(points, k)
 
     def disk(center, r, k):
+        if bounds is not None:
+            pt = pixels(center)
+            radius = round(r * SCALE * 16 * mask_scale)
+            include(k, pt - radius, pt + radius)
         cv.circle(
             labels,
             tuple(pixels(center)),
