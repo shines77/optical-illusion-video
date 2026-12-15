@@ -2,7 +2,7 @@
 
 [作品索引](../README.md) · [原始参考片](../../examples/GPT-6.3-Astra-running-dog.mp4) · [中文技能](../../skills/optical-illusion-video/SKILL.md)
 
-马向右奔跑，播放时观众依靠笔触的相对运动看见马，暂停时只剩杂色。v1 至 v4 已完成，v5 分镜待确认，使用 16:9、1920×1080、60 fps、无声 H.264 MP4。所有图形由程序生成，种子为 77。早期要求如需图片使用 ChatGPT ImageGen，实际没有调用生图服务。
+马向右奔跑，播放时观众依靠笔触的相对运动看见马，暂停时只剩杂色。v1 至 v5 已完成，使用 16:9、1920×1080、60 fps、无声 H.264 MP4。所有图形由程序生成，种子为 77。早期要求如需图片使用 ChatGPT ImageGen，实际没有调用生图服务。
 
 | 源码 | 每轮帧数 × 轮数 | 时长 | 主要变化 |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | [v2](source/v2/) | 169 × 5 | 845/60 秒 | 降低步频，让腿部动作更易追踪 |
 | [v3](source/v3/reproduce.md) | 180 × 5 | 15 秒 | [骨段局部纹理](analysis/v3/rig-board.png)，深色背景 |
 | [v4](source/v4/reproduce.md) | 180 × 5 | 15 秒 | [定长骨骼分镜](analysis/v4/rig-board.png)，落蹄约束和鬃尾跟随 |
-| [v5 分镜待确认](source/v5/README.md) | 180 × 5 | 计划 15 秒 | [侧面分层](analysis/v5/layers.png) · [分镜](analysis/v5/rig-board.png)，近侧腿覆盖躯干、摆动期错开四蹄 |
+| [v5](source/v5/README.md) | 180 × 5 | 15 秒 | [侧面分层](analysis/v5/layers.png) · [分镜](analysis/v5/rig-board.png)，近侧腿覆盖躯干、摆动期错开四蹄，分层裁切斜笔触 |
 
 ## 调用技能的提示词
 
@@ -52,19 +52,25 @@ $optical-illusion-video
 制作 vanishing-gallop v5。参考 examples/GPT-6.3-Astra-running-dog.mp4 和奔狗 v2 至 v5 的制作经验，沿用奔马 v4 的定长骨架、鬃尾运动、接地时序与 180 帧步态。让近侧腿盖住肩髋，远侧腿在躯干后面，交叉时错开蹄端。先做分镜、分层对照和接地分析，等我确认后再绑定纹理或制作任何视频。计划为 1920×1080、60 fps、15 秒、5 轮无缝循环的无声 H.264 MP4。程序生成深底蓝红金杂纹，种子 77。分层处理贴图边缘，分别检查承重、收腿、暂停及首尾接缝，保留历史资源和脚本。
 ```
 
-[分镜重建、验证与后续方案](source/v5/README.md)。本版只有分镜，确认前没有试片或成片。
+分镜确认后续用同一版号。
+
+```text
+按已确认的分镜和纹理方案制作奔马 v5，沿用 v4 的视频规格、时长与奔跑速度。给 38 个部件绑定斜切短笔触，用子像素覆盖率分别处理外轮廓与内层遮挡。承重期检查蹄端相对背景的纹理变化，固定每个蹄端的采样位置。完成后同步对比 v4，保留所有历史版本的资源与脚本。
+```
+
+[分镜重建、制作命令与实测对照](source/v5/README.md)包含正片、试片与循环检查。
 
 ## 从源码复现
 
-在仓库根目录用 PowerShell 选择 `$rev`，各版本入口的默认值对应上表。v1、v2 的 CRF 为 16，v3、v4 为 15。已有同名文件时跳过编码，只做验证。
+在仓库根目录用 PowerShell 选择 `$rev`，各版本入口的默认值对应上表。v1、v2 的 CRF 为 16，v3 至 v5 为 15。已有同名文件时跳过编码，只做验证。
 
 ```powershell
-$rev = 'v4'
+$rev = 'v5'
 $d = 'output/vanishing-gallop'
 $s = 'skills/optical-illusion-video/scripts'
 $py = (python -B "$s/preflight.py" | ConvertFrom-Json).python
-$seconds = @{ v1 = '14.4'; v2 = '845/60'; v3 = '15'; v4 = '15' }
-if (!$seconds.ContainsKey($rev)) { throw '请选择 v1 到 v4' }
+$seconds = @{ v1 = '14.4'; v2 = '845/60'; v3 = '15'; v4 = '15'; v5 = '15' }
+if (!$seconds.ContainsKey($rev)) { throw '请选择 v1 到 v5' }
 $entry = if ($rev -in 'v1','v2') { 'render.py' } else { 'encode.py' }
 $movie = "$d/vanishing-gallop-$rev.mp4"
 if (!(Test-Path -LiteralPath $movie)) {

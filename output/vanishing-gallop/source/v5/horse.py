@@ -179,7 +179,11 @@ CLEARANCE = {
 }
 
 
-def pose(phase, joints=None):
+STRIDE, FRAMES = 180, 900
+H, W = 1080, 1920
+
+
+def pose(phase, joints=None, *, mask_scale=1, bounds=None):
     """A painter-ordered joint hierarchy. Each transform is a 2D rigid isometry."""
     phase %= 1
     t = 16 * phase
@@ -193,18 +197,37 @@ def pose(phase, joints=None):
     def trunk(point):
         return pelvis + (np.asarray(point) - [692, 431]) @ spine
 
-    labels = np.zeros((1080, 1920), np.uint8)
+    labels = np.zeros((H * mask_scale, W * mask_scale), np.uint8)
     bones = []
 
     def bone(name, center, axes, extent):
-        bones.append((name, center, axes, extent))
+        # Keep stroke tips and the support of the edge filter inside the material.
+        bones.append((name, center, axes, tuple(v + 48 for v in extent)))
         return len(bones)
 
-    def poly(vertices, k):
-        cv2.fillPoly(labels, [np.rint(vertices * 16).astype(np.int32)], k, shift=4)
+    def pixels(v):
+        # Align pixel centers for area sampling, including at shared joints.
+        points = np.asarray(v) * mask_scale + (mask_scale - 1) * 0.5
+        return np.rint(points * 16).astype("i")
+
+    def include(k, lo, hi):
+        if bounds is not None:
+            x, y = np.maximum(lo // 16 - 2, 0)
+            r, b = np.minimum(hi // 16 + 3, labels.shape[::-1])
+            a, c, d, e = bounds.get(k, (x, y, r, b))
+            bounds[k] = (min(a, x), min(c, y), max(d, r), max(e, b))
+
+    def poly(v, k):
+        pts = pixels(v)
+        if bounds is not None:
+            include(k, pts.min(axis=0), pts.max(axis=0))
+        cv2.fillPoly(labels, [pts], k, shift=4)
 
     def disk(center, r, k):
-        cv2.circle(labels, tuple(np.rint(center * 16).astype(np.int32)), round(r * 16), k, -1, shift=4)
+        point = pixels(center)
+        radius = round(r * 16 * mask_scale)
+        include(k, point - radius, point + radius)
+        cv2.circle(labels, tuple(point), radius, k, -1, shift=4)
 
     def section(name, start, end, radii, extent, round_start=True, round_end=True):
         if joints is not None:
