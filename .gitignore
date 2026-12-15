@@ -180,8 +180,32 @@ vite.config.ts.timestamp-*
 # Private production compose environment
 deploy/compose.env
 
-# Local production assets, scripts and exports
-/output
+# Reproducible projects. Keep renders, trials, caches and assets local by default.
+/output/**
+!/output/README.md
+!/output/*/
+!/output/*/README.md
+!/output/*/source/
+!/output/*/source/v[0-9]*/
+!/output/*/source/v[0-9]*/**/
+!/output/*/source/v[0-9]*/**/*.py
+!/output/*/source/v[0-9]*/**/*.md
+!/output/*/source/v[0-9]*/**/*.json
+!/output/*/source/v[0-9]*/**/*.toml
+!/output/*/source/v[0-9]*/**/*.yaml
+!/output/*/source/v[0-9]*/**/*.yml
+!/output/*/source/v[0-9]*/**/requirements*.txt
+!/output/*/source/v[0-9]*/**/swing.npz
+/output/**/__pycache__/
+/output/**/.venv/
+/output/**/.pytest_cache/
+/output/**/node_modules/
+
+# Selected storyboards only. Other diagnostics can be regenerated.
+!/output/*/analysis/
+!/output/*/analysis/v[0-9]*/
+!/output/*/analysis/v[0-9]*/rig-board.png
+!/output/vanishing-dog/analysis/v3/layers.png
 
 # Keep only the original running dog video in the skill.
 /skills/optical-illusion-video*/**/*.[mM][pP]4
