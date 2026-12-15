@@ -16,6 +16,8 @@ En nuestra recreación, los trazos de colores siguen los huesos del perro mientr
 
 Elige una edición. Pide al agente que lea su `SKILL.md` o copia la carpeta completa en el directorio de habilidades de la aplicación, por ejemplo `~/.codex/skills/` en Codex. Conserva los scripts, las referencias y los ejemplos.
 
+Ambas ediciones comparten el [vídeo de referencia](skills/optical-illusion-video-en/examples/running-dog.md) en `examples/` del espacio de trabajo. Al primer uso se comprueban el tamaño y el SHA-256. Una copia completa funciona sin conexión. Si falta el archivo, el script solicita el original sin autenticarse. Para solicitudes en chino simplificado prueba primero Gitee. En los demás casos empieza por GitHub y, si falla, cambia de sitio. Si ambos fallan, el agente indica las páginas y la ruta de destino. En repositorios privados, inicia sesión con una cuenta autorizada o copia el vídeo de un clon completo.
+
 También puedes pedir al agente que instale la habilidad.
 
 ```text
@@ -33,11 +35,15 @@ También puedes indicar solo el nombre de la habilidad. El agente pregunta por *
 
 ## Del esqueleto al vídeo
 
+[El perro v5](skills/optical-illusion-video-en/references/running-dog.md) conserva el esqueleto de la v4 y usa trazos biselados. [El caballo v5](skills/optical-illusion-video-en/references/gallop-v5.md) tiene 38 texturas independientes. Las patas cercanas pasan por delante del hombro y la cadera. El movimiento de cada casco respecto al fondo durante el apoyo determina qué zona de textura se mantiene fija. Ambos ejemplos se pueden reconstruir y verificar por separado.
+
+Los vídeos se repiten sin saltos por defecto. Si la velocidad y la duración son incompatibles, el agente propone duraciones y cambios de velocidad para que elijas. El [guion gráfico del perro v4](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png) también sirve para la v5. Cinco zancadas de 180 fotogramas ocupan 15 segundos. Cada una de las 31 partes tiene su propia textura. Solo se suavizan los bordes. Comprueba por separado el contorno, las superposiciones, las uniones en pausa y la transición del bucle tras la decodificación.
+
 En el ejemplo del caballo, la v3 fija los trazos en las coordenadas locales de cada hueso. La v4 añade longitudes fijas, cinemática inversa y restricciones de apoyo de los cascos. El guion gráfico y el renderizado usan la misma función de pose. El turquesa indica el lado cercano, el naranja el lejano y el blanco la columna y la cola. Revisa el ciclo completo antes de vincular las texturas, probar un fragmento y verificar el resultado final.
 
 [Esqueleto y texturas locales de la v3](skills/optical-illusion-video-en/references/skeletal-animation.md) · [Guion gráfico y apoyo de los cascos en la v4](skills/optical-illusion-video-en/references/gallop-v4.md)
 
-![Guion gráfico y apoyo de los cascos en la v4](skills/optical-illusion-video-en/examples/vanishing-gallop-v4/rig-board.png)
+![Caballo v5, guion gráfico y orden de las capas](skills/optical-illusion-video-en/examples/vanishing-gallop-v5/rig-board.png)
 
 Se necesitan Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe y libx264. Desde la raíz del repositorio, estos comandos comprueban las dependencias y la siguiente versión sin escribir archivos. Quita `--check-only` para intentar instalar lo que falte.
 
@@ -48,14 +54,19 @@ python -B skills/optical-illusion-video-en/scripts/version.py vanishing-dog
 
 ## Archivos y versiones
 
-Cada proyecto se guarda en `output/{video_title}/`. Los recursos, scripts reproducibles, pruebas y diagnósticos se organizan por versión a partir de `v1`. El ejemplo muestra la salida local. Los vídeos generados y su historial quedan fuera del repositorio.
+El [índice de proyectos](output/README.md) enlaza las instrucciones, parámetros y comandos de cada versión del [caballo](output/vanishing-gallop/README.md) y del [perro](output/vanishing-dog/README.md). Ejecuta los scripts archivados para reproducir una versión o adapta las instrucciones con un número nuevo. La [segunda versión de las instrucciones](docs/reverse-prompt.md#v2) cubre en chino e inglés el proceso desde el guion gráfico hasta las dos habilidades. Se conserva la primera versión.
+
+Git guarda el índice, los README, el código de cada versión, los parámetros necesarios y una selección de guiones gráficos. Los vídeos, pruebas, cachés y recursos reproducibles se quedan en local. Tras clonar el repositorio, `source/vN/` permite calcular el siguiente número. Conserva el número del guion aprobado al reanudarlo.
 
 ```text
-output/vanishing-dog/
-├── assets/v1/
-├── source/v1/
-├── analysis/v1/
-└── vanishing-dog-v1.mp4
+output/
+├── README.md
+└── vanishing-dog/
+    ├── README.md
+    ├── source/v1/
+    ├── analysis/v1/rig-board.png
+    ├── assets/v1/                 (según se necesite)
+    └── vanishing-dog-v1.mp4       (vídeo local)
 ```
 
 ## Repositorios del proyecto

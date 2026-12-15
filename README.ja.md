@@ -16,6 +16,8 @@
 
 言語を一つ選び、エージェントに該当する `SKILL.md` を読ませるか、スキルのフォルダー全体をアプリのスキル用ディレクトリにコピーします。Codex の場合は `~/.codex/skills/` です。スクリプト、参考資料、サンプルも一緒に配置してください。
 
+両方のスキルでワークスペースの `examples/` にある[参照動画](skills/optical-illusion-video-en/examples/running-dog.md)を共有します。初回にサイズと SHA-256 を検証します。完全なクローンならオフラインで利用できます。ファイルがない場合は認証なしで元ファイルを取得します。簡体字中国語の依頼では Gitee、それ以外は GitHub を先に試し、失敗したらもう一方に切り替えます。両方とも失敗すると、ファイルのページと保存先が表示されます。非公開リポジトリの場合は閲覧権限のあるアカウントでログインしてダウンロードするか、完全なクローンからコピーしてください。
+
 エージェントにインストールを依頼することもできます。
 
 ```text
@@ -33,11 +35,15 @@ $optical-illusion-video-en
 
 ## 骨格の絵コンテから動画へ
 
+[犬の v5](skills/optical-illusion-video-en/references/running-dog.md) は v4 の骨格を引き継ぎ、先端を斜めに切った筆跡を使います。[馬の v5](skills/optical-illusion-video-en/references/gallop-v5.md) は 38 の部位に個別のテクスチャを割り当て、手前の脚が肩と腰に重なるようにします。接地時の背景との相対変位から、ひづめごとに使う模様の範囲を選んで固定します。どちらの作例も単独で再現し、検証できます。
+
+標準では継ぎ目なくループします。速度と長さを両立できない場合は、長さや速度の変更案から選べます。[犬の v4 の絵コンテ](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png) は v5 でも使用します。180 フレームの動きを 15 秒間に 5 回繰り返します。31 の部位に別々のテクスチャを割り当て、境界だけを滑らかにします。輪郭、部位の重なり、静止時の継ぎ目、デコード後のループのつながりを個別に確認します。
+
 馬の例では、v3 で各ボーンのローカル座標に線を固定し、v4 で骨の長さを一定に保つ処理、逆運動学、ひづめの接地制約を導入しました。絵コンテには本番と同じポーズ関数を使っています。青緑は手前、オレンジは奥、白は背骨と尾を表します。動きを一周期確認してから、テクスチャを割り当て、短い試作と完成版を検証します。
 
 [v3 の骨格とローカルテクスチャ](skills/optical-illusion-video-en/references/skeletal-animation.md) · [v4 の絵コンテとひづめの接地](skills/optical-illusion-video-en/references/gallop-v4.md)
 
-![v4 の絵コンテとひづめの接地](skills/optical-illusion-video-en/examples/vanishing-gallop-v4/rig-board.png)
+![馬の v5 の絵コンテとレイヤー構成](skills/optical-illusion-video-en/examples/vanishing-gallop-v5/rig-board.png)
 
 Python 3.10 以上、NumPy、OpenCV、FFmpeg、ffprobe、libx264 が必要です。リポジトリのルートで以下を実行すると、ファイルを作成せずに依存関係と次のバージョン番号を確認できます。`--check-only` を外すと不足分のインストールを試みます。
 
@@ -48,14 +54,19 @@ python -B skills/optical-illusion-video-en/scripts/version.py vanishing-dog
 
 ## 出力とバージョン管理
 
-作品ごとに `output/{video_title}/` を使います。素材、再実行用スクリプト、試作、診断結果は `v1` から版ごとに保存します。以下はローカルの出力例です。生成動画や制作履歴はリポジトリに含まれません。
+[作品一覧](output/README.md)から[馬](output/vanishing-gallop/README.md)と[犬](output/vanishing-dog/README.md)の各版のプロンプト、設定、再現コマンドを確認できます。保存済みのスクリプトで旧版を再現し、別案を作るときはプロンプトを編集して新しい版番号を付けます。[プロジェクト用プロンプト第 2 版](docs/reverse-prompt.md#v2)には絵コンテから 2 言語のスキル作成までの手順を中国語と英語で収録し、初版も残しています。
+
+Git には一覧、README、各版のソース、必要なパラメータと選んだ絵コンテを保存します。完成動画、試作、キャッシュ、再生成できる素材はローカルに置きます。クローン後は `source/vN/` から次の版番号を判定します。承認済みの絵コンテで制作を再開するときは同じ版番号を使います。
 
 ```text
-output/vanishing-dog/
-├── assets/v1/
-├── source/v1/
-├── analysis/v1/
-└── vanishing-dog-v1.mp4
+output/
+├── README.md
+└── vanishing-dog/
+    ├── README.md
+    ├── source/v1/
+    ├── analysis/v1/rig-board.png
+    ├── assets/v1/                 （必要に応じて生成）
+    └── vanishing-dog-v1.mp4       （ローカルの完成動画）
 ```
 
 ## プロジェクトのリポジトリ

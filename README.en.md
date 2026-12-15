@@ -16,7 +16,7 @@ In our reconstruction, colored strokes follow the dog's bones while the backgrou
 
 Choose one language pack. Ask your agent to read its `SKILL.md` directly or copy the entire skill directory into the host's skill folder, such as `~/.codex/skills/` for Codex. Keep the scripts, references and examples together.
 
-On first use, both skills share [one verified reference video](skills/optical-illusion-video-en/examples/running-dog.md) in your workspace’s `examples/` folder. A full checkout already includes it. For a missing file, the agent tries GitHub and Gitee, starting with Gitee for Simplified Chinese prompts. If both fail, it gives you the download links and save path.
+Both skills share the [original reference clip](skills/optical-illusion-video-en/examples/running-dog.md) in the workspace’s `examples/` folder. First use checks its size and SHA-256. A full checkout already includes the clip. If the clip is missing, the script tries Gitee first for Simplified Chinese prompts and GitHub first for other or unknown languages. It requests raw files anonymously and falls back to the other host. If both fail, the agent provides file pages and the destination. For a private repository, sign in with read access to download manually or copy from a full checkout.
 
 You can also ask your agent to install the skill.
 
@@ -35,15 +35,15 @@ Or invoke the skill by name alone. The agent asks about **the effect and action,
 
 ## From rig to video
 
-[Running dog v5](skills/optical-illusion-video-en/references/running-dog.md) keeps the v4 rig and adds chisel strokes. [Galloping horse v5](skills/optical-illusion-video-en/references/gallop-v5.md) applies them to 38 layers, brings the near legs in front of the torso and selects a fixed texture patch for each hoof. Both examples include scripts to rebuild and verify the video.
+[Running dog v5](skills/optical-illusion-video-en/references/running-dog.md) uses the v4 rig with chisel strokes. [Galloping horse v5](skills/optical-illusion-video-en/references/gallop-v5.md) binds textures to 38 parts, places near limbs over the shoulders and hips, and selects a fixed patch for each hoof based on its motion relative to the background during contact. Both examples can be rebuilt and verified independently.
 
-Videos loop seamlessly by default. When timing conflicts with the original speed, the agent offers alternative durations and rate changes for you to choose from. The [running dog v4 example](skills/optical-illusion-video-en/references/running-dog.md) keeps the v3 loop's five 180-frame strides in 15 seconds. Rebuild the full movie from the [storyboard](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png). The example anchors textures to 31 parts, smooths their boundaries and checks silhouettes, overlaps and visible seams on pause separately.
+Videos loop seamlessly by default. If speed and duration conflict, the agent offers alternative durations and rate changes for you to choose from. The [v4 dog storyboard](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png) also drives v5. Five 180-frame strides fill 15 seconds. Each of the 31 parts has a separate texture. Smoothing applies only to their boundaries. Check silhouettes, internal overlaps, seams on pause and the decoded loop transition separately.
 
 In the horse example, v3 anchors strokes in each bone's local coordinates. V4 adds fixed lengths, inverse kinematics and hoof contact constraints. The board below uses the same pose function as the renderer. Cyan and orange mark the near and far sides. White traces the spine and tail. Review the poses and the complete cycle before binding textures, testing a short clip and verifying the full render.
 
 [V3 skeleton and local textures](skills/optical-illusion-video-en/references/skeletal-animation.md) · [V4 storyboard and hoof contact](skills/optical-illusion-video-en/references/gallop-v4.md)
 
-![V5 storyboard and depth layers](skills/optical-illusion-video-en/examples/vanishing-gallop-v5/rig-board.png)
+![Galloping horse v5 storyboard and depth layers](skills/optical-illusion-video-en/examples/vanishing-gallop-v5/rig-board.png)
 
 Production requires Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe and libx264. From the repository root, check dependencies and the next available revision without writing files. Omit `--check-only` to let preflight attempt to install missing dependencies.
 
@@ -54,9 +54,9 @@ python -B skills/optical-illusion-video-en/scripts/version.py vanishing-dog
 
 ## Output and revisions
 
-The [project index](output/README.md) lists completed revisions and storyboards awaiting review. The [galloping horse](output/vanishing-gallop/README.md) and [running dog](output/vanishing-dog/README.md) pages include a reusable skill prompt, settings and reproduction commands for each revision. Run the archived scripts to rebuild a revision. To create a variation, adapt its prompt and choose a new revision number.
+Open the [project index](output/README.md) for [galloping horse](output/vanishing-gallop/README.md) and [running dog](output/vanishing-dog/README.md) prompts, parameters and commands by revision. Run archived scripts to rebuild a revision or adapt a prompt under a new number. The [second project prompt](docs/reverse-prompt.md#v2) covers the entire workflow from storyboard to bilingual skills in Chinese and English. The original prompt is preserved.
 
-Git tracks the index, project READMEs, versioned source, required small parameter files and selected storyboards. Movies, trials, caches and reproducible assets stay local. On a fresh checkout, the version tool reads `source/vN/` to find the next free number. Resume a pending storyboard under its existing number.
+Git tracks the index, project READMEs, versioned source, required parameters and selected storyboards. Movies, trials, caches and reproducible assets stay local. A fresh checkout reads `source/vN/` to determine the next free number. Resume an approved storyboard under its existing number.
 
 ```text
 output/

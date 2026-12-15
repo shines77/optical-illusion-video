@@ -16,6 +16,8 @@ Trong bản mô phỏng, các nét màu di chuyển theo bộ xương của chó
 
 Chọn một gói ngôn ngữ. Yêu cầu tác nhân đọc tệp `SKILL.md` tương ứng hoặc sao chép toàn bộ thư mục kỹ năng vào nơi lưu kỹ năng của ứng dụng, chẳng hạn `~/.codex/skills/` trên Codex. Giữ nguyên các tập lệnh, tài liệu tham khảo và ví dụ.
 
+Cả hai kỹ năng dùng chung [video tham chiếu](skills/optical-illusion-video-en/examples/running-dog.md) trong `examples/` của không gian làm việc. Lần đầu sử dụng, chương trình kiểm tra kích thước và mã SHA-256. Bản sao đầy đủ hoạt động ngoại tuyến. Nếu thiếu tệp, chương trình tải tệp gốc mà không đăng nhập. Với yêu cầu bằng tiếng Trung giản thể, chương trình thử Gitee trước. Các trường hợp khác bắt đầu từ GitHub. Nếu nguồn đầu tiên lỗi, chương trình chuyển sang nguồn còn lại. Nếu cả hai đều lỗi, tác nhân cung cấp hai trang tệp và đường dẫn lưu. Với kho riêng tư, hãy đăng nhập bằng tài khoản có quyền đọc hoặc sao chép video từ bản sao đầy đủ.
+
 Bạn cũng có thể yêu cầu tác nhân cài đặt kỹ năng.
 
 ```text
@@ -33,11 +35,15 @@ Bạn cũng có thể chỉ nhập tên kỹ năng. Tác nhân sẽ hỏi về *
 
 ## Từ bộ xương đến video
 
+[Chó chạy v5](skills/optical-illusion-video-en/references/running-dog.md) giữ bộ xương v4 và dùng nét cọ vát. [Ngựa phi v5](skills/optical-illusion-video-en/references/gallop-v5.md) dùng 38 bản đồ kết cấu riêng, với chân gần che vai và hông. Mỗi móng có một vùng kết cấu cố định được chọn theo độ dịch chuyển so với nền khi chạm đất. Có thể dựng lại và kiểm tra từng ví dụ độc lập.
+
+Theo mặc định, video lặp liền mạch. Nếu tốc độ và thời lượng xung đột, tác nhân đề xuất các thời lượng và mức thay đổi tốc độ để bạn chọn. [Bảng phân cảnh chó chạy v4](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png) cũng dùng cho v5. Năm chu kỳ, mỗi chu kỳ 180 khung hình, kéo dài 15 giây. Mỗi bộ phận trong số 31 bộ phận có kết cấu riêng. Chỉ vùng biên được làm mịn. Kiểm tra riêng đường bao, vùng che khuất, đường nối khi tạm dừng và điểm lặp sau khi giải mã.
+
 Trong ví dụ ngựa phi, v3 gắn nét màu vào hệ tọa độ cục bộ của từng xương. V4 cố định chiều dài xương, bổ sung động học nghịch và ràng buộc tiếp đất của móng. Bảng phân cảnh dùng cùng hàm tính tư thế với bộ kết xuất. Màu xanh ngọc chỉ phía gần, màu cam chỉ phía xa, màu trắng chỉ cột sống và đuôi. Kiểm tra cả chu kỳ trước khi gắn họa tiết, thử một đoạn ngắn và kiểm tra video hoàn chỉnh.
 
 [Bộ xương và họa tiết cục bộ trong v3](skills/optical-illusion-video-en/references/skeletal-animation.md) · [Bảng phân cảnh và điểm tiếp đất trong v4](skills/optical-illusion-video-en/references/gallop-v4.md)
 
-![Bảng phân cảnh và điểm tiếp đất trong v4](skills/optical-illusion-video-en/examples/vanishing-gallop-v4/rig-board.png)
+![Bảng phân cảnh và thứ tự lớp của ngựa phi v5](skills/optical-illusion-video-en/examples/vanishing-gallop-v5/rig-board.png)
 
 Cần Python 3.10 trở lên, NumPy, OpenCV, FFmpeg, ffprobe và libx264. Chạy các lệnh sau từ thư mục gốc của kho mã để kiểm tra các thành phần phụ thuộc và số phiên bản tiếp theo mà không ghi tệp. Bỏ `--check-only` để thử cài đặt các thành phần còn thiếu.
 
@@ -48,14 +54,19 @@ python -B skills/optical-illusion-video-en/scripts/version.py vanishing-dog
 
 ## Đầu ra và phiên bản
 
-Mỗi dự án nằm trong `output/{video_title}/`. Tài nguyên, tập lệnh có thể chạy lại, bản thử và kết quả chẩn đoán được lưu theo từng phiên bản từ `v1`. Ví dụ dưới đây minh họa đầu ra cục bộ. Video đã tạo và lịch sử sản xuất nằm ngoài kho mã.
+[Mục lục dự án](output/README.md) dẫn đến câu lệnh, thông số và lệnh tái tạo từng phiên bản [ngựa phi](output/vanishing-gallop/README.md) và [chó chạy](output/vanishing-dog/README.md). Chạy mã đã lưu để dựng lại phiên bản cũ hoặc sửa yêu cầu và dùng số mới để tạo biến thể. [Lời nhắc dự án phiên bản hai](docs/reverse-prompt.md#v2) trình bày bằng tiếng Trung và tiếng Anh quá trình từ phân cảnh đến hai kỹ năng. Bản đầu tiên vẫn được giữ lại.
+
+Git lưu mục lục, README, mã nguồn từng phiên bản, tham số cần thiết và các bảng phân cảnh đã chọn. Video hoàn chỉnh, bản thử, bộ nhớ đệm và tài nguyên có thể tạo lại được giữ ở máy cục bộ. Sau khi sao chép kho, công cụ dựa vào `source/vN/` để chọn số tiếp theo. Khi tiếp tục từ bảng phân cảnh đã duyệt, hãy giữ nguyên số phiên bản.
 
 ```text
-output/vanishing-dog/
-├── assets/v1/
-├── source/v1/
-├── analysis/v1/
-└── vanishing-dog-v1.mp4
+output/
+├── README.md
+└── vanishing-dog/
+    ├── README.md
+    ├── source/v1/
+    ├── analysis/v1/rig-board.png
+    ├── assets/v1/                 (khi cần)
+    └── vanishing-dog-v1.mp4       (video cục bộ)
 ```
 
 ## Kho mã dự án

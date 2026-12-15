@@ -16,6 +16,8 @@ Dans notre reconstitution, les traits colorés du chien suivent son squelette ta
 
 Choisissez une édition. Demandez à votre agent de lire son fichier `SKILL.md` ou copiez le dossier complet dans le répertoire des compétences, par exemple `~/.codex/skills/` pour Codex. Conservez les scripts, références et exemples.
 
+Les deux éditions utilisent la [vidéo de référence](skills/optical-illusion-video-en/examples/running-dog.md) du dossier `examples/` de l’espace de travail. La taille et l’empreinte SHA-256 sont vérifiées au premier lancement. Un clone complet fonctionne hors ligne. Si le fichier manque, le script demande le fichier brut sans authentification, d’abord à Gitee pour une demande en chinois simplifié, sinon à GitHub, puis à l’autre site. Si les deux échouent, l’agent indique les pages du fichier et le chemin cible. Pour un dépôt privé, connectez-vous avec un compte autorisé ou copiez la vidéo depuis un clone complet.
+
 Vous pouvez aussi demander à votre agent d’installer la compétence.
 
 ```text
@@ -33,11 +35,15 @@ Vous pouvez aussi saisir uniquement le nom de la compétence. L’agent vous int
 
 ## Du squelette à la vidéo
 
+[Le chien v5](skills/optical-illusion-video-en/references/running-dog.md) reprend le squelette de la v4 avec des traits biseautés. [Le cheval v5](skills/optical-illusion-video-en/references/gallop-v5.md) utilise 38 textures distinctes. Les membres proches passent devant les épaules et les hanches. Pour chaque sabot, le déplacement relatif au fond pendant l’appui détermine la zone de texture à conserver. Les deux exemples se reconstruisent et se vérifient séparément.
+
+Les vidéos bouclent sans rupture par défaut. Si la durée et la vitesse sont incompatibles, l’agent propose plusieurs durées et variations de vitesse. La [planche du chien v4](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png) sert aussi à la v5. Cinq foulées de 180 images couvrent 15 secondes. Chacune des 31 parties a sa texture. Seules les limites sont lissées. Vérifiez séparément les contours, les superpositions, les raccords à l’arrêt et la boucle après décodage.
+
 Dans la v3 du cheval, les traits sont ancrés dans le repère de chaque os. La v4 ajoute des longueurs fixes, la cinématique inverse et les contraintes de contact des sabots. Le rendu et la planche utilisent la même fonction de pose. Le turquoise indique le côté proche, l’orange le côté éloigné et le blanc la colonne et la queue. Vérifiez le cycle complet avant de fixer les textures, de tester un extrait et de contrôler le rendu final.
 
 [Squelette et textures locales de la v3](skills/optical-illusion-video-en/references/skeletal-animation.md) · [Planche de la v4 et appui des sabots](skills/optical-illusion-video-en/references/gallop-v4.md)
 
-![Planche de la v4 et appui des sabots](skills/optical-illusion-video-en/examples/vanishing-gallop-v4/rig-board.png)
+![Cheval v5, planche des poses et ordre des calques](skills/optical-illusion-video-en/examples/vanishing-gallop-v5/rig-board.png)
 
 Prérequis : Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe et libx264. À la racine du dépôt, ces commandes vérifient les dépendances et le prochain numéro de version sans écrire de fichiers. Retirez `--check-only` pour tenter d’installer les dépendances manquantes.
 
@@ -48,14 +54,19 @@ python -B skills/optical-illusion-video-en/scripts/version.py vanishing-dog
 
 ## Sortie et versions
 
-Chaque projet se trouve dans `output/{video_title}/`. Les ressources, scripts reproductibles, essais et diagnostics sont classés par version à partir de `v1`. Cet exemple illustre les fichiers locaux. Les rendus et leur historique restent hors du dépôt.
+L’[index des projets](output/README.md) mène aux consignes, paramètres et commandes de chaque version du [cheval](output/vanishing-gallop/README.md) et du [chien](output/vanishing-dog/README.md). Exécutez les scripts archivés pour reproduire une version ou adaptez sa consigne sous un nouveau numéro. La [deuxième consigne de projet](docs/reverse-prompt.md#v2) décrit en chinois et en anglais le parcours de la planche aux deux compétences. La première est conservée.
+
+Git conserve l’index, les README, le code de chaque version, les paramètres nécessaires et une sélection de planches. Les vidéos, essais, caches et ressources reproductibles restent en local. Après clonage, `source/vN/` permet de déterminer le prochain numéro. Une planche approuvée garde son numéro.
 
 ```text
-output/vanishing-dog/
-├── assets/v1/
-├── source/v1/
-├── analysis/v1/
-└── vanishing-dog-v1.mp4
+output/
+├── README.md
+└── vanishing-dog/
+    ├── README.md
+    ├── source/v1/
+    ├── analysis/v1/rig-board.png
+    ├── assets/v1/                 (si nécessaire)
+    └── vanishing-dog-v1.mp4       (rendu local)
 ```
 
 ## Dépôts du projet

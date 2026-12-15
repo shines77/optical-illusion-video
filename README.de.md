@@ -16,6 +16,8 @@ In unserer Umsetzung folgen farbige Striche den Knochen des Hundes, während sic
 
 Wähle ein Sprachpaket. Lass den Agenten die zugehörige `SKILL.md` lesen oder kopiere den gesamten Skill-Ordner in das Skill-Verzeichnis der Anwendung, bei Codex etwa nach `~/.codex/skills/`. Behalte Skripte, Referenzen und Beispiele zusammen.
 
+Beide Ausgaben verwenden den [Referenzfilm](skills/optical-illusion-video-en/examples/running-dog.md) im Ordner `examples/` des Arbeitsbereichs. Beim ersten Start werden Größe und SHA-256 geprüft. Ein vollständiger Klon funktioniert offline. Fehlt die Datei, lädt das Skript die Rohdaten ohne Anmeldung. Bei Anfragen auf vereinfachtem Chinesisch hat Gitee Vorrang, sonst GitHub. Bei Fehlern wechselt es zum anderen Anbieter. Scheitern beide Versuche, nennt der Agent die Dateiseiten und den Zielpfad. Bei privaten Repositorys ist die Anmeldung mit Leserechten oder eine Kopie aus einem vollständigen Klon nötig.
+
 Du kannst auch den Agenten mit der Installation beauftragen.
 
 ```text
@@ -33,11 +35,15 @@ Du kannst auch nur den Skill-Namen eingeben. Der Agent fragt nach **Effekt und B
 
 ## Vom Skelett zum Video
 
+[Hund v5](skills/optical-illusion-video-en/references/running-dog.md) verwendet das Skelett aus v4 mit abgeschrägten Pinselstrichen. [Pferd v5](skills/optical-illusion-video-en/references/gallop-v5.md) hat 38 getrennte Texturen. Die kameranahen Beine überdecken Schulter und Hüfte. Für jeden Huf wird anhand der Bewegung relativ zum Hintergrund in der Stützphase ein fester Texturausschnitt gewählt. Beide Beispiele lassen sich unabhängig erstellen und prüfen.
+
+Videos laufen standardmäßig in einer nahtlosen Schleife. Passen Tempo und Dauer nicht zusammen, bietet der Agent alternative Laufzeiten und Tempoänderungen zur Auswahl an. Das [Storyboard von Hund v4](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png) gilt auch für v5. Fünf Zyklen mit je 180 Bildern dauern 15 Sekunden. Alle 31 Teile haben eigene Texturen. Nur die Übergänge werden geglättet. Prüfe Außenkontur, Überdeckungen, sichtbare Nähte im Standbild und den Schleifenübergang nach der Dekodierung getrennt.
+
 Beim Pferd verankert v3 die Striche im lokalen Koordinatensystem jedes Knochens. V4 ergänzt feste Knochenlängen, inverse Kinematik und Bodenkontakt der Hufe. Storyboard und Renderer verwenden dieselbe Posenfunktion. Türkis und Orange markieren die nahe und die ferne Seite, Weiß die Wirbelsäule und den Schweif. Prüfe den ganzen Zyklus, bevor du die Texturen bindest, einen Ausschnitt testest und das Ergebnis kontrollierst.
 
 [Skelett und lokale Texturen in v3](skills/optical-illusion-video-en/references/skeletal-animation.md) · [Storyboard und Hufkontakt in v4](skills/optical-illusion-video-en/references/gallop-v4.md)
 
-![Storyboard und Hufkontakt in v4](skills/optical-illusion-video-en/examples/vanishing-gallop-v4/rig-board.png)
+![Pferd v5 mit Storyboard und Ebenenfolge](skills/optical-illusion-video-en/examples/vanishing-gallop-v5/rig-board.png)
 
 Benötigt werden Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe und libx264. Im Stammverzeichnis prüfen diese Befehle die Abhängigkeiten und die nächste Versionsnummer, ohne Dateien zu schreiben. Ohne `--check-only` versucht das Skript, fehlende Komponenten zu installieren.
 
@@ -48,14 +54,19 @@ python -B skills/optical-illusion-video-en/scripts/version.py vanishing-dog
 
 ## Ausgabe und Versionen
 
-Jedes Projekt liegt in `output/{video_title}/`. Materialien, ausführbare Skripte, Tests und Diagnosen sind ab `v1` nach Version geordnet. Das Beispiel zeigt die lokale Ausgabe. Erstellte Videos und frühere Fassungen verbleiben außerhalb des Repositorys.
+Der [Projektindex](output/README.md) führt zu den Prompts, Parametern und Befehlen jeder Fassung von [Pferd](output/vanishing-gallop/README.md) und [Hund](output/vanishing-dog/README.md). Die archivierten Skripte erzeugen die jeweilige Fassung erneut. Für eine Variante passe den Prompt an und wähle eine neue Nummer. Der [zweite Projektprompt](docs/reverse-prompt.md#v2) beschreibt auf Chinesisch und Englisch den Weg vom Storyboard zu beiden Skills. Die erste Fassung bleibt erhalten.
+
+Git speichert den Index, die README-Dateien, den Quellcode jeder Fassung, erforderliche Parameter und ausgewählte Storyboards. Videos, Tests, Caches und neu erzeugbare Dateien bleiben lokal. Nach dem Klonen ergibt sich die nächste Nummer aus `source/vN/`. Ein freigegebenes Storyboard behält seine Nummer.
 
 ```text
-output/vanishing-dog/
-├── assets/v1/
-├── source/v1/
-├── analysis/v1/
-└── vanishing-dog-v1.mp4
+output/
+├── README.md
+└── vanishing-dog/
+    ├── README.md
+    ├── source/v1/
+    ├── analysis/v1/rig-board.png
+    ├── assets/v1/                 (bei Bedarf)
+    └── vanishing-dog-v1.mp4       (lokales Video)
 ```
 
 ## Projekt-Repositories

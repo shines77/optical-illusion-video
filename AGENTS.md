@@ -14,7 +14,7 @@
 ## 架构设计与项目目录
 
 - [中文技能](skills/optical-illusion-video/SKILL.md) 与 [纯英文技能](skills/optical-illusion-video-en/SKILL.md) 可独立使用。同步维护元数据、入口、脚本和示例，英文包内的说明和提示使用英文。
-- 项目文档使用仓库根目录的 [原始样片](examples/GPT-6.3-Astra-running-dog.mp4)。两套技能按[首次下载策略](skills/optical-illusion-video/examples/running-dog.md)共用工作区原片，示例仅附脚本、参数、说明与分镜。
+- 项目文档使用仓库根目录的 [原始样片](examples/GPT-6.3-Astra-running-dog.mp4)。[中文下载策略](skills/optical-illusion-video/examples/running-dog.md) 与 [英文下载策略](skills/optical-illusion-video-en/examples/running-dog.md) 共用工作区原片，技能包不附视频。
 - [作品与版本索引](output/README.md) 记录归档规则。每次迭代同步索引与作品 README 的调用提示词、复现命令和状态，保留历史版本。
 - 按 [.gitignore](.gitignore) 提交每版源码、必要参数和选定分镜。成片、试片、可重建素材与一般诊断仅保留在本地。
 
@@ -25,10 +25,12 @@
 ```powershell
 $s = 'skills/optical-illusion-video/scripts'
 python -B "$s/preflight.py" --check-only
+python -B tests/test_reference.py
 python -B "$s/version.py" vanishing-dog
 python -B "$s/plan_loop.py" --seconds 15 --fps 60 --period 168.8
 ```
 
+- [原片离线测试](tests/test_reference.py) 覆盖两包一致性、校验复用、语种回退、raw 请求及 blob 手动下载页。私有仓库可使用有权访问的完整副本。
 - 预留版本、分析参考片、检查成片的命令见 [技能主流程](skills/optical-illusion-video/SKILL.md)。区分规格检查、逐帧分析与实际观看结果。
 
 ## 项目文档
@@ -39,7 +41,7 @@ python -B "$s/plan_loop.py" --seconds 15 --fps 60 --period 168.8
 - [局部纹理绑定](skills/optical-illusion-video/references/skeletal-animation.md)、[定长骨骼及接地检查](skills/optical-illusion-video/references/gallop-v4.md) 与 [奔马 v5 分层和蹄端取样](skills/optical-illusion-video/references/gallop-v5.md) 说明奔马示例和复现方法。
 - [奔狗 v2–v5](skills/optical-illusion-video/references/running-dog.md) 说明分层贴图、斜切笔触、承重与静帧检查，附 v4 和 v5 重建命令。默认无缝循环，时长与速度冲突时按技能流程先确认取舍。
 - [原始需求](docs/project-prompt.md) 与 [提示词历史](docs/prompt-logs.md) 供按需追溯，历史名称和路径保持原样。
-- [新版项目提示词](docs/reverse-prompt.md) 提供可直接复用的中英文要求，将奔马第四版经验用于首次制作。
+- [反推提示词首版](docs/reverse-prompt.md) 保留奔马 v4 方案。[第二版](docs/reverse-prompt.md#v2) 汇总奔马与奔狗 v5 的分层贴图、接地取样、循环验收和双语技能交付要求。
 
 ## 沟通规则
 

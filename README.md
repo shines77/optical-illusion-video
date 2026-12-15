@@ -16,7 +16,7 @@
 
 选择一个语言包。可以直接让 Agent 读取对应的 `SKILL.md`，也可以把整个技能目录复制到宿主的技能目录，例如 Codex 的 `~/.codex/skills/`。保留其中的脚本、参考资料和示例。
 
-首次使用时，两套技能共用工作区 `examples/` 下的[原片](skills/optical-illusion-video/examples/running-dog.md)。完整仓库已有原片，校验通过即可离线复用。缺失时，简体中文请求先试 Gitee，其他请求先试 GitHub。两站都失败时，Agent 会提供手动下载链接和保存路径。
+两套技能共用工作区 `examples/` 下的[原版参考片](skills/optical-illusion-video/examples/running-dog.md)。首次使用会校验文件大小和 SHA-256。完整仓库可离线复用原片。缺失时，简体中文请求优先从 Gitee 下载，其他语种或无法判断时优先从 GitHub 下载，失败后切换站点。脚本通过 raw 地址匿名下载。若两站都失败，Agent 会提供文件页面和保存路径。私有仓库需要有权限的账号登录后手动下载，也可从完整仓库复制。
 
 也可以直接请 Agent 安装。
 
@@ -41,15 +41,15 @@ $optical-illusion-video
 
 ## 从骨骼分镜到成片
 
-[奔狗 v5](skills/optical-illusion-video/references/running-dog.md) 与 v4 共用骨架，改用斜切笔触。[奔马 v5](skills/optical-illusion-video/references/gallop-v5.md) 将这种笔触应用到 38 个部件，让近侧腿盖住肩髋，并为每只蹄选择固定的纹理区域。两套示例均可独立重建与验证。
+[奔狗 v5](skills/optical-illusion-video/references/running-dog.md) 沿用 v4 的骨架，改用斜切笔触。[奔马 v5](skills/optical-illusion-video/references/gallop-v5.md) 为 38 个部件绑定独立贴图，让近侧腿盖住肩髋，并根据落蹄时相对背景的位移为每只蹄选定一块纹理。两套示例均可独立重建与验证。
 
-视频默认无缝循环。若预检发现原速和时长无法同时满足，Agent 会列出可选时长与变速幅度，等你决定。[奔跑的狗 v4](skills/optical-illusion-video/references/running-dog.md) 沿用 v3 循环版的 15 秒、5 轮和每轮 180 帧。可从 [骨骼分镜](skills/optical-illusion-video/examples/vanishing-dog-v4/rig-board.png) 重建完整视频。示例为 31 个部件分别绑定纹理，只平滑贴图交界，分开检查外轮廓、内部遮挡和暂停时的接缝。
+视频默认无缝循环。若原速和时长冲突，Agent 会列出可选时长与变速幅度，等你决定。[奔狗 v4 分镜](skills/optical-illusion-video/examples/vanishing-dog-v4/rig-board.png) 与 v5 共用，15 秒包含 5 轮，每轮 180 帧。31 个部件分别绑定纹理，只平滑贴图交界。验证时分开检查外轮廓、内部遮挡、暂停接缝和解码后的首尾过渡。
 
 以奔马为例，v3 把笔触固定在各骨段的局部坐标里。v4 增加固定骨长、逆运动学和落蹄约束。下图直接取自渲染用的姿态函数。青绿和橙色分别表示近侧和远侧，白色表示主轴与尾巴。检查完分镜和整个动作周期后，再绑定纹理、试渲染并验证成片。
 
 [v3 骨骼与局部纹理](skills/optical-illusion-video/references/skeletal-animation.md) · [v4 骨骼分镜与落蹄约束](skills/optical-illusion-video/references/gallop-v4.md)
 
-![v5 骨骼分镜与分层](skills/optical-illusion-video/examples/vanishing-gallop-v5/rig-board.png)
+![奔马 v5 骨骼分镜与分层](skills/optical-illusion-video/examples/vanishing-gallop-v5/rig-board.png)
 
 制作需要 Python 3.10+、NumPy、OpenCV、FFmpeg、ffprobe 和 libx264。在仓库根目录执行以下命令可只读检查依赖和下一版号。移除 `--check-only` 后，预检脚本会尝试安装缺失依赖。
 
@@ -60,9 +60,9 @@ python -B skills/optical-illusion-video/scripts/version.py vanishing-dog
 
 ## 输出和版本管理
 
-从 [作品与版本索引](output/README.md) 查看已完成的版本和待确认的分镜。[消失的奔马](output/vanishing-gallop/README.md) 和 [奔跑的狗](output/vanishing-dog/README.md) 按版本提供可复制的技能提示词、制作参数和复现命令。要重建已有版本，直接运行对应的源码。要创作变体，复制该版提示词并选择新版本号。
+从[作品索引](output/README.md)进入[消失的奔马](output/vanishing-gallop/README.md)和[奔跑的狗](output/vanishing-dog/README.md)，查看各版提示词、参数和复现命令。按源码重建原版，改写提示词并选择新版本制作变体。[第二版反推提示词](docs/reverse-prompt.md#v2)提供中英文项目要求，涵盖从分镜到双语技能的完整流程，首版原文仍可查阅。
 
-Git 保存索引、作品 README、各版源码、必要的小型参数和选定分镜。下例中成片、试片、缓存与可重建素材保留在本地。新拉取的仓库可通过 `source/vN/` 接续编号，继续审核分镜时沿用原版号。
+Git 保存索引、作品 README、各版源码、必要参数和选定分镜。成片、试片、缓存与可重建素材保留在本地。新拉取的仓库通过 `source/vN/` 接续编号，续做已确认分镜时沿用原版号。
 
 ```text
 output/

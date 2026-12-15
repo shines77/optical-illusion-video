@@ -16,6 +16,8 @@
 
 選擇一個語言套件。可讓代理直接讀取對應的 `SKILL.md`，或將整個技能目錄複製到平台的技能資料夾，例如 Codex 的 `~/.codex/skills/`。請保留腳本、參考資料與範例。
 
+兩套技能共用工作區 `examples/` 內的[原始參考影片](skills/optical-illusion-video/examples/running-dog.md)。首次使用會核對檔案大小與 SHA-256。完整的儲存庫可離線使用原片。缺少檔案時，簡體中文請求先試 Gitee，其餘語言或無法判斷時先試 GitHub。腳本匿名下載 raw 檔案，失敗就換站。兩站都失敗時，代理會提供檔案頁面與儲存路徑。私有儲存庫需用有權限的帳號登入後手動下載，也可從完整儲存庫複製。
+
 也可以直接請 Agent 安裝。
 
 ```text
@@ -33,11 +35,15 @@ $optical-illusion-video
 
 ## 從骨骼分鏡到成片
 
+[奔狗 v5](skills/optical-illusion-video/references/running-dog.md) 沿用 v4 骨架，改用斜切筆觸。[奔馬 v5](skills/optical-illusion-video/references/gallop-v5.md) 為 38 個部位各自綁定紋理，讓近側腿蓋住肩髖，並依馬蹄著地時相對背景的位移為每隻蹄選定固定紋理。兩個範例均可獨立重建及驗證。
+
+影片預設無縫循環。若速度與片長衝突，代理會列出可選片長與變速幅度，等你決定。[奔狗 v4 分鏡](skills/optical-illusion-video/examples/vanishing-dog-v4/rig-board.png) 也用於 v5。15 秒包含 5 個週期，每個週期 180 格。31 個部位分別綁定紋理，只平滑交界。請分別檢查外輪廓、內部遮擋、暫停時的接縫與解碼後的首尾銜接。
+
 奔馬 v3 將筆觸固定在各骨段的區域座標中。v4 增加固定骨長、反向運動學與馬蹄著地限制。下圖由實際算圖用的姿勢函式產生。青綠與橘色代表近側與遠側，白色代表脊柱與尾巴。檢查分鏡和完整週期後，再綁定紋理、製作測試片並驗證成片。
 
 [v3 骨骼與局部紋理](skills/optical-illusion-video/references/skeletal-animation.md) · [v4 骨骼分鏡與馬蹄著地](skills/optical-illusion-video/references/gallop-v4.md)
 
-![v4 骨骼分鏡與馬蹄著地](skills/optical-illusion-video/examples/vanishing-gallop-v4/rig-board.png)
+![奔馬 v5 骨骼分鏡與分層](skills/optical-illusion-video/examples/vanishing-gallop-v5/rig-board.png)
 
 製作需要 Python 3.10+、NumPy、OpenCV、FFmpeg、ffprobe 與 libx264。在專案根目錄執行下列指令可檢查相依套件與下一版號，不會寫入檔案。移除 `--check-only` 後會嘗試安裝缺少的套件。
 
@@ -48,14 +54,19 @@ python -B skills/optical-illusion-video/scripts/version.py vanishing-dog
 
 ## 輸出與版本管理
 
-每個作品存放在 `output/{video_title}/`。素材、可重複執行的腳本、測試片與診斷結果依 `v1`、`v2` 等版本分開保存。以下是本機輸出範例，成片與製作歷程不隨儲存庫發佈。
+透過[作品索引](output/README.md)查看[消失的奔馬](output/vanishing-gallop/README.md)和[奔跑的狗](output/vanishing-dog/README.md)各版的提示詞、參數與重建指令。執行原始碼可重建舊版，改寫提示詞並指定新版號即可製作變體。[第二版反推提示詞](docs/reverse-prompt.md#v2)以中英文說明從分鏡到雙語技能的流程，並保留首版原文。
+
+Git 保存索引、作品 README、各版原始碼、必要參數與選定分鏡。成片、測試片、快取與可重建素材僅存於本機。重新複製儲存庫後，工具會依 `source/vN/` 接續編號。續做已確認的分鏡時沿用原版號。
 
 ```text
-output/vanishing-dog/
-├── assets/v1/
-├── source/v1/
-├── analysis/v1/
-└── vanishing-dog-v1.mp4
+output/
+├── README.md
+└── vanishing-dog/
+    ├── README.md
+    ├── source/v1/
+    ├── analysis/v1/rig-board.png
+    ├── assets/v1/                 （按需產生）
+    └── vanishing-dog-v1.mp4       （本機成片）
 ```
 
 ## 專案儲存庫

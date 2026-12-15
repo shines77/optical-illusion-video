@@ -16,6 +16,8 @@
 
 언어 팩을 하나 선택하세요. 에이전트에게 해당 `SKILL.md`를 읽도록 요청하거나 스킬 폴더 전체를 앱의 스킬 디렉터리에 복사하세요. Codex에서는 `~/.codex/skills/`를 사용합니다. 스크립트와 참고 자료, 예제를 함께 보관하세요.
 
+두 스킬은 작업 공간의 `examples/` 폴더에 있는 [원본 영상](skills/optical-illusion-video-en/examples/running-dog.md)을 공유합니다. 처음 사용할 때 파일 크기와 SHA-256을 확인합니다. 전체 저장소를 복제했다면 오프라인에서도 사용할 수 있습니다. 파일이 없으면 인증 없이 원본을 내려받습니다. 중국어 간체 요청은 Gitee부터, 그 밖의 요청은 GitHub부터 시도하고 실패하면 다른 사이트로 전환합니다. 두 곳 모두 실패하면 파일 페이지와 저장 경로를 안내합니다. 비공개 저장소의 경우 읽기 권한이 있는 계정으로 로그인해 직접 내려받거나 전체 복제본에서 복사하세요.
+
 에이전트에게 설치를 요청할 수도 있습니다.
 
 ```text
@@ -33,11 +35,15 @@ $optical-illusion-video-en
 
 ## 뼈대 스토리보드에서 완성 영상까지
 
+[달리는 개 v5](skills/optical-illusion-video-en/references/running-dog.md)는 v4의 골격을 유지하고 끝이 비스듬한 붓 자국을 사용합니다. [달리는 말 v5](skills/optical-illusion-video-en/references/gallop-v5.md)는 38개 부위에 개별 텍스처를 적용하고 가까운 쪽 다리가 어깨와 엉덩이를 덮도록 합니다. 발굽이 땅에 닿을 때 배경과의 상대 이동량을 기준으로 각 발굽의 텍스처 영역을 골라 고정합니다. 두 예제는 각각 독립적으로 재현하고 검증할 수 있습니다.
+
+기본적으로 영상이 끊김 없이 반복됩니다. 속도와 길이를 동시에 맞출 수 없으면 에이전트가 선택 가능한 길이와 속도 변경 폭을 제시합니다. [개 v4 스토리보드](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png)는 v5에서도 사용합니다. 180프레임의 동작을 15초 동안 다섯 번 반복합니다. 31개 부위에 각기 다른 텍스처를 입히고 경계만 부드럽게 처리합니다. 외곽선, 내부 겹침, 일시 정지 시 이음새, 디코딩 후 처음과 끝의 연결을 따로 확인하세요.
+
 달리는 말 예제의 v3는 각 뼈의 로컬 좌표에 선을 고정합니다. v4는 뼈 길이를 고정하고 역운동학과 발굽 접지 제약을 적용합니다. 아래 스토리보드는 실제 렌더링과 같은 자세 계산 함수를 사용합니다. 청록색은 가까운 쪽, 주황색은 먼 쪽, 흰색은 척추와 꼬리입니다. 한 주기를 검토한 다음 텍스처를 연결하고 짧은 테스트 영상과 최종 결과를 확인합니다.
 
 [v3 뼈대와 로컬 텍스처](skills/optical-illusion-video-en/references/skeletal-animation.md) · [v4 스토리보드와 발굽 접지](skills/optical-illusion-video-en/references/gallop-v4.md)
 
-![v4 스토리보드와 발굽 접지](skills/optical-illusion-video-en/examples/vanishing-gallop-v4/rig-board.png)
+![말 v5 스토리보드와 레이어 순서](skills/optical-illusion-video-en/examples/vanishing-gallop-v5/rig-board.png)
 
 Python 3.10 이상, NumPy, OpenCV, FFmpeg, ffprobe, libx264가 필요합니다. 저장소 루트에서 다음 명령을 실행하면 파일을 쓰지 않고 의존성과 다음 버전 번호를 확인합니다. `--check-only`를 빼면 누락된 구성 요소의 설치를 시도합니다.
 
@@ -48,14 +54,19 @@ python -B skills/optical-illusion-video-en/scripts/version.py vanishing-dog
 
 ## 출력 및 버전 관리
 
-작품별로 `output/{video_title}/`에 저장합니다. 소재, 재실행용 스크립트, 테스트 영상, 진단 결과는 `v1`부터 버전별로 보관합니다. 아래는 로컬 출력 예시입니다. 생성된 영상과 제작 이력은 저장소에 포함되지 않습니다.
+[작품 목록](output/README.md)에서 [말](output/vanishing-gallop/README.md)과 [개](output/vanishing-dog/README.md)의 버전별 프롬프트, 설정 및 재현 명령을 확인하세요. 보관된 스크립트로 이전 버전을 재현하거나 프롬프트를 수정하고 새 번호로 변형을 만드세요. [두 번째 프로젝트 프롬프트](docs/reverse-prompt.md#v2)는 스토리보드부터 두 언어의 스킬 제작까지 중국어와 영어로 설명하며 초판도 보존합니다.
+
+Git은 목록, README, 각 버전의 소스 코드, 필수 매개변수와 선별한 스토리보드를 관리합니다. 완성 영상, 시험 영상, 캐시와 다시 만들 수 있는 자료는 로컬에 둡니다. 저장소를 복제한 뒤에는 `source/vN/`을 기준으로 다음 번호를 정합니다. 승인된 스토리보드로 작업을 이어갈 때는 기존 번호를 유지합니다.
 
 ```text
-output/vanishing-dog/
-├── assets/v1/
-├── source/v1/
-├── analysis/v1/
-└── vanishing-dog-v1.mp4
+output/
+├── README.md
+└── vanishing-dog/
+    ├── README.md
+    ├── source/v1/
+    ├── analysis/v1/rig-board.png
+    ├── assets/v1/                 (필요시 생성)
+    └── vanishing-dog-v1.mp4       (로컬 영상)
 ```
 
 ## 프로젝트 저장소
