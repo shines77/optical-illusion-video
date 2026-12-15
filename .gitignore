@@ -183,6 +183,8 @@ deploy/compose.env
 # Reproducible projects. Keep renders, trials, caches and assets local by default.
 /output/**
 !/output/README.md
+!/output/render_variant.py
+!/output/check_variant.py
 !/output/*/
 !/output/*/README.md
 !/output/*/source/

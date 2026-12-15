@@ -1,0 +1,9 @@
+{
+  "base": "vanishing-dog",
+  "size": [
+    1280,
+    720
+  ],
+  "seed": 77,
+  "crf": 14
+}

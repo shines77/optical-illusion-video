@@ -1,0 +1,14 @@
+{
+  "base": "vanishing-gallop",
+  "size": [
+    1080,
+    1080
+  ],
+  "square": {
+    "side": 1680,
+    "left": 86,
+    "top_pad": 350
+  },
+  "seed": 77,
+  "crf": 14
+}

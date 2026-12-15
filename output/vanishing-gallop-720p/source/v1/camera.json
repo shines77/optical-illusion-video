@@ -1,0 +1,9 @@
+{
+  "base": "vanishing-gallop",
+  "size": [
+    1280,
+    720
+  ],
+  "seed": 77,
+  "crf": 14
+}

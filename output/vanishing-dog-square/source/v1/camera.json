@@ -1,0 +1,14 @@
+{
+  "base": "vanishing-dog",
+  "size": [
+    1080,
+    1080
+  ],
+  "square": {
+    "side": 1680,
+    "left": 116,
+    "top_pad": 320
+  },
+  "seed": 77,
+  "crf": 14
+}
