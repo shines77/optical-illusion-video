@@ -6,9 +6,17 @@
 2. 执行下方命令。校验匹配时离线复用。文件缺失时使用对应站点的原始文件地址下载到临时目录，校验大小和 SHA-256 后才写入目标位置。网络错误、网页内容、截断或摘要不符都会触发备用站点。已有同名文件若校验不符，保留文件并告知冲突。
 3. 返回 `manual` 或无法自动下载时，用用户的语言按优先顺序给出两个页面和目标绝对路径，提示用户手动下载原版 MP4，必要时新建 examples 目录并将文件保存到指定位置。若网页不可用，也可从完整仓库复制原片。分析前重新校验，其他不依赖原片的工作可以继续。
 
-手动下载页面
+## 自动下载（raw）
 
-[GitHub](https://github.com/shines77/optical-illusion-video/tree/master/examples/GPT-6.3-Astra-running-dog.mp4) · [Gitee](https://gitee.com/shines77/optical-illusion-video/tree/master/examples/GPT-6.3-Astra-running-dog.mp4)
+[GitHub](https://github.com/shines77/optical-illusion-video/raw/refs/heads/master/examples/GPT-6.3-Astra-running-dog.mp4) · [Gitee](https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-Astra-running-dog.mp4)
+
+## 手动下载（blob）
+
+脚本使用匿名请求。仓库为私有时，请在浏览器中用有读取权限的账号登录后打开文件页面，或从已获授权的完整仓库复制原片。不要在链接中填写凭据。
+
+[GitHub](https://github.com/shines77/optical-illusion-video/blob/master/examples/GPT-6.3-Astra-running-dog.mp4) · [Gitee](https://gitee.com/shines77/optical-illusion-video/blob/master/examples/GPT-6.3-Astra-running-dog.mp4)
+
+## 在工作区根目录执行
 
 ```powershell
 $ref = & $py -B "$skill/scripts/ensure_reference.py" --language $language --workspace (Get-Location).Path | ConvertFrom-Json

@@ -26,6 +26,26 @@ class ReferenceTest(unittest.TestCase):
         other = ROOT / "skills/optical-illusion-video-en/scripts"
         self.assertEqual((other / "ensure_reference.py").read_bytes(), Path(ref.__file__).read_bytes())
 
+    def test_raw_requests_and_manual_file_pages(self):
+        base = "shines77/optical-illusion-video"
+        clip = "examples/GPT-6.3-Astra-running-dog.mp4"
+        raw = [
+            f"https://github.com/{base}/raw/refs/heads/master/{clip}",
+            f"https://gitee.com/{base}/raw/master/{clip}",
+        ]
+        pages = [f"https://{host}/{base}/blob/master/{clip}" for host in ("github.com", "gitee.com")]
+        for lang in ("zh-Hans", "zh-Hant", "en", ""):
+            with self.subTest(lang=lang), patch.object(ref, "urlopen", side_effect=TimeoutError()) as request:
+                result = ref.ensure(self.workspace, lang)
+                order = -1 if lang == "zh-Hans" else 1
+                self.assertEqual([call.args[0] for call in request.call_args_list], raw[::order])
+                self.assertEqual(result["status"], "manual")
+                self.assertEqual(result["urls"], pages[::order])
+        for name in ("optical-illusion-video", "optical-illusion-video-en"):
+            policy = (ROOT / "skills" / name / "examples/running-dog.md").read_text(encoding="utf8")
+            for url in raw + pages:
+                self.assertIn(f"({url})", policy)
+
     def test_download_once(self):
         with patch.object(ref, "urlopen", return_value=io.BytesIO(self.data)) as request:
             self.assertEqual(ref.ensure(self.workspace, "zh-Hans")["source"], "gitee.com")

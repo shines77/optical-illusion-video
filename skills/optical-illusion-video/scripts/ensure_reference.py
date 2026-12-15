@@ -14,7 +14,7 @@ SIZE = 10127514
 SHA = "67f2486f1248f727577ebcd45f1d19619cbff98dfa7b5100064d15db8dd7ca27"
 REPO = "shines77/optical-illusion-video"
 RAW = {
-    "github.com": f"https://raw.githubusercontent.com/{REPO}/master/examples/{NAME}",
+    "github.com": f"https://github.com/{REPO}/raw/refs/heads/master/examples/{NAME}",
     "gitee.com": f"https://gitee.com/{REPO}/raw/master/examples/{NAME}",
 }
 
@@ -69,7 +69,7 @@ def ensure(workspace, language):
         result,
         status="manual",
         instruction=f"Please download the original video manually and save it to {path}",
-        urls=[f"https://{h}/{REPO}/tree/master/examples/{NAME}" for h in hosts],
+        urls=[f"https://{h}/{REPO}/blob/master/examples/{NAME}" for h in hosts],
     )
 
 

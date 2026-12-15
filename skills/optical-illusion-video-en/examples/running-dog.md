@@ -6,9 +6,17 @@ Keep one copy at `examples/GPT-6.3-Astra-running-dog.mp4` under the user's works
 2. Run the command below. A matching file is reused offline. For a missing file, the script requests raw bytes from the corresponding host, validates size and SHA-256 in a temporary directory, then publishes the file. A network error, HTML response, partial file or wrong hash triggers the second host. Preserve a conflicting local file and explain the conflict.
 3. On `manual` or when downloads are unavailable, give both links in priority order and the absolute destination in the user's language. Ask the user to download the original MP4 from either page, create the examples directory if needed and save the file at the specified path. If a page is unavailable, they can also copy the original from a full checkout. Recheck before analysis. Continue work that does not require the clip.
 
-Original file pages for manual download
+## Automatic download (raw)
 
-[GitHub](https://github.com/shines77/optical-illusion-video/tree/master/examples/GPT-6.3-Astra-running-dog.mp4) · [Gitee](https://gitee.com/shines77/optical-illusion-video/tree/master/examples/GPT-6.3-Astra-running-dog.mp4)
+[GitHub](https://github.com/shines77/optical-illusion-video/raw/refs/heads/master/examples/GPT-6.3-Astra-running-dog.mp4) · [Gitee](https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-Astra-running-dog.mp4)
+
+## Manual download (blob)
+
+The script makes anonymous requests. For a private repository, open the file page in a browser signed in with read access, or copy the file from an authorized checkout. Keep credentials out of the URL.
+
+[GitHub](https://github.com/shines77/optical-illusion-video/blob/master/examples/GPT-6.3-Astra-running-dog.mp4) · [Gitee](https://gitee.com/shines77/optical-illusion-video/blob/master/examples/GPT-6.3-Astra-running-dog.mp4)
+
+## Run from the workspace root
 
 ```powershell
 $ref = & $py -B "$skill/scripts/ensure_reference.py" --language $language --workspace (Get-Location).Path | ConvertFrom-Json
