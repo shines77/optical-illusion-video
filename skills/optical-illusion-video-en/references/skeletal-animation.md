@@ -17,6 +17,10 @@ Use this workflow for joints, mechanical parts and segmented curves. Check the s
 5. **Project by segment.** With row vectors, a local center p, half-axis d, orthogonal rotation R and world origin o give a center `p @ R + o` and half-axis `d @ R`. Add and subtract the half-axis to get endpoints. Test the center against the part ID and keep the complete stroke. Sort, antialias and soften all layers consistently. If the subject need not vanish on pause, adapt shading to its material.
 6. **Test at least one full cycle.** Fresh particles flicker and hard clipping reveals edges in stills. When the subject fades during playback, check for matching velocities, incorrect occlusion or insufficient field coverage. Correlate corresponding local patches across time, excluding changed visibility. This measures texture stability. Check bone lengths and playback separately.
 
+### Check occlusion separately
+
+Identify the side facing the camera. A coherent trunk can share one local frame with a changing visible area as it folds. For a right-side view of a running dog, the right legs sit in front of the head and neck, followed by the trunk and the left legs. Paint in reverse order. Adapt the order to the actual viewpoint. Show hidden joints on the rig and use the visible part IDs for a separate color-coded view. Inspect both shoulders and hips during contact, crossing and collection. For a layer-only revision, compare named joints and full silhouettes frame by frame to catch unintended motion changes.
+
 ## Reusable interface
 
 The [v3 renderer](../examples/vanishing-gallop-v3/render.py) accepts `Scene(seed, count, rig=my_pose, scroll=dx)`. A positive dx moves the field left each frame. The field wraps over the full movie. Ensure `count * dx` covers the frame width plus 40 pixels. Replace this calculation for other motions. Copy the scripts to this revision's source folder, adjust dimensions, frame rate, strokes and encoding, then call `scene.render(frame_index, phase)` to obtain BGR frames.

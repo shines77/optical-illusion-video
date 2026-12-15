@@ -54,14 +54,19 @@ python -B skills/optical-illusion-video/scripts/version.py vanishing-dog
 
 ## 输出和版本管理
 
-每个作品保存在 `output/{video_title}/`。素材、可重跑脚本、试片和诊断结果按 `v1`、`v2` 依次归档。下例展示本地输出结构，成片和历史资源不会随仓库分发。
+从 [作品与版本索引](output/README.md) 查看已完成的版本和待确认的分镜。[消失的奔马](output/vanishing-gallop/README.md) 和 [奔跑的狗](output/vanishing-dog/README.md) 按版本提供可复制的技能提示词、制作参数和复现命令。要重建已有版本，直接运行对应的源码。要创作变体，复制该版提示词并选择新版本号。
+
+Git 保存索引、作品 README、各版源码、必要的小型参数和选定分镜。下例中成片、试片、缓存与可重建素材保留在本地。新拉取的仓库可通过 `source/vN/` 接续编号，继续审核分镜时沿用原版号。
 
 ```text
-output/vanishing-dog/
-├── assets/v1/
-├── source/v1/
-├── analysis/v1/
-└── vanishing-dog-v1.mp4
+output/
+├── README.md
+└── vanishing-dog/
+    ├── README.md
+    ├── source/v1/
+    ├── analysis/v1/rig-board.png
+    ├── assets/v1/                 （按需生成）
+    └── vanishing-dog-v1.mp4       （本地成片）
 ```
 
 ## 项目仓库

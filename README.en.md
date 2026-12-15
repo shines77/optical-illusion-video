@@ -48,14 +48,19 @@ python -B skills/optical-illusion-video-en/scripts/version.py vanishing-dog
 
 ## Output and revisions
 
-Each project lives in `output/{video_title}/`. Assets, reproducible scripts, trials and diagnostics are grouped by revision, starting at `v1`. This example shows local output. Generated movies and production history stay outside the repository.
+The [project index](output/README.md) lists completed revisions and storyboards awaiting review. The [galloping horse](output/vanishing-gallop/README.md) and [running dog](output/vanishing-dog/README.md) pages include a reusable skill prompt, settings and reproduction commands for each revision. Run the archived scripts to rebuild a revision. To create a variation, adapt its prompt and choose a new revision number.
+
+Git tracks the index, project READMEs, versioned source, required small parameter files and selected storyboards. Movies, trials, caches and reproducible assets stay local. On a fresh checkout, the version tool reads `source/vN/` to find the next free number. Resume a pending storyboard under its existing number.
 
 ```text
-output/vanishing-dog/
-├── assets/v1/
-├── source/v1/
-├── analysis/v1/
-└── vanishing-dog-v1.mp4
+output/
+├── README.md
+└── vanishing-dog/
+    ├── README.md
+    ├── source/v1/
+    ├── analysis/v1/rig-board.png
+    ├── assets/v1/                 (as needed)
+    └── vanishing-dog-v1.mp4       (local render)
 ```
 
 ## Project repositories

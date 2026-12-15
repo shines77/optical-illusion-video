@@ -80,12 +80,21 @@ Keep all generated files inside `output/{video_title}/`. Reservation creates the
 
 | Contents | Relative path |
 | --- | --- |
+| Revision history, skill invocation prompts and reproduction steps | `README.md` |
 | Finished video | `{video_title}-vN.mp4` |
 | Images, textures, models and audio | `assets/vN/` |
 | Reproducible scripts, settings, seeds and dependencies | `source/vN/` |
 | Trials, keyframes, diagnostics and checks | `analysis/vN/` |
 
 Preserve scripts and inputs per revision. Copy earlier scripts before editing. Record the source revision of any reused read-only asset. Keep templates and completed revisions intact. Resume interrupted work in its existing unfinished revision. Check for conflicts if a movie already exists.
+
+### Save the prompt and reproduction steps
+
+After reserving a revision, create or update the project index in `output/README.md`. Link to `output/{video_title}/README.md` and append a section there for this revision. Preserve earlier prompts and changes. Update both statuses when submitting or revising a storyboard and when delivering the movie. Resume a pending review under the same number without reserving it again.
+
+1. Save a self-contained invocation prompt in a Markdown `text` block starting with `$optical-illusion-video-en`. Keep the user's essential wording and spell out inherited specifications, action, timing, reference paths, image generation preferences, review gates and confirmed changes. Identify reconstructed prompts and production choices. Expand references such as “same as before”. Remove credentials and unrelated private information.
+2. Outside the prompt, document relative paths, source entry points, required inputs and origins, dependencies, seeds, key settings, the actual image tool or procedural method, and reproduction and verification commands from the workspace root. Distinguish creating a variation from rebuilding with archived scripts. For storyboard-only delivery, list the storyboard commands and pending decisions. Keep the status at review until the movie is complete.
+3. Follow the host repository's Git conventions for the index, project READMEs, versioned source, small required parameter files and selected boards. Check ignore rules and the file list for missing inputs on a fresh checkout. Document access and redistribution rights for irreplaceable assets. Keep movies, trials, frame sequences, caches and routine diagnostics local by default. Link to tracked files and use relative path text for local artifacts. Include the project README in the handoff.
 
 ## Build the animation
 
