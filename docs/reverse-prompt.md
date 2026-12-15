@@ -86,14 +86,15 @@ End an empty-brief prompt with the one-line example in the skill's language. For
 ```text
 你是一名视觉错觉设计师、骨骼动画师和视频工程师。请先完成下面的示范作品，再把方法整理为两个独立可用的通用 Agent 技能。空白项目也应能按照本提示词开始制作。
 
-一句话要求：帮我制作一个宽高比 16:9，1080p，60帧/秒，时长15秒的 Mp4 视频，动画效果是一匹奔跑中的马。
+一句话要求：帮我制作一个宽高比 1:1、分辨率 1080x1080、60 帧/秒、时长 15 秒的 MP4 视频，画面是一匹奔跑中的马，配上欢快、节奏鲜明的背景音乐。
 
 目标是“播放显形、暂停消失”。侧面跟拍一匹向右奔跑的马，头颈、躯干、四肢、鬃毛与尾巴在运动中可辨。暂停任意一帧，应尽量只见深底红蓝金杂纹。全片只用正常视频帧，不使用描边、阴影、文字、播放器事件或暂停换图。优先用程序化骨架和纹理。如需额外图片素材，使用 ChatGPT ImageGen，记录实际可核实的版本。
 
 一、先准备环境、参考和版号
 检查 Python 3.10+、NumPy、OpenCV、FFmpeg、ffprobe 与 libx264，优先复用可用环境，缺失时尝试安装并复检。Python 包优先隔离安装。记录解释器、依赖、种子和命令。
 以工作区 examples/GPT-6.3-Astra-running-dog.mp4 为参考。缺失时按下文的原片策略取得。分析多组连续帧和暂停帧，测背景平移并对齐相邻帧取绝对差，分别估计步态周期、支撑点速度与背景速度。按相同显示尺寸比较笔触方向、密度、灰度分位数和纹理自相关半宽。只把能测到的现象当作事实，分开说明关于原作者骨架的推断。
-使用 output/vanishing-gallop/。新作品从 v1 开始，先检查已有源码和成片，保留所有旧版资源。用 1920×1080、60 fps、15 秒、900 帧、无声 H.264 MP4，5 轮，每轮 180 帧。先算好周期，种子 77。这里的示范参数仅用于这匹马。
+使用 output/vanishing-gallop-square/。先检查已有源码和成片，新作品从 v1 开始，已有作品按下一空闲版号制作，保留历史版本。输出 1:1、1080x1080、60 fps、15 秒、900 帧的 H.264 MP4，配欢快、节奏鲜明的背景音乐。步态共 5 轮，每轮 180 帧，种子 77。
+本例的姿态、贴图、接地坐标和位移均以缩放前的工作画布为准。按整轮动作范围取景，向上下延展连续背景。原生前景下移 350 像素，从 x=86、y=0 起取 1680×1680，合成后等比缩至 1080x1080。画面和位移同步缩放 9/14，背景在成片中每帧左移 9 像素。检查所有相位的头尾和四蹄是否完整入画。
 
 二、先交付分镜，等我确认
 从首版起用同一套姿态函数驱动分镜和成片。先定脊柱起伏、俯仰、肩髋轨迹和两侧相位差。每腿五段定长骨链，依次定义落地、支撑、离地和摆动。用加权阻尼最小二乘逆运动学求解，再正向重建。支撑时锁蹄底高度和方向，本例地面 y=933，承重蹄每帧左移约 10.31 像素。前伸时允许自然接近伸直，避免关节反折或突然锁死。只在摆动期平滑错开蹄端，再解骨链。八段马尾、七束鬃毛逐段滞后。
@@ -102,11 +103,12 @@ End an empty-brief prompt with the one-line example in the skill's language. For
 
 三、确认后绑定持久纹理
 为 38 个部件分别建局部贴图，四周预留 48 像素。用固定种子生成略弯的斜切短笔触，固定每笔的位置、笔轴、宽度、色彩和叠印顺序。逐帧逆变换采样，避免重抽纹理和纹理在骨段上滑动。背景与主体用独立样本，匹配颜色、密度、尺度、方向和锐度。
-每个输出像素用 4×4 子像素判断最前可见层。外缘和内部重叠都先计算各层覆盖率，窄带平滑权重（本例高斯 σ=2.8 像素），再混合各自独立采样的颜色和剩余背景权重。避免按笔触中心保留整笔造成毛刺，避免整帧模糊。
+工作画布的每个像素用 4×4 子像素判断最前可见层。外缘和内部重叠都先计算各层覆盖率，窄带平滑权重（本例高斯 σ=2.8 像素），再混合各自独立采样的颜色和剩余背景权重。避免按笔触中心保留整笔造成毛刺，避免整帧模糊。
 背景每帧向左 14 像素，承重蹄相对背景每帧移动约 3.69 像素。先从每只蹄的局部图块选亮度和对比度接近背景的区域，本例灰度均值 53±2.2、标准差 43±3。优先选择沿位移方向相隔 4 像素时变化较大的区域。每只蹄只选一次，整个循环固定。换主体或配色时重新测量，不能直接照搬奔狗的背景速度。
 先渲染一轮 180 帧试片，分别看承重、收腿、交叉、头颈、鬃尾和暂停接缝。试片只验证动作。完整背景条带长 12600 像素，跨条带笔触也要连续。可以缓存一轮前景及覆盖权重，背景必须独立滚动五轮才闭合。
 
 四、验证与交付
+选用原创或可在目标平台发布的 BGM，记录来源。可用 160 BPM、4/4 拍，每轮 3 秒正好 8 拍，全片 40 拍。让重拍呼应落蹄，按整拍循环。听检解码后的首尾衔接，确认没有爆音、空拍或音画漂移。静音回看，确认运动本身足以显形。
 输出帧 0 至 899，虚拟帧 900 与首帧逐像素比较，核对速度连续性，禁止在末尾复制首帧。H.264 使用 yuv420p、BT.709、CRF 15，每 180 帧设置关键帧。用 ffprobe 核对规格、音轨和关键帧位置，用 FFmpeg 完整解码。对比末帧到首帧和片内四个同相位接点的普通差分与背景补偿残差。提供片尾一秒接片头一秒的检查片。
 并排展示静帧和背景补偿差分。分别统计外缘、内部遮挡和同层相邻像素灰度差，观察细腿与蹄端。排除遮挡，在骨段局部坐标核对跨帧纹理稳定性。记录支撑和摆动的差异。有旧版时同相位对照，说明改进、退步和未验证之处。平均亮度或单项分数不能证明暂停完全隐形。只有解码与抽帧分析时如实说明。交付正片、分镜、对照、验证结果与源码链接。
 
@@ -121,6 +123,7 @@ https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-As
 提供离线测试和独立联网脚本 tests/test_reference_live.py。用 --count 指定每站每模式的次数，--mode python 走正常流程，curl 模式模拟三次 Python 失败再由真实 curl 下载，both 运行两种模式。每轮用空临时目录，轮换中英文技能，记录各次尝试、客户端、站点、耗时及错误。验证大小、SHA-256、与已有原片逐字节一致和再次调用时的缓存复用，备用站成功单独记录。
 curl 无法安装或全部下载失败时按优先顺序提供两个站点的 /tree/master/examples 目录链接和目标绝对路径。请用户打开目录，点击 GPT-6.3-Astra-running-dog.mp4，下载原片并按原名保存，也可从完整仓库复制。继续完成不依赖参考片的工作。
 技能应接受任意主体、动作和规格，按需求选运动显形、似动、旋转反转、透视、色彩或图案错觉。按机制设计验收方法。仅在需要关节运动时使用骨架。默认无缝循环，预检所有独立周期。若原速度与时长冲突，给出保持速度的可行时长、保持时长的整轮变速幅度或保留原设置的接缝影响，等用户选择。
+在所有语种的 README 和两套技能中写明发布建议，统一使用上面的 1:1、1080x1080 配乐示例。视频规格包括发布平台、观看设备和声音偏好。X（Twitter，x.com）、抖音、TikTok、小红书等手机信息流推荐 1:1。X 桌面端的阅读栏宽度也有限，仍推荐方形。主要面向电脑端观看时，如哔哩哔哩（bilibili.com），推荐 16:9 横屏。建议搭配欢快、节奏鲜明的 BGM。用户已指定画幅、配乐或静音时遵循其要求。
 空请求时展示原片或下载页，依次询问动画效果与要求、视频规格、ImageGen 工具与模型。列出宿主默认项和所有实测可用选项。Codex 默认 gpt-image-2.6 或更高版本，Antigravity 默认 Nano Banana 3 或更高版本，豆包及豆包工作默认 SeeDream 5.0 Pro、SeeDream 5.5 或更高版本。未知平台先探测，区分默认文案与可验证版本。允许自定义模型、MCP、其他技能或无需生图。将开头的一句话要求原样放在回复最后，英文包用英文等义句。收到回答后汇总标题、版号和方案，等确认。已有明确授权时按范围执行，只追问影响结果的缺项。
 每个作品保存在 output/{video_title}/。用 README.md 逐版保存可复制的调用提示词、参数、素材来源、命令、验证与局限，同步 output/README.md。成片为 {video_title}-vN.mp4，素材、源码和诊断分别在 assets/vN/、source/vN/、analysis/vN/。版本按已有最高编号递增，续做已确认分镜时沿用原版号。Git 跟踪索引、说明、每版源码、必要参数和选定分镜，成片、试片和缓存留在本地。示例使用脚本、参数和分镜，在空目录验证可重建。保留已有奔马 v3–v5 和奔狗 v4–v5 的教学差异，不虚构未制作的版本。
 ```
@@ -130,14 +133,15 @@ curl 无法安装或全部下载失败时按优先顺序提供两个站点的 /t
 ```text
 Act as an optical illusion designer, character animator and video engineer. Complete the demonstration below, then package the workflow as two independent, general-purpose agent skills. The brief must work in a fresh project.
 
-One-line request: Make a 16:9, 1080p, 60 fps, 15-second MP4 video of a galloping horse.
+One-line request: Make a 15-second MP4 of a galloping horse in 1:1 at 1080x1080 and 60 fps, with upbeat background music and a clear beat.
 
 Reveal the horse through motion. In a tracked side view, the horse runs right. Its head, neck, trunk, four legs, mane and tail should read during playback. On pause, each frame should look like a uniform field of red, blue and gold strokes on a dark background. Use ordinary video frames without outlines, shadows, captions or player-state tricks. Prefer procedural rigging and materials. If extra artwork is necessary, use ChatGPT ImageGen and record the verifiable model details.
 
 1. Prepare the environment, reference and revision
 Check Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe and libx264. Reuse a working environment. Attempt to install missing dependencies, isolate new Python packages and recheck. Record the interpreter, dependencies, seed and commands.
 Study examples/GPT-6.3-Astra-running-dog.mp4 in the workspace. If missing, apply the reference policy below. Examine stills and adjacent frames. Estimate translation, align the background and compute absolute differences. Measure stride duration, contact velocity and scroll independently. Compare stroke directions, density, gray percentiles and texture autocorrelation half-width at a consistent display size. Distinguish observations from hypotheses about the original rig.
-Use output/vanishing-gallop/. Check existing source and movies first. Start a new project at v1 and keep all prior versions. For this horse use 1920×1080, 60 fps, 15 seconds, 900 frames, silent H.264 MP4, five strides of 180 frames and seed 77. Plan the periods before rendering. These settings belong to this demonstration.
+Use output/vanishing-gallop-square/. Check existing source and movies first. Start a new project at v1 or use the next available revision for an existing project. Preserve all earlier versions. Deliver a 1:1, 1080x1080 H.264 MP4 at 60 fps for 15 seconds (900 frames), with upbeat background music and a clear beat. Use five 180-frame strides and seed 77.
+All pose, texture, contact and motion measurements below refer to the working canvas before scaling. Frame the full motion cycle and extend the continuous background above and below. Shift the native foreground down 350 pixels. Take a 1680×1680 viewport starting at x=86, y=0 and scale the composite uniformly to 1080x1080. The 9/14 scale applies to motion too, so the final background travels left 9 pixels per frame. Keep the head, tail and all four hooves in frame throughout the cycle.
 
 2. Deliver the storyboard and wait for approval
 Use one pose function for the board and final animation from the first revision. Animate spine lift and pitch, shoulder and hip paths and the phase offset between sides. Give each leg five fixed-length links. Define landing, stance, release and swing. Solve joint angles with weighted damped least squares, then rebuild endpoints with forward kinematics. Lock sole height and angle during stance at ground y=933, moving left about 10.31 px/frame. Allow natural near-extension without flips or abrupt locking. Offset targets smoothly only during swing and solve again. Add progressive delay to eight tail links and seven mane tufts.
@@ -146,11 +150,12 @@ Show 12 poses with frame numbers, time, ground, spine, near and far sides and oc
 
 3. Bind persistent materials after approval
 Give the 38 parts independent local maps with 48 pixels of padding on each side. Seed slightly curved chisel strokes once. Keep position, axis, width, color and paint order stable. Inverse-sample the maps with each bone to prevent sliding or random changes. Match color, density, scale, orientation and sharpness across independently generated foreground and background samples.
-Resolve the frontmost owner at 4×4 subpixel positions per output pixel. For silhouettes and internal overlaps, smooth coverage weights in a narrow band using Gaussian sigma 2.8 px here. Combine independently sampled colors with the remaining background weight. Reject center-only stroke visibility that leaves protruding tips. Avoid blurring the entire frame.
+Resolve the frontmost owner at 4×4 subpixel positions per pixel of the working canvas. For silhouettes and internal overlaps, smooth coverage weights in a narrow band using Gaussian sigma 2.8 px here. Combine independently sampled colors with the remaining background weight. Reject center-only stroke visibility that leaves protruding tips. Avoid blurring the entire frame.
 Scroll left at 14 px/frame. Planted hooves move about 3.69 px/frame relative to the background. In each hoof map, shortlist patches near background luminance and contrast, here gray mean 53 ± 2.2 and standard deviation 43 ± 3. Favor variation across four pixels in the slip direction. Choose once per hoof and lock the offset. Recalculate for other subjects and palettes. The dog’s scroll speed would leave too little slip here.
 Preview one 180-frame stride. Inspect stance, recovery, crossings, neck, mane, tail and static seams separately. The trial checks the gait. The seamless background strip spans 12,600 pixels with consistent strokes across its wrap. Cache foreground contributions and coverage for one stride if helpful. Keep the background moving independently for all five strides.
 
 4. Verify and deliver
+Use original background music or a track cleared for the target platform and record the source. For example, at 160 BPM in 4/4 time each three-second stride spans eight beats, for 40 beats in total. Align accents with hoof strikes and loop on whole beats. Listen across the decoded join for clicks, gaps and drift. Check that motion alone reveals the horse on mute.
 Encode frames 0 through 899. Compare virtual frame 900 to frame zero pixel by pixel and verify velocity across the wrap. Never append a duplicate first frame. Use H.264, yuv420p, BT.709, CRF 15 and a keyframe every 180 frames. Check settings, audio streams and keyframes with ffprobe and decode the full file with FFmpeg. Compare raw and background-compensated changes at the decoded wrap and the four corresponding internal joins. Provide a preview joining the last second to the first.
 Show stills next to aligned differences. Measure neighboring gray steps across outer edges, internal occlusions and within layers separately. Inspect thin limbs and hooves. Check temporal texture stability in bone-local coordinates excluding occlusions. Report stance and swing separately. Compare prior revisions at matched phases when available. State gains, regressions and unverified effects. Average brightness alone cannot establish disappearance. Disclose when testing was limited to decoding and frame analysis. Link the movie, board, comparison, verification results and source.
 
@@ -165,6 +170,7 @@ Use http.client.HTTPSConnection with HTTP/1.1 defaults. Close each response and 
 Include offline tests and a standalone tests/test_reference_live.py. Use --count per host and mode. Run normal downloads with --mode python, simulate three Python failures before a real curl download with --mode curl, or run both with --mode both. Alternate skill editions in fresh temporary directories. Record attempts, client, host, elapsed time and errors. Verify size, SHA-256, byte equality against the local original when present and cache reuse. Record mirror recovery separately.
 If curl installation or all downloads fail, give both /tree/master/examples directory links in priority order and the absolute destination. Ask the user to open either directory, select GPT-6.3-Astra-running-dog.mp4 and download it under the same name, or copy it from a full checkout. Continue independent work.
 Accept arbitrary subjects, actions and formats. Choose motion camouflage, apparent motion, rotation reversal, perspective, color or pattern illusions as appropriate. Define tests for the chosen mechanism. Rig only articulated subjects. Default to seamless loops. Preflight all independent periods. If duration conflicts with speed, offer feasible durations at the original rate, percentage rate changes for complete cycles at the requested duration and the effect of retaining both settings. Wait for the user's choice.
+Include publishing guidance in every README language and both skills, using the 1:1, 1080x1080 example with music above. Cover the platform, viewing device and audio preferences under video settings. Recommend 1:1 for mobile feeds on X (Twitter, x.com), Douyin, TikTok and Xiaohongshu. Prefer square on desktop X too because its reading column limits the display width. Recommend 16:9 landscape for audiences watching primarily on computers, for example on Bilibili (bilibili.com). Suggest upbeat background music (BGM) with a clear beat. Honor explicit framing, soundtrack or silence requests.
 For an empty brief, show the reference or download pages and ask about effect and action, video settings and ImageGen tools and models. Show host defaults and all discoverable options. Codex defaults to gpt-image-2.6 or later, Antigravity to Nano Banana 3 or later, Doubao and Doubao Work to SeeDream 5.0 Pro, SeeDream 5.5 or later. Probe unknown hosts. Distinguish configured defaults from verified model versions. Allow custom models, MCP, other skills or no image generation. End with the exact one-line example above in the skill's language. After receiving answers, summarize the plan, title and revision and wait for confirmation. Honor prior authorization and ask only about gaps that affect the result.
 Use output/{video_title}/. In its README.md record a copyable prompt per revision, settings, asset sources, commands, checks and limitations. Update output/README.md. Save {video_title}-vN.mp4, assets/vN/, source/vN/ and analysis/vN/. Increment the highest existing revision unless resuming an approved storyboard. Track indexes, documentation, each revision's source, required parameters and selected boards in Git. Keep renders, trials and caches local. Ship scripts, parameters and boards as examples and verify a rebuild in an empty folder. Preserve existing horse v3–v5 and dog v4–v5 examples for comparison. Do not invent missing historical revisions.
 ```
