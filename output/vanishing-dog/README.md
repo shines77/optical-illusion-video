@@ -11,6 +11,7 @@
 | [v3](source/v3/README.md) | 已完成 | 168.8 | [分镜](analysis/v3/rig-board.png) · [分层图](analysis/v3/layers.png)，整体躯干、掌面滚动和笔触混色 |
 | [v3 循环修订](source/v3/README.md) | 已完成 | 180 | 5 轮，背景和动作一起闭合，原片保留 |
 | [v4](source/v4/README.md) | 已完成 | 180 | [分镜](analysis/v4/rig-board.png) · [三列对照](analysis/v4/layers.png)，调整腹下爪尖间距，独立贴图与平滑遮挡 |
+| [v5](source/v5/README.md) | 已完成 | 180 | [复用 v4 分镜](analysis/v5/rig-board.png)，斜切笔触、承重显形和静帧接缝 |
 
 ## 调用技能的提示词
 
@@ -65,6 +66,15 @@ $optical-illusion-video
 ```
 
 已完成 [v4 正片、验证与三片对照](source/v4/README.md)。成片为本地 `vanishing-dog-v4.mp4`，原速对照为 `analysis/v4/comparison.mp4`，边缘细节为 `analysis/v4/vanishing-dog-v4-edges.png`。
+
+### v5
+
+```text
+$optical-illusion-video
+参考 examples/GPT-6.3-Astra-running-dog.mp4 和 vanishing-dog v4。直接制作第 5 版奔跑的狗，复用已确认的 v4 骨架、遮挡和步频，向右奔跑，播放显形、暂停融入杂纹。16:9、1920×1080、60 fps、15 秒、无声 H.264 MP4，每轮 180 帧，共 5 轮无缝循环。用种子 77 程序绘制深底蓝红金短笔触。改善笔触质感、承重脚爪辨识度与暂停隐形，保持自然伸肘和尾链。对比原片与 v4，保留所有历史资源和脚本。
+```
+
+[重建 v5 和对照视频](source/v5/README.md)。本地文件为 `vanishing-dog-v5.mp4`、`analysis/v5/comparison.mp4` 和 `analysis/v5/loop-join.mp4`。步态不变，独立背景每帧左移 10 像素。
 
 ## 从源码复现
 
