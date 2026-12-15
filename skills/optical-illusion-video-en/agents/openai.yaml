@@ -1,4 +1,4 @@
 interface:
   display_name: "Optical Illusion Video (English)"
   short_description: "Design, render and test motion and visual illusions"
-  default_prompt: "Use $optical-illusion-video-en to make an optical illusion video. Check dependencies, show the original running dog, ask about the effect, video settings and image tools, then confirm the revision before rendering."
+  default_prompt: "Use $optical-illusion-video-en to make an optical illusion video. Check dependencies, show the original running dog, ask about the effect, video settings, image tools and who will handle music, then confirm the revision before rendering."

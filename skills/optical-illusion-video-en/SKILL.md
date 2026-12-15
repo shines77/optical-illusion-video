@@ -31,21 +31,24 @@ On first use in each workspace, follow the [running dog download policy](example
 
 ## Collect the brief and confirm the revision
 
-Read the request and conversation first. Discover image tools as described below. If the user invokes the skill without requirements, present these three items, include a clickable link to the original reference or its download pages and wait for a reply. Before confirmation, do not create a project folder, images, scripts or renders.
+Read the request and conversation first. Discover image tools as described below. If the user invokes the skill without requirements, present these four items, include a clickable link to the original reference or its download pages and wait for a reply. Before confirmation, do not create a project folder, images, scripts or renders.
 
 1. **Effect and animation.** What should viewers see? Ask about subject, action, illusion, visual style and pace. Invite reference images or videos and ask what to retain or improve.
-2. **Video settings.** Ask where the video will be posted and whether most viewers will use phones or computers. Ask for aspect ratio, resolution, frame rate, duration, file format and a preference for music, other sound or silence. Explain that seamless looping is the default. Use the publishing guidance below for unspecified settings.
+2. **Video settings.** Ask where the video will be posted and whether most viewers will use phones or computers. Ask for aspect ratio, resolution, frame rate, duration and file format. Explain that seamless looping is the default. Use the publishing guidance below for unspecified settings.
 3. **Image generation.** Will the project need generated assets? Show the host default first, then all other available tools and versions. Allow custom models, MCP, another skill or no generated assets.
+4. **Background music (BGM).** Who will handle the soundtrack? Offer two options.
+   1. Have the agent create the music and mix it into the video.
+   2. I will find and add my own music. Have the agent produce the video only.
 
 In the brief and when troubleshooting motion camouflage, link to the verified workspace file `examples/GPT-6.3-Astra-running-dog.mp4` when available. Explain that the animal appears during playback and dissolves into texture when paused. Invite the user to describe another illusion. Keep all videos outside the skill. Save trials and finished videos in their own `output/{video_title}/` folders. Examples may include storyboards and scripts.
 
 When no requirements are supplied, end the reply with the exact example below, after all questions, reference links and available models. For an incomplete brief, ask only about missing items and optionally finish with the same example. Append nothing after it. These example settings and the horse do not establish defaults.
 
 ```text
-One-line request: Make a 15-second MP4 of a galloping horse in 1:1 at 1080x1080 and 60 fps, with upbeat background music and a clear beat.
+One-line request: Make a 15-second MP4 of a galloping horse in 1:1 at 1080x1080 and 60 fps.
 ```
 
-After receiving the answers, derive a short `video_title` or reuse the existing project directory. Inspect its history without writing. Summarize the effect, settings, image tool choice, title and next revision. Ask whether to make this revision and wait for explicit confirmation. Update the summary if the user changes the plan. Silence does not grant approval.
+After receiving the answers, derive a short `video_title` or reuse the existing project directory. Inspect its history without writing. Summarize the effect, settings, image tool choice, soundtrack choice, title and next revision. Ask whether to make this revision and wait for explicit confirmation. Update the summary if the user changes the plan. Silence does not grant approval.
 
 For a specific initial request, reuse stated details and carry forward unchanged settings. Only ask about gaps or conflicts that affect the result. Proceed directly if the user has already specified and requested the revision. Start new projects at v1. For existing projects use the next number above the highest revision. Explain conflicts before proceeding and preserve earlier work.
 
@@ -55,7 +58,8 @@ Include relevant recommendations under video settings. Honor explicit choices ab
 
 - Recommend **1:1**, for example **1080x1080**, for mobile feeds on X (Twitter, x.com), Douyin, TikTok and Xiaohongshu. Prefer square on desktop X as well because the reading column limits the display width. Recommend **16:9** landscape for viewing primarily on computers, for example on Bilibili (bilibili.com).
 - When adapting a motion illusion to a square frame, check the bounds over the entire motion cycle. Scale the subject uniformly and extend the continuous texture above and below to preserve the head, tail and limbs.
-- Recommend upbeat background music (BGM) with a clear beat. Align accents with key actions such as footfalls. Use original music or a track cleared for the intended platform and record the source. Fit whole beats to the duration. Check decoded sync and listen across the loop for clicks, gaps or broken rhythm. Watch again on mute to verify that motion alone reveals the subject.
+- Keep music out of the one-line example. If the choice is unclear, ask alongside the other settings. For user-managed music, silence or video only, deliver a video without an audio track. Skip music search, generation and mixing. An explicit request to generate and add music selects option 1.
+- For agent-produced music, follow [soundtrack production and checks](references/bgm.md) for genre, opening hook, tempo and looping. When replacing only music, copy the original video stream and replace its audio in a new revision.
 
 ## Discover image generation options
 
