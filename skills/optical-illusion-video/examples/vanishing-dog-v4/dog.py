@@ -403,13 +403,16 @@ def fore_reach(name, t, rest, *, natural=True):
     return np.vstack((paw - np.cumsum(edges[::-1], axis=0)[::-1], paw))
 
 
-def pose(phase, joints=None, extend=True, *, natural=True):
+def pose(phase, joints=None, extend=True, *, natural=True, mask_scale=1):
+    """Supersample only visibility. Joint and material coordinates stay in output pixels."""
+    if mask_scale not in (1, 2, 4):
+        raise ValueError("Use a mask scale of 1, 2 or 4.")
     t = 16 * (phase % 1)
     x, y, X, Y, hx, hy, pitch, _ = sample(BODY, t)
     hip = np.array([x, y])
     chest = np.array([X, Y])
     head = np.array([hx, hy])
-    labels = np.zeros((H, W), np.uint8)
+    labels = np.zeros((H * mask_scale, W * mask_scale), np.uint8)
     bones = []
 
     def link(name, p, q, extra=20):
@@ -427,8 +430,13 @@ def pose(phase, joints=None, extend=True, *, natural=True):
         )
         return len(bones)
 
+    def pixels(v):
+        # Align pixel centers for area sampling, including at shared joints.
+        points = (np.asarray(v) * SCALE + OFFSET) * mask_scale + (mask_scale - 1) * 0.5
+        return np.rint(points * 16).astype("i")
+
     def poly(v, k):
-        cv.fillPoly(labels, [np.rint((np.array(v) * SCALE + OFFSET) * 16).astype("i")], k, shift=4)
+        cv.fillPoly(labels, [pixels(v)], k, shift=4)
 
     def contour(points, k):
         for _ in range(2):
@@ -439,8 +447,8 @@ def pose(phase, joints=None, extend=True, *, natural=True):
     def disk(center, r, k):
         cv.circle(
             labels,
-            tuple(np.rint((center * SCALE + OFFSET) * 16).astype("i")),
-            round(r * SCALE * 16),
+            tuple(pixels(center)),
+            round(r * SCALE * 16 * mask_scale),
             k,
             -1,
             shift=4,
