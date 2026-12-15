@@ -8,10 +8,12 @@
 | [奔跑的狗](vanishing-dog/README.md) | [v1](vanishing-dog/source/v1/)、[v2](vanishing-dog/source/v2/)、[v3](vanishing-dog/source/v3/README.md)（含 15 秒循环版）、[v4](vanishing-dog/source/v4/README.md)、[v5](vanishing-dog/source/v5/README.md) | 无 | [v5 沿用 v4 分镜](vanishing-dog/analysis/v5/rig-board.png) · [原片与 v3、v4 分层对照](vanishing-dog/analysis/v4/layers.png) |
 | [奔跑的狗 · 1080×1080](vanishing-dog-square/README.md) | [v1](vanishing-dog-square/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-dog/analysis/v5/rig-board.png) |
 | [奔跑的狗 · 1280×720](vanishing-dog-720p/README.md) | [v1](vanishing-dog-720p/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-dog/analysis/v5/rig-board.png) |
+| [奔跑的狗 · 720×1280](vanishing-dog-portrait/README.md) | [v1](vanishing-dog-portrait/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-dog/analysis/v5/rig-board.png) |
 | [消失的奔马 · 1080×1080](vanishing-gallop-square/README.md) | [v1](vanishing-gallop-square/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-gallop/analysis/v5/rig-board.png) |
 | [消失的奔马 · 1280×720](vanishing-gallop-720p/README.md) | [v1](vanishing-gallop-720p/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-gallop/analysis/v5/rig-board.png) |
+| [消失的奔马 · 720×1280](vanishing-gallop-portrait/README.md) | [v1](vanishing-gallop-portrait/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-gallop/analysis/v5/rig-board.png) |
 
-四个新画幅各自从 v1 开始，采用 60 fps、15 秒无声循环。共用[画幅渲染器](render_variant.py)与[运动检查脚本](check_variant.py)。同一动物的两个画幅共用一套 1K 封面，详见[奔狗封面提示词](vanishing-dog-square/source/v1/covers.json)和[奔马封面提示词](vanishing-gallop-square/source/v1/covers.json)。
+奔狗和奔马的方形版、横版、竖版各自从 v1 开始，采用 60 fps、15 秒无声循环。六个作品共用[画幅渲染器](render_variant.py)与[运动检查脚本](check_variant.py)。同一动物的三个画幅共用一套 1K 封面，详见[奔狗封面提示词](vanishing-dog-square/source/v1/covers.json)和[奔马封面提示词](vanishing-gallop-square/source/v1/covers.json)。
 
 ## 重新拉取后使用
 
