@@ -28,7 +28,7 @@ Thử yêu cầu sau trong một phiên hỗ trợ kỹ năng.
 
 ```text
 $optical-illusion-video-en
-Hãy tạo video MP4 dài 15 giây về một con ngựa phi nước đại, tỷ lệ 1:1, độ phân giải 1080x1080 và tốc độ 60 khung hình mỗi giây, kèm nhạc nền vui tươi có nhịp điệu rõ ràng.
+Hãy tạo video MP4 dài 15 giây về một con ngựa phi nước đại, tỷ lệ 1:1, độ phân giải 1080x1080 và tốc độ 60 khung hình mỗi giây.
 ```
 
 Bạn cũng có thể chỉ nhập tên kỹ năng. Tác nhân sẽ hỏi về **hiệu ứng và hành động, thông số video, công cụ và mô hình tạo ảnh**, giới thiệu video tham khảo cùng các lựa chọn rồi xác nhận tên và phiên bản. Bạn có thể chọn MCP, kỹ năng khác hoặc bỏ qua bước tạo ảnh. Để xem trước chuyển động, hãy thêm “Cho tôi xem bảng phân cảnh bộ xương và chờ tôi duyệt trước khi kết xuất”.
@@ -36,6 +36,8 @@ Bạn cũng có thể chỉ nhập tên kỹ năng. Tác nhân sẽ hỏi về *
 ## Tỷ lệ khung hình và nhạc nền khi đăng video
 
 Khi đăng video ảo giác kiểu này lên các nền tảng thường được xem trên điện thoại như X (Twitter, x.com), Douyin, TikTok và Xiaohongshu, bạn nên chọn khung hình vuông **1:1**. Ngay cả trên máy tính, cột hiển thị bài viết của X vẫn có chiều rộng hạn chế nên khung hình vuông giúp con vật đang chạy hiện lên lớn hơn. Nếu khán giả chủ yếu xem trên máy tính, chẳng hạn như trên Bilibili (bilibili.com), bạn nên chọn khung hình ngang **16:9**.
+
+Bạn có thể chọn riêng cách thêm nhạc. Tác nhân có thể sáng tác và ghép nhạc vào video, hoặc chỉ tạo video để bạn tự chọn và ghép nhạc.
 
 Hãy chọn nhạc nền (BGM) vui tươi với nhịp điệu rõ ràng. Căn phách mạnh vào lúc chân chó hoặc móng ngựa chạm đất và giữ nhịp liền mạch khi video lặp lại.
 

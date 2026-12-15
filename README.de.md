@@ -28,7 +28,7 @@ Probiere in einer Sitzung mit Skill-Unterstützung diese Anfrage aus.
 
 ```text
 $optical-illusion-video-en
-Erstelle ein 15 Sekunden langes MP4-Video eines galoppierenden Pferdes im Format 1:1 (1080x1080) mit 60 Bildern pro Sekunde und fröhlicher Hintergrundmusik mit einem klaren Rhythmus.
+Erstelle ein 15 Sekunden langes MP4-Video eines galoppierenden Pferdes im Format 1:1 (1080x1080) mit 60 Bildern pro Sekunde.
 ```
 
 Du kannst auch nur den Skill-Namen eingeben. Der Agent fragt nach **Effekt und Bewegung, Videoeinstellungen und Werkzeugen zur Bilderzeugung**, zeigt Referenz und Optionen und bestätigt Titel und Version. Du kannst MCP, einen anderen Skill oder keine Bilderzeugung wählen. Zur Freigabe der Bewegung ergänze „Zeige mir zuerst das Skelett-Storyboard und warte vor dem Rendern auf meine Zustimmung.“
@@ -36,6 +36,8 @@ Du kannst auch nur den Skill-Namen eingeben. Der Agent fragt nach **Effekt und B
 ## Bildformat und Musik für die Veröffentlichung
 
 Für solche Illusionen im mobilen Feed von X (Twitter, x.com), Douyin, TikTok und Xiaohongshu empfehlen wir das quadratische Format **1:1**. Auch am PC ist die Lesespalte bei X schmal. Im Quadrat erscheint das laufende Tier bei gleicher Spaltenbreite größer. Sieht dein Publikum die Videos vor allem am PC, etwa auf Bilibili (bilibili.com), empfehlen wir das Querformat **16:9**.
+
+Die Musik wählst du separat. Der Agent kann sie komponieren und ins Video einfügen oder dir nur das Video liefern, damit du die Musik selbst auswählen und einfügen kannst.
 
 Wähle fröhliche Hintergrundmusik (BGM) mit einem klaren Rhythmus. Stimme die betonten Schläge auf das Aufsetzen der Pfoten oder Hufe ab und achte darauf, dass der Takt beim Übergang zur nächsten Schleife erhalten bleibt.
 

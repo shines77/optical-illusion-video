@@ -28,7 +28,7 @@ Prueba esta petición en una sesión compatible.
 
 ```text
 $optical-illusion-video-en
-Crea un vídeo MP4 de 15 segundos de un caballo al galope en formato 1:1 (1080x1080) a 60 fotogramas por segundo, con música de fondo alegre y un ritmo marcado.
+Crea un vídeo MP4 de 15 segundos de un caballo al galope en formato 1:1 (1080x1080) a 60 fotogramas por segundo.
 ```
 
 También puedes indicar solo el nombre de la habilidad. El agente pregunta por **el efecto y la acción, los ajustes del vídeo y las herramientas de generación de imágenes**, muestra la referencia y las opciones y confirma el título y la versión. Puedes usar MCP, otra habilidad o prescindir de imágenes generadas. Para revisar el movimiento, añade «Muéstrame el guion gráfico del esqueleto y espera mi aprobación antes de renderizar».
@@ -36,6 +36,8 @@ También puedes indicar solo el nombre de la habilidad. El agente pregunta por *
 ## Formato y música para la publicación
 
 Para publicar estas ilusiones en plataformas que se consultan sobre todo desde el móvil, como X (Twitter, x.com), Douyin, TikTok y Xiaohongshu, recomendamos el formato cuadrado **1:1**. Incluso en el ordenador, X limita el ancho de la columna de lectura. Con el formato cuadrado, el animal se ve más grande. Si el público suele ver los vídeos en el ordenador, por ejemplo en Bilibili (bilibili.com), recomendamos el formato horizontal **16:9**.
+
+La música se elige por separado. El agente puede componerla e incorporarla al vídeo o entregarte solo el vídeo para que elijas y añadas la música por tu cuenta.
 
 Elige música de fondo (BGM) alegre y con un ritmo marcado. Haz coincidir los tiempos fuertes con el contacto de las patas o los cascos con el suelo y mantén el ritmo al reiniciarse el bucle.
 
