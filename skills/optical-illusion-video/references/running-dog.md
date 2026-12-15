@@ -89,3 +89,5 @@ New-Item -ItemType Directory -Force -Path $a | Out-Null
 & $py -B "$skill/scripts/verify.py" $m --size 1920x1080 --fps 60 --seconds 15
 & $py -B "$ex5/check.py" $m --json "$a/check.json" --diagnostic "$a/diagnostic.jpg"
 ```
+
+换用其他承重速度时，参考[奔马 v5](gallop-v5.md)。先重新计算相对位移，在最小的可见部件上检查纹理，再决定是否改背景速度。

@@ -109,6 +109,8 @@ $py = $envInfo.python
 
 [奔狗 v2–v5 实例](references/running-dog.md) 从同一份 [分镜](examples/vanishing-dog-v4/rig-board.png) 重建 [v4 分层贴图版](examples/vanishing-dog-v4/encode.py) 和 [v5 斜切笔触版](examples/vanishing-dog-v5/encode.py)。对齐背景看外轮廓，对齐被遮挡部件看内部分界，暂停时比较跨边界与同层的灰度突变。分别测试支撑期和摆动期，再决定是否调整独立背景速度。若原始帧闭合但解码接缝异常，检查关键帧与动作周期是否对齐。
 
+[奔马 v5](references/gallop-v5.md) 提供[分层分镜](examples/vanishing-gallop-v5/rig-board.png)和[蹄端选纹理示例](examples/vanishing-gallop-v5/render.py)。对小面积接触部件，先测承重期相对背景的位移，再在亮度、对比度与背景接近的区域中选沿位移方向细节较多的贴图。全程固定同一块贴图。分别检查运动时的辨识度和静帧接缝。
+
 ## 从效果到动画
 
 先用一句话写下验收条件，区分画面中真实变化的量、应保持不变的量和预期知觉。参考视频可用于测量周期、色阶、空间比例和轨迹。区分可测现象与推测的制作方法。
@@ -138,4 +140,4 @@ $py = $envInfo.python
 
 交付成片和版本目录链接，概述版本变化、实际规格与验证边界。若只做了解码和抽帧分析，不声称已完成主观观看验证。
 
-运动显形效果不理想时，Agent 可自行对齐原版狗视频的相邻帧，比较主体运动、背景速度与暂停画面。再对照 [第四版姿态求解](examples/vanishing-gallop-v4/horse.py) 和 [纹理渲染器](examples/vanishing-gallop-v4/render.py) 检查接缝与遮挡。需要主观反馈时提供对照链接和具体观察点。
+运动显形效果不理想时，Agent 可自行对齐原版狗视频的相邻帧，比较主体运动、背景速度与暂停画面。再对照 [第五版姿态求解](examples/vanishing-gallop-v5/horse.py) 和 [纹理渲染器](examples/vanishing-gallop-v5/render.py) 检查接缝与遮挡。需要主观反馈时提供对照链接和具体观察点。

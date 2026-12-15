@@ -89,3 +89,5 @@ After reviewing the paused and moving results, render the movie. The [checker](.
 & $py -B "$skill/scripts/verify.py" $m --size 1920x1080 --fps 60 --seconds 15
 & $py -B "$ex5/check.py" $m --json "$a/check.json" --diagnostic "$a/diagnostic.jpg"
 ```
+
+For a different contact speed, see the [v5 horse study](gallop-v5.md). Recalculate the slip and test the material on the smallest visible part before changing the scroll.

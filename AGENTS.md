@@ -36,7 +36,7 @@ python -B "$s/plan_loop.py" --seconds 15 --fps 60 --period 168.8
 详细说明按需放入 `docs/`，此处保留索引和简短介绍。
 
 - [简体中文首页](README.md) 和 [英文首页](README.en.md) 随日常变更同步更新。其余十种语言在阶段性定稿时统一更新。每页保留标题下的徽章、语言栏和项目仓库链接，当前语言不加链接。
-- [局部纹理绑定](skills/optical-illusion-video/references/skeletal-animation.md) 与 [定长骨骼及接地检查](skills/optical-illusion-video/references/gallop-v4.md) 说明奔马示例和复现方法。
+- [局部纹理绑定](skills/optical-illusion-video/references/skeletal-animation.md)、[定长骨骼及接地检查](skills/optical-illusion-video/references/gallop-v4.md) 与 [奔马 v5 分层和蹄端取样](skills/optical-illusion-video/references/gallop-v5.md) 说明奔马示例和复现方法。
 - [奔狗 v2–v5](skills/optical-illusion-video/references/running-dog.md) 说明分层贴图、斜切笔触、承重与静帧检查，附 v4 和 v5 重建命令。默认无缝循环，时长与速度冲突时按技能流程先确认取舍。
 - [原始需求](docs/project-prompt.md) 与 [提示词历史](docs/prompt-logs.md) 供按需追溯，历史名称和路径保持原样。
 - [新版项目提示词](docs/reverse-prompt.md) 提供可直接复用的中英文要求，将奔马第四版经验用于首次制作。

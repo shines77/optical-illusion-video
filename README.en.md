@@ -35,7 +35,7 @@ Or invoke the skill by name alone. The agent asks about **the effect and action,
 
 ## From rig to video
 
-[Running dog v5](output/vanishing-dog/source/v5/README.md) keeps the v4 rig and adds chisel strokes. It tests paw visibility and paused concealment separately. Both versions can be rebuilt from the skill. The [v5 horse storyboard and hoof analysis](output/vanishing-gallop/source/v5/README.md) are awaiting review.
+[Running dog v5](skills/optical-illusion-video-en/references/running-dog.md) keeps the v4 rig and adds chisel strokes. [Galloping horse v5](skills/optical-illusion-video-en/references/gallop-v5.md) applies them to 38 layers, brings the near legs in front of the torso and selects a fixed texture patch for each hoof. Both examples include scripts to rebuild and verify the video.
 
 Videos loop seamlessly by default. When timing conflicts with the original speed, the agent offers alternative durations and rate changes for you to choose from. The [running dog v4 example](skills/optical-illusion-video-en/references/running-dog.md) keeps the v3 loop's five 180-frame strides in 15 seconds. Rebuild the full movie from the [storyboard](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png). The example anchors textures to 31 parts, smooths their boundaries and checks silhouettes, overlaps and visible seams on pause separately.
 
@@ -43,7 +43,7 @@ In the horse example, v3 anchors strokes in each bone's local coordinates. V4 ad
 
 [V3 skeleton and local textures](skills/optical-illusion-video-en/references/skeletal-animation.md) · [V4 storyboard and hoof contact](skills/optical-illusion-video-en/references/gallop-v4.md)
 
-![V4 storyboard and hoof contact](skills/optical-illusion-video-en/examples/vanishing-gallop-v4/rig-board.png)
+![V5 storyboard and depth layers](skills/optical-illusion-video-en/examples/vanishing-gallop-v5/rig-board.png)
 
 Production requires Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe and libx264. From the repository root, check dependencies and the next available revision without writing files. Omit `--check-only` to let preflight attempt to install missing dependencies.
 

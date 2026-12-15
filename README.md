@@ -41,7 +41,7 @@ $optical-illusion-video
 
 ## 从骨骼分镜到成片
 
-[奔狗 v5](output/vanishing-dog/source/v5/README.md) 与 v4 共用骨架，改用斜切笔触，分开评估脚爪落地和暂停隐形。两版均可从技能包独立重建。[奔马 v5](output/vanishing-gallop/source/v5/README.md) 已完成分镜与蹄端分析，等待确认。
+[奔狗 v5](skills/optical-illusion-video/references/running-dog.md) 与 v4 共用骨架，改用斜切笔触。[奔马 v5](skills/optical-illusion-video/references/gallop-v5.md) 将这种笔触应用到 38 个部件，让近侧腿盖住肩髋，并为每只蹄选择固定的纹理区域。两套示例均可独立重建与验证。
 
 视频默认无缝循环。若预检发现原速和时长无法同时满足，Agent 会列出可选时长与变速幅度，等你决定。[奔跑的狗 v4](skills/optical-illusion-video/references/running-dog.md) 沿用 v3 循环版的 15 秒、5 轮和每轮 180 帧。可从 [骨骼分镜](skills/optical-illusion-video/examples/vanishing-dog-v4/rig-board.png) 重建完整视频。示例为 31 个部件分别绑定纹理，只平滑贴图交界，分开检查外轮廓、内部遮挡和暂停时的接缝。
 
@@ -49,7 +49,7 @@ $optical-illusion-video
 
 [v3 骨骼与局部纹理](skills/optical-illusion-video/references/skeletal-animation.md) · [v4 骨骼分镜与落蹄约束](skills/optical-illusion-video/references/gallop-v4.md)
 
-![v4 骨骼分镜与落蹄约束](skills/optical-illusion-video/examples/vanishing-gallop-v4/rig-board.png)
+![v5 骨骼分镜与分层](skills/optical-illusion-video/examples/vanishing-gallop-v5/rig-board.png)
 
 制作需要 Python 3.10+、NumPy、OpenCV、FFmpeg、ffprobe 和 libx264。在仓库根目录执行以下命令可只读检查依赖和下一版号。移除 `--check-only` 后，预检脚本会尝试安装缺失依赖。
 

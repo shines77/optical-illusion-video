@@ -108,6 +108,8 @@ Design all effects for continuous replay unless the user specifies otherwise. Du
 
 The [running dog v2–v5 study](references/running-dog.md) uses one [storyboard](examples/vanishing-dog-v4/rig-board.png) for [v4 layered materials](examples/vanishing-dog-v4/encode.py) and [v5 chisel strokes](examples/vanishing-dog-v5/encode.py). Align the background to inspect silhouettes and the occluded part to inspect overlaps. Compare paused grayscale steps across seams and inside a layer. Measure support and swing separately before tuning independent scroll. If raw frames close but decoding reveals a seam, check keyframe alignment with the action cycle.
 
+The [v5 horse](references/gallop-v5.md) adds a [layered storyboard](examples/vanishing-gallop-v5/rig-board.png) and [contact texture selection](examples/vanishing-gallop-v5/render.py). For small features, measure slip relative to the background during contact. Match local luminance and contrast before choosing a patch with detail in the slip direction. Keep this patch fixed for the entire cycle. Check static seams separately from motion.
+
 ## Build the animation
 
 Write one sentence defining success, specifying what changes in the frames, what stays invariant and what the viewer should perceive. Measure reference timing, tonal range, scale and trajectories. Distinguish observations from inferred production techniques.
@@ -135,4 +137,4 @@ Use [verify.py](scripts/verify.py) with FFmpeg and ffprobe on PATH. Supply the e
 
 Test under the requested playback conditions. Compare several stills and consecutive frames for motion camouflage. For approximately translating backgrounds, run [analyze.py](scripts/analyze.py) with `--frame` and `--diagnostic` using OpenCV and NumPy. Compare textures in the same bone's local coordinates, excluding occlusion. Test other illusions against their own success criteria.
 
-Link the movie and revision directory. Summarize changes, actual settings and verification limits. State when evaluation used decoding and frame analysis alone. If the effect is weak, align adjacent frames of the original dog clip and compare subject motion, background speed and paused frames. Check seams and occlusion against the [v4 pose solver](examples/vanishing-gallop-v4/horse.py) and [renderer](examples/vanishing-gallop-v4/render.py). Give users specific things to look for and links for comparison.
+Link the movie and revision directory. Summarize changes, actual settings and verification limits. State when evaluation used decoding and frame analysis alone. If the effect is weak, align adjacent frames of the original dog clip and compare subject motion, background speed and paused frames. Check seams and occlusion against the [v5 pose solver](examples/vanishing-gallop-v5/horse.py) and [renderer](examples/vanishing-gallop-v5/render.py). Give users specific things to look for and links for comparison.
