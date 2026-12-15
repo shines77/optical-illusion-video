@@ -6,7 +6,7 @@ Use this workflow for joints, mechanical parts and segmented curves. Check the s
 
 ## References and measurements
 
-- Watch the [original running dog](../examples/running-dog.mp4) in motion and on pause. Study its pace and texture. The clip includes no source project. Its pixels alone cannot establish which rigging technique the creator used.
+- Watch the [original running dog](../examples/running-dog.md) in motion and on pause. Study its pace and texture. The clip includes no source project. Its pixels alone cannot establish which rigging technique the creator used.
 - The [v3 horse rig](../examples/vanishing-gallop-v3/horse.py) and [storyboard](../examples/vanishing-gallop-v3/rig-board.png) share the same coordinates. Cyan marks near limbs, orange marks far limbs and white marks the main axis and tail. Occluded joints remain visible on the board.
 - Measure background speed and action period separately. Near frame 180 the reference background moves left by about 9 pixels per frame. Align neighboring frames by this displacement, smooth the absolute difference and measure when the front and rear legs repeat the same pose. One stride takes about 169 frames. Convert timing to seconds and normalize distances by frame dimensions before transferring motion to another format.
 
@@ -33,11 +33,11 @@ The [v3 example](../examples/vanishing-gallop-v3/horse.py) has 38 segments. Each
 
 ## Reproduce v3 and diagnose problems
 
-Use the skill root `$skill` and the interpreter `$py` returned by preflight. For review only, open the reference and storyboards. To render, first confirm and reserve the project revision. Set `$src`, `$analysis` and `$movie` to the new source folder, analysis folder and unused movie path. Keep all generated files outside the examples.
+Use the skill root `$skill` and the interpreter `$py` returned by preflight. For review only, open the workspace clip and storyboards. To render, first confirm and reserve the project revision. Set `$src`, `$analysis` and `$movie` to the new source folder, analysis folder and unused movie path. Keep all generated files outside the examples.
 
 ```powershell
 $ex = Join-Path $skill 'examples/vanishing-gallop-v3'
-& $py -B "$skill/scripts/analyze.py" "$skill/examples/running-dog.mp4" --frame 180 --diagnostic "$analysis/dog-motion.png"
+& $py -B "$skill/scripts/analyze.py" "examples/GPT-6.3-Astra-running-dog.mp4" --frame 180 --diagnostic "$analysis/dog-motion.png"
 Copy-Item -Path "$ex/*.py" -Destination $src
 & $py -B "$src/storyboard.py" "$analysis/rig-board.png"
 ```

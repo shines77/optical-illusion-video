@@ -6,7 +6,7 @@
 
 ## 参考与诊断
 
-- [奔跑的狗，原始参考](../examples/running-dog.mp4) 用于观察播放和暂停差异、动作节奏以及纹理。原片是成片，没有随附工程或源码。不能仅凭像素断定原作者采用了哪种骨骼实现。
+- [奔跑的狗，原始参考](../examples/running-dog.md) 用于观察播放和暂停差异、动作节奏以及纹理。原片是成片，没有随附工程或源码。不能仅凭像素断定原作者采用了哪种骨骼实现。
 - [第三版奔马脚本](../examples/vanishing-gallop-v3/horse.py) 和 [骨骼分镜](../examples/vanishing-gallop-v3/rig-board.png) 对应同一套坐标。青色为近侧，橙色为远侧，白色为主轴和尾链。分镜显示被遮挡的关节，便于观察关节轨迹。
 - 比较参考片时分别测背景速度和动作周期。原片第 180 帧附近，背景每帧左移约 9 像素。以背景平移量对齐相邻帧，取绝对差并平滑，比较前后腿姿态复现的时间间隔，狗的完整周期约 169 帧。分辨率和帧率不同时，按画幅比例与秒数换算，避免直接照搬像素数。
 
@@ -35,11 +35,11 @@
 
 ## 复现第三版和排错
 
-下列 PowerShell 命令中的 `$skill` 为技能根目录，`$py` 为依赖预检返回的解释器。若只做对照，可直接查看随附视频和分镜。运行新项目时，先按主流程确定并预留版本，`$src`、`$analysis`、`$movie` 分别取本版路径。不要在示例目录生成文件。
+下列 PowerShell 命令中的 `$skill` 为技能根目录，`$py` 为依赖预检返回的解释器。若只做对照，可直接查看工作区原片和分镜。运行新项目时，先按主流程确定并预留版本，`$src`、`$analysis`、`$movie` 分别取本版路径。不要在示例目录生成文件。
 
 ```powershell
 $ex = Join-Path $skill 'examples/vanishing-gallop-v3'
-& $py -B "$skill/scripts/analyze.py" "$skill/examples/running-dog.mp4" --frame 180 --diagnostic "$analysis/dog-motion.png"
+& $py -B "$skill/scripts/analyze.py" "examples/GPT-6.3-Astra-running-dog.mp4" --frame 180 --diagnostic "$analysis/dog-motion.png"
 Copy-Item -Path "$ex/*.py" -Destination $src
 & $py -B "$src/storyboard.py" "$analysis/rig-board.png"
 & $py -B "$src/encode.py" $movie --seed 77 --cycles 5 --stride 180 --crf 15

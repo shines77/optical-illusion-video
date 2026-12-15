@@ -1,6 +1,6 @@
 # Running dog · Occlusion and edge visibility
 
-[Original clip](../examples/running-dog.mp4) · [V4 storyboard](../examples/vanishing-dog-v4/rig-board.png) · [Skeletons and texture binding](skeletal-animation.md)
+[Original clip](../examples/running-dog.md) · [V4 storyboard](../examples/vanishing-dog-v4/rig-board.png) · [Skeletons and texture binding](skeletal-animation.md)
 
 Match poses by phase, then compare speeds in seconds. Motion differences after background alignment give an estimated silhouette. The original rig and layers are unknown. Apply these reconstruction techniques to subjects with contacts, overlaps or secondary motion.
 

@@ -209,13 +209,12 @@ deploy/compose.env
 !/output/vanishing-dog/analysis/v4/layers.png
 !/output/vanishing-gallop/analysis/v5/layers.png
 
-# Keep only the original running dog video in the skill.
+# Keep videos outside the skill packages.
 /skills/optical-illusion-video*/**/*.[mM][pP]4
 /skills/optical-illusion-video*/**/*.[mM][oO][vV]
 /skills/optical-illusion-video*/**/*.[wW][eE][bB][mM]
 /skills/optical-illusion-video*/**/*.[mM][kK][vV]
 /skills/optical-illusion-video*/**/*.[aA][vV][iI]
-!/skills/optical-illusion-video*/examples/running-dog.mp4
 
 # Ship the self-contained offline build.
 !/dist/

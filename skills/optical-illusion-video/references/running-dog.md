@@ -1,6 +1,6 @@
 # 奔跑的狗 · 从动作分层到边缘检查
 
-[原始参考片](../examples/running-dog.mp4) · [v4 分镜](../examples/vanishing-dog-v4/rig-board.png) · [骨骼与纹理绑定](skeletal-animation.md)
+[原始参考片](../examples/running-dog.md) · [v4 分镜](../examples/vanishing-dog-v4/rig-board.png) · [骨骼与纹理绑定](skeletal-animation.md)
 
 先按相位对齐动作，再按真实秒数检查速度。原片只能用对齐后的运动差分估计轮廓，原作者的骨架与图层未知。以下记录复现中的选择，可迁移到其他有触地点、遮挡和次级摆动的主体。
 

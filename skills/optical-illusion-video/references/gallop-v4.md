@@ -58,7 +58,7 @@ if ($LASTEXITCODE) { throw '规格检查失败' }
 & $py -B "$src/check.py" $movie --diagnostic "$analysis/motion-analysis.jpg"
 ```
 
-比较静帧与背景补偿后的差分图，核对首尾接缝和局部纹理相关性。若换动作或画幅，同时调整 [检查脚本](../examples/vanishing-gallop-v4/check.py) 的取样位置、补偿量、步态周期和帧数。视频保存在作品目录，Skill 内只收录原版狗视频。
+比较静帧与背景补偿后的差分图，核对首尾接缝和局部纹理相关性。若换动作或画幅，同时调整 [检查脚本](../examples/vanishing-gallop-v4/check.py) 的取样位置、补偿量、步态周期和帧数。视频保存在作品目录，原版狗视频按[下载策略](../examples/running-dog.md)保存在工作区。
 
 ## 向奔马 v5 迁移奔狗经验
 

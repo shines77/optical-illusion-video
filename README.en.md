@@ -16,6 +16,8 @@ In our reconstruction, colored strokes follow the dog's bones while the backgrou
 
 Choose one language pack. Ask your agent to read its `SKILL.md` directly or copy the entire skill directory into the host's skill folder, such as `~/.codex/skills/` for Codex. Keep the scripts, references and examples together.
 
+On first use, both skills share [one verified reference video](skills/optical-illusion-video-en/examples/running-dog.md) in your workspace’s `examples/` folder. A full checkout already includes it. For a missing file, the agent tries GitHub and Gitee, starting with Gitee for Simplified Chinese prompts. If both fail, it gives you the download links and save path.
+
 You can also ask your agent to install the skill.
 
 ```text

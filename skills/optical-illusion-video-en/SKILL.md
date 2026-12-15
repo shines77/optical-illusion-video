@@ -27,15 +27,17 @@ $py = $envInfo.python
 
 The default check attempts to supply missing NumPy, OpenCV, FFmpeg, ffprobe and H.264 encoding support. It reuses a working environment or creates a virtual environment in the user cache for Python packages. Use the returned `$py` throughout. Refresh PATH and check again if needed. Install any additional dependencies for the selected technique. If permissions, connectivity or authorization prevent installation, explain what is missing and complete independent work. Use `--check-only` for a read-only check. Environment setup does not confirm a revision.
 
+On first use in each workspace, follow the [running dog download policy](examples/running-dog.md) before showing the brief. Set `$language` from the user's prompt to `zh-Hans` for Simplified Chinese, otherwise `en` (also when uncertain). Run `& $py -B "$s/ensure_reference.py" --language $language` at the workspace root. Reuse the verified local file. For `manual`, show both download links and the absolute destination. This setup does not start production.
+
 ## Collect the brief and confirm the revision
 
-Read the request and conversation first. Discover image tools as described below. If the user invokes the skill without requirements, present these three items, include a clickable link to the original reference and wait for a reply. Before confirmation, do not create a project folder, images, scripts or renders.
+Read the request and conversation first. Discover image tools as described below. If the user invokes the skill without requirements, present these three items, include a clickable link to the original reference or its download pages and wait for a reply. Before confirmation, do not create a project folder, images, scripts or renders.
 
 1. **Effect and animation.** What should viewers see? Ask about subject, action, illusion, visual style and pace. Invite reference images or videos and ask what to retain or improve.
 2. **Video settings.** Ask for aspect ratio, resolution, frame rate, duration, file format and sound. Explain that seamless looping is the default. Offer to suggest unspecified settings.
 3. **Image generation.** Will the project need generated assets? Show the host default first, then all other available tools and versions. Allow custom models, MCP, another skill or no generated assets.
 
-In the brief and when troubleshooting motion camouflage, link to the actual [original running dog](examples/running-dog.mp4). Explain that the animal appears during playback and dissolves into texture when paused. Invite the user to describe another illusion. Keep only this video in the skill. Save trials and finished videos in their own `output/{video_title}/` folders. Examples may include storyboards and scripts.
+In the brief and when troubleshooting motion camouflage, link to the verified workspace file `examples/GPT-6.3-Astra-running-dog.mp4` when available. Explain that the animal appears during playback and dissolves into texture when paused. Invite the user to describe another illusion. Keep all videos outside the skill. Save trials and finished videos in their own `output/{video_title}/` folders. Examples may include storyboards and scripts.
 
 When no requirements are supplied, end the reply with the exact example below, after all questions, reference links and available models. For an incomplete brief, ask only about missing items and optionally finish with the same example. Append nothing after it. These example settings and the horse do not establish defaults.
 

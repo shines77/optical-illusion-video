@@ -16,6 +16,8 @@
 
 选择一个语言包。可以直接让 Agent 读取对应的 `SKILL.md`，也可以把整个技能目录复制到宿主的技能目录，例如 Codex 的 `~/.codex/skills/`。保留其中的脚本、参考资料和示例。
 
+首次使用时，两套技能共用工作区 `examples/` 下的[原片](skills/optical-illusion-video/examples/running-dog.md)。完整仓库已有原片，校验通过即可离线复用。缺失时，简体中文请求先试 Gitee，其他请求先试 GitHub。两站都失败时，Agent 会提供手动下载链接和保存路径。
+
 也可以直接请 Agent 安装。
 
 ```text

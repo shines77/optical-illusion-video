@@ -58,7 +58,7 @@ if ($LASTEXITCODE) { throw 'Video settings do not match' }
 & $py -B "$src/check.py" $movie --diagnostic "$analysis/motion-analysis.jpg"
 ```
 
-Compare paused frames to background-aligned differences. Inspect wraparound and local texture correlation. When changing the action or framing, adapt the [check script](../examples/vanishing-gallop-v4/check.py) sampling positions, displacement compensation, stride and frame count. Keep the movie in the project folder. The only video in the skill is the original running dog.
+Compare paused frames to background-aligned differences. Inspect wraparound and local texture correlation. When changing the action or framing, adapt the [check script](../examples/vanishing-gallop-v4/check.py) sampling positions, displacement compensation, stride and frame count. Keep the movie in the project folder. Keep the original dog clip in the workspace using the [download policy](../examples/running-dog.md).
 
 ## Transferring the running dog lessons to the v5 horse
 
