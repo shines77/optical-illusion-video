@@ -10,7 +10,7 @@
 | [v2](source/v2/README.md) | 已完成 | 168.8 | [分镜](analysis/v2/rig-board.png)，自然伸肘，校准步频、尾巴和笔触 |
 | [v3](source/v3/README.md) | 已完成 | 168.8 | [分镜](analysis/v3/rig-board.png) · [分层图](analysis/v3/layers.png)，整体躯干、掌面滚动和笔触混色 |
 | [v3 循环修订](source/v3/README.md) | 已完成 | 180 | 5 轮，背景和动作一起闭合，原片保留 |
-| [v4](source/v4/README.md) | 分镜待确认 | 180 | [分镜](analysis/v4/rig-board.png) · [三列对照](analysis/v4/layers.png)，调整腹下爪尖间距 |
+| [v4](source/v4/README.md) | 已完成 | 180 | [分镜](analysis/v4/rig-board.png) · [三列对照](analysis/v4/layers.png)，调整腹下爪尖间距，独立贴图与平滑遮挡 |
 
 ## 调用技能的提示词
 
@@ -58,7 +58,13 @@ $optical-illusion-video
 
 **v4 分镜审核期间的补充要求**　参考原片平滑的外轮廓和身体内部遮挡。先检查完整笔触越界，再用各层独立纹理与平滑覆盖遮罩处理，避免前后腿、头颈和躯干互相串色。暂停时不能露出描边。
 
-[v4 分镜重建和边界测量](source/v4/README.md) 仅使用骨架、原参考片与旧版数据。尚未绑定纹理或生成 v4 视频。
+**v4 分镜确认后的追加要求**
+
+```text
+按确认的骨骼分镜与新贴图边缘处理方案制作第 4 版奔跑的狗。重点处理各部位的外轮廓和内部重叠部分，尽量贴近原片。规格、时长、奔跑速度保持与 v3 循环版一致。交付后对比原片与 v3 循环版，保留历史脚本和资源。
+```
+
+已完成 [v4 正片、验证与三片对照](source/v4/README.md)。成片为本地 `vanishing-dog-v4.mp4`，原速对照为 `analysis/v4/comparison.mp4`，边缘细节为 `analysis/v4/vanishing-dog-v4-edges.png`。
 
 ## 从源码复现
 

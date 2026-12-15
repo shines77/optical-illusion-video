@@ -5,7 +5,7 @@
 | 作品与提示词 | 已完成 | 制作中 | 分镜 |
 | --- | --- | --- | --- |
 | [消失的奔马](vanishing-gallop/README.md) | [v1](vanishing-gallop/source/v1/)、[v2](vanishing-gallop/source/v2/)、[v3](vanishing-gallop/source/v3/)、[v4](vanishing-gallop/source/v4/) | 无 | [v4](vanishing-gallop/analysis/v4/rig-board.png) |
-| [奔跑的狗](vanishing-dog/README.md) | [v1](vanishing-dog/source/v1/)、[v2](vanishing-dog/source/v2/)、[v3](vanishing-dog/source/v3/README.md)（含 15 秒循环版） | [v4 分镜待确认](vanishing-dog/source/v4/README.md) | [v4 分镜](vanishing-dog/analysis/v4/rig-board.png) · [原片与 v3、v4 分层对照](vanishing-dog/analysis/v4/layers.png) |
+| [奔跑的狗](vanishing-dog/README.md) | [v1](vanishing-dog/source/v1/)、[v2](vanishing-dog/source/v2/)、[v3](vanishing-dog/source/v3/README.md)（含 15 秒循环版）、[v4](vanishing-dog/source/v4/README.md) | 无 | [v4 分镜](vanishing-dog/analysis/v4/rig-board.png) · [原片与 v3、v4 分层对照](vanishing-dog/analysis/v4/layers.png) |
 
 ## 重新拉取后使用
 
