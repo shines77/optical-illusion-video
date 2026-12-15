@@ -213,7 +213,8 @@ deploy/compose.env
 !/output/vanishing-dog/analysis/v4/layers.png
 !/output/vanishing-gallop/analysis/v5/layers.png
 
-# Keep videos outside the skill packages.
+# Share reference media from the workspace instead of copying them into skills.
+/skills/optical-illusion-video*/**/*.[aA][aA][cC]
 /skills/optical-illusion-video*/**/*.[mM][pP]4
 /skills/optical-illusion-video*/**/*.[mM][oO][vV]
 /skills/optical-illusion-video*/**/*.[wW][eE][bB][mM]
