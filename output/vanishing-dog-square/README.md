@@ -2,6 +2,34 @@
 
 [作品索引](../README.md) · [原作 v5](../vanishing-dog/source/v5/README.md) · [沿用分镜](../vanishing-dog/analysis/v5/rig-board.png) · [720p 横版](../vanishing-dog-720p/README.md)
 
+## v3 原创电子舞曲《霓虹追球》
+
+```text
+$optical-illusion-video
+把 vanishing-dog-square 的方形视频迭代到 v3，保留 v1 画面与 v2 历史版本。规格为 1080x1080、60 帧/秒、15 秒，保持原有步态和循环。
+
+配乐方式选 1，由 Agent 创作并合成。参考经典欧美短视频电子舞曲的听感，开头直接进主旋律，欢快、有律动。两条视频用不同的旋律、音色和节奏。
+```
+
+制作时选择 Disco House（128 BPM、4/4 拍、8 小节）。用合成共振峰模拟人声切片，切分贝斯和短促和弦交替。后半段用高音应答。种子 507。以整段 15 秒为乐句循环，保留五轮原始步态。无外部采样或歌曲录音。
+
+[乐谱](source/v3/score.py) · [电子音色与混音](../dance.py) · [音画合成与验收](../soundtrack.py) · [配乐方法](../../skills/optical-illusion-video/references/bgm.md)
+
+本地视频为 `vanishing-dog-square-v3.mp4`，配乐为 `assets/v3/bgm.wav`。从仓库根目录运行。仅需 v1 无声画面，无需 v2 音轨。脚本拒绝覆盖已有素材。
+
+```powershell
+$s = 'skills/optical-illusion-video/scripts'
+$py = (python -B "$s/preflight.py" | ConvertFrom-Json).python
+$d = 'output/vanishing-dog-square'
+if (!(Test-Path "$d/vanishing-dog-square-v1.mp4")) { & $py -B output/render_variant.py "$d/source/v1/camera.json" }
+$m = "$d/vanishing-dog-square-v3.mp4"
+if (!(Test-Path $m)) { & $py -B "$d/source/v3/score.py" }
+& $py -B "$s/verify.py" $m --size 1080x1080 --fps 60 --seconds 15
+ffmpeg -hide_banner -i $m -vn -af ebur128=peak=true -f null -
+```
+
+已完整解码 900 帧，视频流哈希与 v1 相同。音视频均从零开始、持续 15 秒，音频为 48 kHz 双声道 AAC。综合响度 −12.2 LUFS，真峰值 −0.8 dBTP。已试听单声道折叠和首尾衔接，测量结果见本地 `analysis/v3/audio.json`。
+
 ## v2 原创配乐《晴天小步》
 
 ```text
