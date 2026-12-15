@@ -59,3 +59,33 @@ Inspect reach, support, crossings and paused frames. The trial contains only the
 ```
 
 The [renderer](../examples/vanishing-dog-v4/render.py) paints strokes on 31 local maps with seed 77. The encoder caches one stride of foreground and coverage, reusing it for five cycles against a continuously scrolling background. Allow about 2 GB of temporary disk space. The [checker](../examples/vanishing-dog-v4/check.py) targets the default render. It evaluates the virtual endpoint, decoded seam, texture tracking and paused luminance. The mean absolute grayscale change from frame 899 to frame zero was 36.38 compared with 36.81–37.21 at equivalent internal joins. Median local correlation over 12 frames was 0.998 on the lower limbs. Adapt the checks when changing the rig, seed, duration or background.
+
+## V5 · Hold the rig fixed while tuning strokes, support and concealment
+
+V5 reuses the [v4 storyboard](../examples/vanishing-dog-v4/rig-board.png) across all 180 phases. Keep joints, cadence, contact targets and seed fixed when testing material or background changes. Record moving boundaries and paused seams separately.
+
+1. [Chisel strokes](../examples/vanishing-dog-v5/render.py) use offset polygon impressions. Derive width, slant and curvature from the persistent local axis. Keep repeated strokes identical across tile boundaries. Never base variation on frame number, draw order or tile index. Compare grayscale percentiles and autocorrelation half-width at the same viewing scale, then inspect enlarged tips. Half-width measured 5.73 pixels for the reference, 5.76 for v4 and 5.64 for v5. Similar values can hide different tip shapes.
+2. Measure grayscale steps across silhouettes, across internal boundaries and within a single layer on paused frames. Keep 4×4 sampling and increase coverage sigma from 2 to 2.8 pixels. With the other material changes, the three first-stride statistics moved from 9.22, 9.07 and 6.20 to 7.73, 7.63 and 6.19. Steps closer to the same-layer baseline suggest fewer cues. Inspect stills as well. Overall brightness cannot establish concealment.
+3. Test independent background speeds against identical strokes and contacts. The planted toe moves left by 12.004 pixels per frame. Changing scroll from 11.2533 to 10 gives a 9000-pixel wrap. From v4 to v5, the motion gap rose from 6.18 to 9.74 at support and fell from 23.61 to 22.27 under the belly and 9.18 to 8.35 at the hip. This example prioritizes support and concealment. Measure relative speeds again for each new subject. See [hoof contact](gallop-v4.md).
+4. Even identical virtual endpoints can have a compressed seam. Inspect keyframes and compare the wrap with phase-matched internal joins. The [encoder](../examples/vanishing-dog-v5/encode.py) starts each stride with a keyframe at CRF 15. The compensated change at the seam was 10.10 versus 9.98–10.01 internally. Retain the original acceptance checks.
+
+### Rebuild v5 independently
+
+Run preflight and choose an unused output path first. This example has an approved rig. For new storyboard reviews, wait for approval before binding textures. The trial covers one stride and the background wraps only over the full 15 seconds.
+
+```powershell
+$ex5 = "$skill/examples/vanishing-dog-v5"
+$base = 'output/dog-material-study'
+$a = "$base/analysis/v1"
+$m = "$base/dog-material-study-v1.mp4"
+New-Item -ItemType Directory -Force -Path $a | Out-Null
+& $py -B "$ex5/encode.py" "$a/stride.mp4" --trial
+```
+
+After reviewing the paused and moving results, render the movie. The [checker](../examples/vanishing-dog-v5/check.py) expects this example's default settings and speeds.
+
+```powershell
+& $py -B "$ex5/encode.py" $m
+& $py -B "$skill/scripts/verify.py" $m --size 1920x1080 --fps 60 --seconds 15
+& $py -B "$ex5/check.py" $m --json "$a/check.json" --diagnostic "$a/diagnostic.jpg"
+```

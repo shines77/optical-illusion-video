@@ -33,6 +33,8 @@ Or invoke the skill by name alone. The agent asks about **the effect and action,
 
 ## From rig to video
 
+[Running dog v5](output/vanishing-dog/source/v5/README.md) keeps the v4 rig and adds chisel strokes. It tests paw visibility and paused concealment separately. Both versions can be rebuilt from the skill. The [v5 horse storyboard and hoof analysis](output/vanishing-gallop/source/v5/README.md) are awaiting review.
+
 Videos loop seamlessly by default. When timing conflicts with the original speed, the agent offers alternative durations and rate changes for you to choose from. The [running dog v4 example](skills/optical-illusion-video-en/references/running-dog.md) keeps the v3 loop's five 180-frame strides in 15 seconds. Rebuild the full movie from the [storyboard](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png). The example anchors textures to 31 parts, smooths their boundaries and checks silhouettes, overlaps and visible seams on pause separately.
 
 In the horse example, v3 anchors strokes in each bone's local coordinates. V4 adds fixed lengths, inverse kinematics and hoof contact constraints. The board below uses the same pose function as the renderer. Cyan and orange mark the near and far sides. White traces the spine and tail. Review the poses and the complete cycle before binding textures, testing a short clip and verifying the full render.

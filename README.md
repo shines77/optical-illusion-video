@@ -39,6 +39,8 @@ $optical-illusion-video
 
 ## 从骨骼分镜到成片
 
+[奔狗 v5](output/vanishing-dog/source/v5/README.md) 与 v4 共用骨架，改用斜切笔触，分开评估脚爪落地和暂停隐形。两版均可从技能包独立重建。[奔马 v5](output/vanishing-gallop/source/v5/README.md) 已完成分镜与蹄端分析，等待确认。
+
 视频默认无缝循环。若预检发现原速和时长无法同时满足，Agent 会列出可选时长与变速幅度，等你决定。[奔跑的狗 v4](skills/optical-illusion-video/references/running-dog.md) 沿用 v3 循环版的 15 秒、5 轮和每轮 180 帧。可从 [骨骼分镜](skills/optical-illusion-video/examples/vanishing-dog-v4/rig-board.png) 重建完整视频。示例为 31 个部件分别绑定纹理，只平滑贴图交界，分开检查外轮廓、内部遮挡和暂停时的接缝。
 
 以奔马为例，v3 把笔触固定在各骨段的局部坐标里。v4 增加固定骨长、逆运动学和落蹄约束。下图直接取自渲染用的姿态函数。青绿和橙色分别表示近侧和远侧，白色表示主轴与尾巴。检查完分镜和整个动作周期后，再绑定纹理、试渲染并验证成片。

@@ -105,7 +105,7 @@ $py = $envInfo.python
 2. 若预检或预生成发现无法无缝循环，先解释冲突，给出保留原速的合适时长，以及保留原时长的整轮数、周期和调速百分比。若帧数非整数，说明相邻可用时长。两者必须同时保留时，说明接缝影响，询问是否接受原时长非循环版。等用户决定后再改参数，已确认的选择记入作品 README，不重复提问。
 3. 仅编码 `0…N−1`，按同一公式额外计算虚拟第 N 帧，对照首帧的姿态、像素和跨界速度。不要在片尾复制首帧。解码后比较末帧到首帧与片内同相位相邻帧的位移、亮度变化和音频连续性，检查片尾接片头的回放。单靠格式验证无法确认循环。
 
-[奔狗 v2–v4 实例](references/running-dog.md) 可从 [骨骼分镜](examples/vanishing-dog-v4/rig-board.png) 重建 [15 秒五轮成片](examples/vanishing-dog-v4/encode.py)。需要干净轮廓时，优先使用 [分层贴图与覆盖权重](examples/vanishing-dog-v4/render.py)。对齐背景看外轮廓，对齐被遮挡部件看内部分界，最后检查暂停帧中是否露出接缝。先检查贴图边缘再决定是否调速。
+[奔狗 v2–v5 实例](references/running-dog.md) 从同一份 [分镜](examples/vanishing-dog-v4/rig-board.png) 重建 [v4 分层贴图版](examples/vanishing-dog-v4/encode.py) 和 [v5 斜切笔触版](examples/vanishing-dog-v5/encode.py)。对齐背景看外轮廓，对齐被遮挡部件看内部分界，暂停时比较跨边界与同层的灰度突变。分别测试支撑期和摆动期，再决定是否调整独立背景速度。若原始帧闭合但解码接缝异常，检查关键帧与动作周期是否对齐。
 
 ## 从效果到动画
 
