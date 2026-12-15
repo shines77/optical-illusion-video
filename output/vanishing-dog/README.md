@@ -8,11 +8,11 @@
 | --- | --- | ---: | --- |
 | [v1](source/v1/README.md) | 已完成 | 180 | [分镜](analysis/v1/rig-board.png)，沿用奔马 v4 纹理，五轮循环 |
 | [v2](source/v2/README.md) | 已完成 | 168.8 | [分镜](analysis/v2/rig-board.png)，自然伸肘，校准步频、尾巴和笔触 |
-| [v3](source/v3/README.md) | **分镜待确认** | 168.8 | [分镜](analysis/v3/rig-board.png) · [分层图](analysis/v3/layers.png)，整体躯干、近远侧遮挡、收腿和脚掌滚动 |
+| [v3](source/v3/README.md) | 已完成 | 168.8 | [分镜](analysis/v3/rig-board.png) · [分层图](analysis/v3/layers.png)，整体躯干、掌面滚动和笔触混色 |
 
 ## 调用技能的提示词
 
-以下按历史要求与实际制作参数整理。单独复制一段到新工作区时，请提供同路径的原始参考片。已有同名版本时，复现用脚本，新创作用新版本号。v3 当前只审分镜。
+以下按历史要求与实际制作参数整理。单独复制一段到新工作区时，请提供同路径的原始参考片。已有同名版本时，复现用脚本，新创作用新版本号。
 
 ### v1
 
@@ -35,16 +35,22 @@ $optical-illusion-video
 参考 examples/GPT-6.3-Astra-running-dog.mp4 改进 vanishing-dog v3。目标是向右奔跑的狗，暂停时只见杂色。保持 1920×1080、60 帧/秒、15 秒、无声 MP4 和每轮 168.8 帧。沿用 v2 的自然伸肘和尾链，躯干用一套局部坐标，团身时只改变可见范围。按狗的右侧视角，从前到后为右侧前后腿、头颈、躯干、左侧前后腿。保留当前胸腹轮廓。接地时趾端每帧向左移动 12.8 像素，脚掌绕趾端滚动，腹下收腿时错开腕部和爪尖。先给出骨骼分镜和分层对照图，确认前不要绑定纹理或渲染视频。确认后再调整笔触端部、颜色混合和脚爪辨识度，背景每帧左移 12 像素，保留历史版本。
 ```
 
+**v3 分镜确认后的追加要求**
+
+```text
+按已确认的右侧分层骨骼分镜制作第 3 版奔跑的狗的视错觉视频。保持规格、时长和奔跑速度不变。重点改善脚爪着地和腹下收腿时的辨识度，以及杂色纹理的质感，尽量跟原版保持一致。完成后与原版和第 2 版做同步对照，保留所有历史版本的资源和脚本。
+```
+
 ## 从源码复现
 
-在仓库根目录使用 PowerShell。选 v1 或 v2 可生成历史成片，已有同名文件只做验证。v1 的 CRF 为 15，v2 为 16。v2 每轮按小数帧采样，15 秒内约 5.33 轮。保留 `source/v2/swing.npz` 和 `source/v3/swing.npz`，重放无需重新拟合。
+在仓库根目录使用 PowerShell。选择 v1、v2 或 v3，已有同名文件只做验证。v1 的 CRF 为 15，v2、v3 为 16。后两版每轮按小数帧采样，15 秒内约 5.33 轮。保留 `source/v2/swing.npz` 和 `source/v3/swing.npz`，重放无需重新拟合。
 
 ```powershell
-$rev = 'v2'
+$rev = 'v3'
 $d = 'output/vanishing-dog'
 $s = 'skills/optical-illusion-video/scripts'
 $py = (python -B "$s/preflight.py" | ConvertFrom-Json).python
-if ($rev -notin 'v1','v2') { throw 'v3 仅提供分镜，请使用下一段命令' }
+if ($rev -notin 'v1','v2','v3') { throw '请选择 v1 到 v3' }
 $movie = "$d/vanishing-dog-$rev.mp4"
 if (!(Test-Path -LiteralPath $movie)) {
     & $py -B "$d/source/$rev/encode.py" $movie --seed 77
@@ -52,6 +58,8 @@ if (!(Test-Path -LiteralPath $movie)) {
 }
 & $py -B "$s/verify.py" $movie --size 1920x1080 --fps 60 --seconds 15
 ```
+
+v3 分镜修订稿已确认并用于渲染。成片位于本地 `output/vanishing-dog/vanishing-dog-v3.mp4`，三版原速对照位于 `analysis/v3/comparison.mp4`。[测量结果与对照复现命令](source/v3/README.md)
 
 ### 只重建 v3 分镜
 
