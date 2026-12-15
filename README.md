@@ -39,6 +39,8 @@ $optical-illusion-video
 
 ## 从骨骼分镜到成片
 
+视频默认无缝循环。若预检发现原速和时长无法同时满足，Agent 会列出可选时长与变速幅度，等你决定。以[奔跑的狗](skills/optical-illusion-video/references/running-dog.md)为例，v3 循环版保留 15 秒，每轮调为 180 帧，共跑 5 轮。[v4 骨骼分镜](skills/optical-illusion-video/examples/vanishing-dog-v4/rig-board.png) 展示了收腿时如何错开脚爪，附可独立运行的检查脚本。
+
 以奔马为例，v3 把笔触固定在各骨段的局部坐标里。v4 增加固定骨长、逆运动学和落蹄约束。下图直接取自渲染用的姿态函数。青绿和橙色分别表示近侧和远侧，白色表示主轴与尾巴。检查完分镜和整个动作周期后，再绑定纹理、试渲染并验证成片。
 
 [v3 骨骼与局部纹理](skills/optical-illusion-video/references/skeletal-animation.md) · [v4 骨骼分镜与落蹄约束](skills/optical-illusion-video/references/gallop-v4.md)

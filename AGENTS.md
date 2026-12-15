@@ -14,7 +14,7 @@
 ## 架构设计与项目目录
 
 - [中文技能](skills/optical-illusion-video/SKILL.md) 与 [纯英文技能](skills/optical-illusion-video-en/SKILL.md) 可独立使用。同步维护元数据、入口、脚本和示例，英文包内的说明和提示使用英文。
-- 项目文档使用仓库根目录的 [原始样片](examples/GPT-6.3-Astra-running-dog.mp4)。各技能的 `examples/` 只收录原版 `running-dog.mp4` 这一部视频，另附奔马脚本和分镜。
+- 项目文档使用仓库根目录的 [原始样片](examples/GPT-6.3-Astra-running-dog.mp4)。各技能的 `examples/` 只收录原版 `running-dog.mp4` 这一部视频，另附奔马和奔狗的脚本、参数与分镜。
 - [作品与版本索引](output/README.md) 记录归档规则。每次迭代同步索引与作品 README 的调用提示词、复现命令和状态，保留历史版本。
 - 按 [.gitignore](.gitignore) 提交每版源码、必要参数和选定分镜。成片、试片、可重建素材与一般诊断仅保留在本地。
 
@@ -26,6 +26,7 @@
 $s = 'skills/optical-illusion-video/scripts'
 python -B "$s/preflight.py" --check-only
 python -B "$s/version.py" vanishing-dog
+python -B "$s/plan_loop.py" --seconds 15 --fps 60 --period 168.8
 ```
 
 - 预留版本、分析参考片、检查成片的命令见 [技能主流程](skills/optical-illusion-video/SKILL.md)。区分规格检查、逐帧分析与实际观看结果。
@@ -36,6 +37,7 @@ python -B "$s/version.py" vanishing-dog
 
 - [简体中文首页](README.md) 和 [英文首页](README.en.md) 随日常变更同步更新。其余十种语言在阶段性定稿时统一更新。每页保留标题下的徽章、语言栏和项目仓库链接，当前语言不加链接。
 - [局部纹理绑定](skills/optical-illusion-video/references/skeletal-animation.md) 与 [定长骨骼及接地检查](skills/optical-illusion-video/references/gallop-v4.md) 说明奔马示例和复现方法。
+- [奔狗 v2–v4](skills/optical-illusion-video/references/running-dog.md) 说明遮挡与脚爪边界检查。默认无缝循环，时长与速度冲突时按技能流程先确认取舍。
 - [原始需求](docs/project-prompt.md) 与 [提示词历史](docs/prompt-logs.md) 供按需追溯，历史名称和路径保持原样。
 - [新版项目提示词](docs/reverse-prompt.md) 提供可直接复用的中英文要求，将奔马第四版经验用于首次制作。
 

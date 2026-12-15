@@ -1,5 +1,7 @@
 # Articulated animation and local texture binding
 
+For faint edges at contact or crossings, use the [running dog v2–v4 layer and boundary checks](running-dog.md) with the [v4 dog storyboard](../examples/vanishing-dog-v4/rig-board.png).
+
 Use this workflow for joints, mechanical parts and segmented curves. Check the skeleton before binding textures. Use one segment for a translating rigid object and split flexible structures at their joints. Handle occlusion separately from texture identity.
 
 ## References and measurements

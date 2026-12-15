@@ -33,6 +33,8 @@ Or invoke the skill by name alone. The agent asks about **the effect and action,
 
 ## From rig to video
 
+Videos loop seamlessly by default. When timing conflicts with the original speed, the agent offers alternative durations and rate changes for you to choose from. The [running dog](skills/optical-illusion-video-en/references/running-dog.md) v3 loop keeps 15 seconds by fitting five 180-frame strides. Its [v4 storyboard](skills/optical-illusion-video-en/examples/vanishing-dog-v4/rig-board.png) shows how the paws separate under the belly and comes with a standalone rig check.
+
 In the horse example, v3 anchors strokes in each bone's local coordinates. V4 adds fixed lengths, inverse kinematics and hoof contact constraints. The board below uses the same pose function as the renderer. Cyan and orange mark the near and far sides. White traces the spine and tail. Review the poses and the complete cycle before binding textures, testing a short clip and verifying the full render.
 
 [V3 skeleton and local textures](skills/optical-illusion-video-en/references/skeletal-animation.md) · [V4 storyboard and hoof contact](skills/optical-illusion-video-en/references/gallop-v4.md)
