@@ -16,7 +16,7 @@
 
 選擇一個語言套件。可讓代理直接讀取對應的 `SKILL.md`，或將整個技能目錄複製到平台的技能資料夾，例如 Codex 的 `~/.codex/skills/`。請保留腳本、參考資料與範例。
 
-兩套技能共用工作區 `examples/` 內的[原始參考影片](skills/optical-illusion-video/examples/running-dog.md)。首次使用會核對檔案大小與 SHA-256。完整的儲存庫可離線使用原片。缺少檔案時，簡體中文請求先試 Gitee，其餘語言或無法判斷時先試 GitHub。腳本匿名下載 raw 檔案，失敗就換站。兩站都失敗時，代理會提供檔案頁面與儲存路徑。私有儲存庫需用有權限的帳號登入後手動下載，也可從完整儲存庫複製。
+兩套技能共用工作區 `examples/` 內的[原始參考影片](skills/optical-illusion-video/examples/running-dog.md)。首次使用會核對檔案大小與 SHA-256。完整的儲存庫可離線使用原片。缺少檔案時，簡體中文請求先試 Gitee，其餘語言或無法判斷時先試 GitHub。腳本匿名下載 raw 檔案，失敗就換站。Python 共嘗試下載 3 次。若 3 次都失敗，腳本才會檢查是否已安裝 curl，必要時嘗試安裝，再用 curl 依原順序向兩個網站重試。若仍無法下載，代理會提供兩個儲存庫的 `examples/` 目錄連結與儲存路徑。開啟任一目錄，點選 `GPT-6.3-Astra-running-dog.mp4` 即可前往檔案頁面下載。
 
 也可以直接請 Agent 安裝。
 
