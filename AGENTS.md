@@ -30,7 +30,8 @@ python -B "$s/version.py" vanishing-dog
 python -B "$s/plan_loop.py" --seconds 15 --fps 60 --period 168.8
 ```
 
-- [原片离线测试](tests/test_reference.py) 覆盖两包一致性、HTTP/1.1 请求头、两站跳转、校验复用、超时回退及手动下载的 `tree/master/examples` 目录入口。
+- [原片离线测试](tests/test_reference.py) 覆盖两包一致性、60 秒超时、两站跳转、校验复用、3 次 Python 失败后按需安装 curl 和手动下载入口。
+- [原片联网测试](tests/test_reference_live.py) 单独运行 `python -B tests/test_reference_live.py --count 2 --mode both`。每站每模式各测 2 次，合计 8 轮。默认每站 4 次，`python` 走正常流程，`curl` 模拟 3 次 Python 失败后真实下载，`both` 两项都跑。模拟兜底需已有 curl。跨站回退不计为首选站成功。
 - 预留版本、分析参考片、检查成片的命令见 [技能主流程](skills/optical-illusion-video/SKILL.md)。区分规格检查、逐帧分析与实际观看结果。
 
 ## 项目文档
