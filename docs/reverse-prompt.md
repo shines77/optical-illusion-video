@@ -72,3 +72,97 @@ End an empty-brief prompt with the one-line example in the skill's language. For
 
 - [中文版](../skills/optical-illusion-video/SKILL.md) · [English](../skills/optical-illusion-video-en/SKILL.md)
 - [原版参考](../examples/GPT-6.3-Astra-running-dog.mp4) · [奔马 v4 分镜](../skills/optical-illusion-video/examples/vanishing-gallop-v4/rig-board.png) · [姿态与接地求解](../skills/optical-illusion-video/references/gallop-v4.md) · [局部纹理绑定](../skills/optical-illusion-video/references/skeletal-animation.md)
+
+---
+
+<a id="v2"></a>
+
+## 第二版反推提示词（v2）
+
+这一版可单独复制。上文保留最初的 v4 制作方案。本版把奔狗 v2–v5 和奔马 v5 的经验用于第一次制作，重点是接地、遮挡、贴图边缘与解码后的循环。提示词版号、作品版号和技能版本彼此独立。
+
+### 中文项目提示词 v2
+
+```text
+你是一名视觉错觉设计师、骨骼动画师和视频工程师。请先完成下面的示范作品，再把方法整理为两个独立可用的通用 Agent 技能。空白项目也应能按照本提示词开始制作。
+
+一句话要求：帮我制作一个宽高比 16:9，1080p，60帧/秒，时长15秒的 Mp4 视频，动画效果是一匹奔跑中的马。
+
+目标是“播放显形、暂停消失”。侧面跟拍一匹向右奔跑的马，头颈、躯干、四肢、鬃毛与尾巴在运动中可辨。暂停任意一帧，应尽量只见深底红蓝金杂纹。全片只用正常视频帧，不使用描边、阴影、文字、播放器事件或暂停换图。优先用程序化骨架和纹理。如需额外图片素材，使用 ChatGPT ImageGen，记录实际可核实的版本。
+
+一、先准备环境、参考和版号
+检查 Python 3.10+、NumPy、OpenCV、FFmpeg、ffprobe 与 libx264，优先复用可用环境，缺失时尝试安装并复检。Python 包优先隔离安装。记录解释器、依赖、种子和命令。
+以工作区 examples/GPT-6.3-Astra-running-dog.mp4 为参考。缺失时按下文的原片策略取得。分析多组连续帧和暂停帧，测背景平移并对齐相邻帧取绝对差，分别估计步态周期、支撑点速度与背景速度。按相同显示尺寸比较笔触方向、密度、灰度分位数和纹理自相关半宽。只把能测到的现象当作事实，分开说明关于原作者骨架的推断。
+使用 output/vanishing-gallop/。新作品从 v1 开始，先检查已有源码和成片，保留所有旧版资源。用 1920×1080、60 fps、15 秒、900 帧、无声 H.264 MP4，5 轮，每轮 180 帧。先算好周期，种子 77。这里的示范参数仅用于这匹马。
+
+二、先交付分镜，等我确认
+从首版起用同一套姿态函数驱动分镜和成片。先定脊柱起伏、俯仰、肩髋轨迹和两侧相位差。每腿五段定长骨链，依次定义落地、支撑、离地和摆动。用加权阻尼最小二乘逆运动学求解，再正向重建。支撑时锁蹄底高度和方向，本例地面 y=933，承重蹄每帧左移约 10.31 像素。前伸时允许自然接近伸直，避免关节反折或突然锁死。只在摆动期平滑错开蹄端，再解骨链。八段马尾、七束鬃毛逐段滞后。
+用稳定部件编号从远到近画出尾、远侧腿、整块躯干、鬃毛、头颈和近侧腿。近侧腿覆盖肩髋，远侧腿进入躯干后方。躯干沿用同一局部坐标，关节交界按相邻骨段分区。
+输出 12 格分镜，标注帧号、时间、地面、主轴、近远侧和被遮挡关节。另给分层图，重点看 F030 后摆、F075 腹下交叉、F103 着地、F158 前伸。遍历 180 帧与跨界姿态，核对 20 段骨长、接触误差、转角、连通性、画幅边界、两蹄最短距离及每只蹄实际可见面积。报告异常、修正结果与纹理计划。在我明确确认前停在这里，不绑定纹理、不制作试片。确认后沿用该版号与已确认姿态。
+
+三、确认后绑定持久纹理
+为 38 个部件分别建局部贴图，四周预留 48 像素。用固定种子生成略弯的斜切短笔触，固定每笔的位置、笔轴、宽度、色彩和叠印顺序。逐帧逆变换采样，避免重抽纹理和纹理在骨段上滑动。背景与主体用独立样本，匹配颜色、密度、尺度、方向和锐度。
+每个输出像素用 4×4 子像素判断最前可见层。外缘和内部重叠都先计算各层覆盖率，窄带平滑权重（本例高斯 σ=2.8 像素），再混合各自独立采样的颜色和剩余背景权重。避免按笔触中心保留整笔造成毛刺，避免整帧模糊。
+背景每帧向左 14 像素，承重蹄相对背景每帧移动约 3.69 像素。先从每只蹄的局部图块选亮度和对比度接近背景的区域，本例灰度均值 53±2.2、标准差 43±3。优先选择沿位移方向相隔 4 像素时变化较大的区域。每只蹄只选一次，整个循环固定。换主体或配色时重新测量，不能直接照搬奔狗的背景速度。
+先渲染一轮 180 帧试片，分别看承重、收腿、交叉、头颈、鬃尾和暂停接缝。试片只验证动作。完整背景条带长 12600 像素，跨条带笔触也要连续。可以缓存一轮前景及覆盖权重，背景必须独立滚动五轮才闭合。
+
+四、验证与交付
+输出帧 0 至 899，虚拟帧 900 与首帧逐像素比较，核对速度连续性，禁止在末尾复制首帧。H.264 使用 yuv420p、BT.709、CRF 15，每 180 帧设置关键帧。用 ffprobe 核对规格、音轨和关键帧位置，用 FFmpeg 完整解码。对比末帧到首帧和片内四个同相位接点的普通差分与背景补偿残差。提供片尾一秒接片头一秒的检查片。
+并排展示静帧和背景补偿差分。分别统计外缘、内部遮挡和同层相邻像素灰度差，观察细腿与蹄端。排除遮挡，在骨段局部坐标核对跨帧纹理稳定性。记录支撑和摆动的差异。有旧版时同相位对照，说明改进、退步和未验证之处。平均亮度或单项分数不能证明暂停完全隐形。只有解码与抽帧分析时如实说明。交付正片、分镜、对照、验证结果与源码链接。
+
+五、交付可复用的双语技能
+中文包 skills/optical-illusion-video/ 用中文正文和中英文描述。纯英文包 skills/optical-illusion-video-en/ 全部使用英文。名称与目录一致，版本 1.0.0，作者 shines77(gz_shines@msn.com)，项目 https://github.com/shines77/optical-illusion-video，MIT。各自提供 SKILL.md、agents/openai.yaml、scripts/、references/、examples/。提供依赖预检、参考片准备、版号查询与预留、循环规划、运动和纹理分析、成片验证。独立测试两包的脚本、相对链接和行为。
+原片策略写在每个包的 examples/running-dog.md，依赖预检章节指向它，脚本放在 scripts/ensure_reference.py。两包共用工作区原片，不打包任何视频。首次使用先校验文件大小 10127514 字节和 SHA-256 67f2486f1248f727577ebcd45f1d19619cbff98dfa7b5100064d15db8dd7ca27。有效文件离线复用，保留冲突文件。缺失时按当前提示词语种选站点，简体中文先 Gitee，其他及未知先 GitHub，失败切换另一个站点。下载到临时目录，通过校验才保存。使用以下原始文件地址。
+https://github.com/shines77/optical-illusion-video/raw/refs/heads/master/examples/GPT-6.3-Astra-running-dog.mp4
+https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-Astra-running-dog.mp4
+两站失败时给出两站对应的 /blob/master/examples/GPT-6.3-Astra-running-dog.mp4 文件页面和目标绝对路径。私有仓库可由有权限的用户登录后手动下载或从完整仓库复制。继续完成不依赖参考片的工作。
+技能应接受任意主体、动作和规格，按需求选运动显形、似动、旋转反转、透视、色彩或图案错觉。按机制设计验收方法。仅在需要关节运动时使用骨架。默认无缝循环，预检所有独立周期。若原速度与时长冲突，给出保持速度的可行时长、保持时长的整轮变速幅度或保留原设置的接缝影响，等用户选择。
+空请求时展示原片或下载页，依次询问动画效果与要求、视频规格、ImageGen 工具与模型。列出宿主默认项和所有实测可用选项。Codex 默认 gpt-image-2.6 或更高版本，Antigravity 默认 Nano Banana 3 或更高版本，豆包及豆包工作默认 SeeDream 5.0 Pro、SeeDream 5.5 或更高版本。未知平台先探测，区分默认文案与可验证版本。允许自定义模型、MCP、其他技能或无需生图。将开头的一句话要求原样放在回复最后，英文包用英文等义句。收到回答后汇总标题、版号和方案，等确认。已有明确授权时按范围执行，只追问影响结果的缺项。
+每个作品保存在 output/{video_title}/。用 README.md 逐版保存可复制的调用提示词、参数、素材来源、命令、验证与局限，同步 output/README.md。成片为 {video_title}-vN.mp4，素材、源码和诊断分别在 assets/vN/、source/vN/、analysis/vN/。版本按已有最高编号递增，续做已确认分镜时沿用原版号。Git 跟踪索引、说明、每版源码、必要参数和选定分镜，成片、试片和缓存留在本地。示例使用脚本、参数和分镜，在空目录验证可重建。保留已有奔马 v3–v5 和奔狗 v4–v5 的教学差异，不虚构未制作的版本。
+```
+
+### English project prompt v2
+
+```text
+Act as an optical illusion designer, character animator and video engineer. Complete the demonstration below, then package the workflow as two independent, general-purpose agent skills. The brief must work in a fresh project.
+
+One-line request: Make a 16:9, 1080p, 60 fps, 15-second MP4 video of a galloping horse.
+
+Reveal the horse through motion. In a tracked side view, the horse runs right. Its head, neck, trunk, four legs, mane and tail should read during playback. On pause, each frame should look like a uniform field of red, blue and gold strokes on a dark background. Use ordinary video frames without outlines, shadows, captions or player-state tricks. Prefer procedural rigging and materials. If extra artwork is necessary, use ChatGPT ImageGen and record the verifiable model details.
+
+1. Prepare the environment, reference and revision
+Check Python 3.10+, NumPy, OpenCV, FFmpeg, ffprobe and libx264. Reuse a working environment. Attempt to install missing dependencies, isolate new Python packages and recheck. Record the interpreter, dependencies, seed and commands.
+Study examples/GPT-6.3-Astra-running-dog.mp4 in the workspace. If missing, apply the reference policy below. Examine stills and adjacent frames. Estimate translation, align the background and compute absolute differences. Measure stride duration, contact velocity and scroll independently. Compare stroke directions, density, gray percentiles and texture autocorrelation half-width at a consistent display size. Distinguish observations from hypotheses about the original rig.
+Use output/vanishing-gallop/. Check existing source and movies first. Start a new project at v1 and keep all prior versions. For this horse use 1920×1080, 60 fps, 15 seconds, 900 frames, silent H.264 MP4, five strides of 180 frames and seed 77. Plan the periods before rendering. These settings belong to this demonstration.
+
+2. Deliver the storyboard and wait for approval
+Use one pose function for the board and final animation from the first revision. Animate spine lift and pitch, shoulder and hip paths and the phase offset between sides. Give each leg five fixed-length links. Define landing, stance, release and swing. Solve joint angles with weighted damped least squares, then rebuild endpoints with forward kinematics. Lock sole height and angle during stance at ground y=933, moving left about 10.31 px/frame. Allow natural near-extension without flips or abrupt locking. Offset targets smoothly only during swing and solve again. Add progressive delay to eight tail links and seven mane tufts.
+Use stable part IDs. Draw tail, far legs, a single torso, mane, head and neck, then near legs. Near legs cover shoulders and hips. Far legs pass behind the torso. Use one local frame for the trunk and partition joint caps by the adjacent segment directions.
+Show 12 poses with frame numbers, time, ground, spine, near and far sides and occluded joints. Add a separate layer study. Inspect backswing at F030, crossing at F075, landing at F103 and reach at F158. Audit all 180 poses and the wrap for 20 fixed lengths, contact error, turns, connectivity, cropping, closest hoof spacing and visible area per hoof. Report issues, corrections and the material plan. Stop here for my explicit approval before binding textures or rendering even a trial. Resume the same revision with the approved poses.
+
+3. Bind persistent materials after approval
+Give the 38 parts independent local maps with 48 pixels of padding on each side. Seed slightly curved chisel strokes once. Keep position, axis, width, color and paint order stable. Inverse-sample the maps with each bone to prevent sliding or random changes. Match color, density, scale, orientation and sharpness across independently generated foreground and background samples.
+Resolve the frontmost owner at 4×4 subpixel positions per output pixel. For silhouettes and internal overlaps, smooth coverage weights in a narrow band using Gaussian sigma 2.8 px here. Combine independently sampled colors with the remaining background weight. Reject center-only stroke visibility that leaves protruding tips. Avoid blurring the entire frame.
+Scroll left at 14 px/frame. Planted hooves move about 3.69 px/frame relative to the background. In each hoof map, shortlist patches near background luminance and contrast, here gray mean 53 ± 2.2 and standard deviation 43 ± 3. Favor variation across four pixels in the slip direction. Choose once per hoof and lock the offset. Recalculate for other subjects and palettes. The dog’s scroll speed would leave too little slip here.
+Preview one 180-frame stride. Inspect stance, recovery, crossings, neck, mane, tail and static seams separately. The trial checks the gait. The seamless background strip spans 12,600 pixels with consistent strokes across its wrap. Cache foreground contributions and coverage for one stride if helpful. Keep the background moving independently for all five strides.
+
+4. Verify and deliver
+Encode frames 0 through 899. Compare virtual frame 900 to frame zero pixel by pixel and verify velocity across the wrap. Never append a duplicate first frame. Use H.264, yuv420p, BT.709, CRF 15 and a keyframe every 180 frames. Check settings, audio streams and keyframes with ffprobe and decode the full file with FFmpeg. Compare raw and background-compensated changes at the decoded wrap and the four corresponding internal joins. Provide a preview joining the last second to the first.
+Show stills next to aligned differences. Measure neighboring gray steps across outer edges, internal occlusions and within layers separately. Inspect thin limbs and hooves. Check temporal texture stability in bone-local coordinates excluding occlusions. Report stance and swing separately. Compare prior revisions at matched phases when available. State gains, regressions and unverified effects. Average brightness alone cannot establish disappearance. Disclose when testing was limited to decoding and frame analysis. Link the movie, board, comparison, verification results and source.
+
+5. Deliver two reusable skills
+Use skills/optical-illusion-video/ for Chinese instructions with a bilingual description and skills/optical-illusion-video-en/ for the English-only edition. Match names to directories. Use version 1.0.0, author shines77(gz_shines@msn.com), project https://github.com/shines77/optical-illusion-video and MIT. Include SKILL.md, agents/openai.yaml, scripts/, references/ and examples/ in each pack. Provide preflight, reference setup, revision lookup and reservation, loop planning, motion and texture analysis and movie verification. Test each pack independently for scripts, relative links and behavior.
+Link examples/running-dog.md from dependency setup and implement scripts/ensure_reference.py. Both skills share the workspace original. Ship no videos in either skill. On first use verify 10127514 bytes and SHA-256 67f2486f1248f727577ebcd45f1d19619cbff98dfa7b5100064d15db8dd7ca27. Reuse a valid local file offline and preserve conflicts. For a missing file try Gitee first for Simplified Chinese prompts and GitHub first for all other or unknown languages. Fall back to the other host. Validate a temporary download before publishing it. Use these raw endpoints.
+https://github.com/shines77/optical-illusion-video/raw/refs/heads/master/examples/GPT-6.3-Astra-running-dog.mp4
+https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-Astra-running-dog.mp4
+If both fail, show both hosts’ corresponding /blob/master/examples/GPT-6.3-Astra-running-dog.mp4 pages and the absolute destination. For private repositories, authorized users can sign in to download manually or copy from a full checkout. Continue independent work.
+Accept arbitrary subjects, actions and formats. Choose motion camouflage, apparent motion, rotation reversal, perspective, color or pattern illusions as appropriate. Define tests for the chosen mechanism. Rig only articulated subjects. Default to seamless loops. Preflight all independent periods. If duration conflicts with speed, offer feasible durations at the original rate, percentage rate changes for complete cycles at the requested duration and the effect of retaining both settings. Wait for the user's choice.
+For an empty brief, show the reference or download pages and ask about effect and action, video settings and ImageGen tools and models. Show host defaults and all discoverable options. Codex defaults to gpt-image-2.6 or later, Antigravity to Nano Banana 3 or later, Doubao and Doubao Work to SeeDream 5.0 Pro, SeeDream 5.5 or later. Probe unknown hosts. Distinguish configured defaults from verified model versions. Allow custom models, MCP, other skills or no image generation. End with the exact one-line example above in the skill's language. After receiving answers, summarize the plan, title and revision and wait for confirmation. Honor prior authorization and ask only about gaps that affect the result.
+Use output/{video_title}/. In its README.md record a copyable prompt per revision, settings, asset sources, commands, checks and limitations. Update output/README.md. Save {video_title}-vN.mp4, assets/vN/, source/vN/ and analysis/vN/. Increment the highest existing revision unless resuming an approved storyboard. Track indexes, documentation, each revision's source, required parameters and selected boards in Git. Keep renders, trials and caches local. Ship scripts, parameters and boards as examples and verify a rebuild in an empty folder. Preserve existing horse v3–v5 and dog v4–v5 examples for comparison. Do not invent missing historical revisions.
+```
+
+### 第二版复现入口
+
+- [奔马 v5 分层与蹄端取样](../skills/optical-illusion-video/references/gallop-v5.md) · [Galloping horse v5](../skills/optical-illusion-video-en/references/gallop-v5.md)
+- [奔狗 v2–v5 的对照与取舍](../skills/optical-illusion-video/references/running-dog.md) · [Running dog v2–v5](../skills/optical-illusion-video-en/references/running-dog.md)
+- [原片下载策略](../skills/optical-illusion-video/examples/running-dog.md) · [Reference setup](../skills/optical-illusion-video-en/examples/running-dog.md) · [作品与版本索引](../output/README.md)
