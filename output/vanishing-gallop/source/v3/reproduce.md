@@ -9,7 +9,7 @@
 ```powershell
 $d = "output/vanishing-gallop"
 python -B "$d/source/v3/encode.py" "$d/analysis/v3/replay.mp4" --seed 77 --stride 180 --cycles 5 --crf 15
-python -B skills/optical-illusion-videos/scripts/verify.py "$d/analysis/v3/replay.mp4" --size 1920x1080 --fps 60 --seconds 15
+python -B skills/optical-illusion-video/scripts/verify.py "$d/analysis/v3/replay.mp4" --size 1920x1080 --fps 60 --seconds 15
 ```
 
 ## 骨骼与检查

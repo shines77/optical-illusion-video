@@ -1,0 +1,68 @@
+# 奔跑的狗
+
+[作品索引](../README.md) · [原始参考片](../../examples/GPT-6.3-Astra-running-dog.mp4) · [中文技能](../../skills/optical-illusion-video/SKILL.md)
+
+侧面向右奔跑的狗，播放时显形，暂停时融入杂色。所有版本均以 16:9、1920×1080、60 fps、15 秒、900 帧、无声 H.264 MP4 为目标。图形由程序生成，无需生图服务。已完成版本的种子均为 77。
+
+| 源码与说明 | 状态 | 每轮帧数 | 参考图与变化 |
+| --- | --- | ---: | --- |
+| [v1](source/v1/README.md) | 已完成 | 180 | [分镜](analysis/v1/rig-board.png)，沿用奔马 v4 纹理，五轮循环 |
+| [v2](source/v2/README.md) | 已完成 | 168.8 | [分镜](analysis/v2/rig-board.png)，自然伸肘，校准步频、尾巴和笔触 |
+| [v3](source/v3/README.md) | **分镜待确认** | 168.8 | [分镜](analysis/v3/rig-board.png) · [分层图](analysis/v3/layers.png)，整体躯干、近远侧遮挡、收腿和脚掌滚动 |
+
+## 调用技能的提示词
+
+以下按历史要求与实际制作参数整理。单独复制一段到新工作区时，请提供同路径的原始参考片。已有同名版本时，复现用脚本，新创作用新版本号。v3 当前只审分镜。
+
+### v1
+
+```text
+$optical-illusion-video
+参考 examples/GPT-6.3-Astra-running-dog.mp4 制作 vanishing-dog v1，播放时能看见向右奔跑的狗，暂停后只剩彩色短笔触。沿用奔马 v4 的深底蓝红金配色、种子 77 和局部骨段纹理，背景每帧左移 14 像素。1920×1080、60 帧/秒、15 秒、无声 MP4，180 帧一轮，循环 5 轮。先给出骨骼分镜，确认后再制作视频并和原片对比。
+```
+
+### v2
+
+```text
+$optical-illusion-video
+制作 vanishing-dog v2，参考 examples/GPT-6.3-Astra-running-dog.mp4 的步频、四肢、摆尾与杂色粗细和深浅。前摆时前腿充分伸展，肘腕保留自然弧度。先审骨骼分镜，确认后再绑定固定笔触。每轮 168.8 帧，脚爪接地时每帧向左移动 12.8 像素，背景每帧左移 12 像素，种子 77。优先原速，允许首尾不同相位。输出 1920×1080、60 帧/秒、15 秒的无声 MP4，暂停时只见杂色。完成后与原片原速并排对比，保留历史版本。
+```
+
+### v3
+
+```text
+$optical-illusion-video
+参考 examples/GPT-6.3-Astra-running-dog.mp4 改进 vanishing-dog v3。目标是向右奔跑的狗，暂停时只见杂色。保持 1920×1080、60 帧/秒、15 秒、无声 MP4 和每轮 168.8 帧。沿用 v2 的自然伸肘和尾链，躯干用一套局部坐标，团身时只改变可见范围。按狗的右侧视角，从前到后为右侧前后腿、头颈、躯干、左侧前后腿。保留当前胸腹轮廓。接地时趾端每帧向左移动 12.8 像素，脚掌绕趾端滚动，腹下收腿时错开腕部和爪尖。先给出骨骼分镜和分层对照图，确认前不要绑定纹理或渲染视频。确认后再调整笔触端部、颜色混合和脚爪辨识度，背景每帧左移 12 像素，保留历史版本。
+```
+
+## 从源码复现
+
+在仓库根目录使用 PowerShell。选 v1 或 v2 可生成历史成片，已有同名文件只做验证。v1 的 CRF 为 15，v2 为 16。v2 每轮按小数帧采样，15 秒内约 5.33 轮。保留 `source/v2/swing.npz` 和 `source/v3/swing.npz`，重放无需重新拟合。
+
+```powershell
+$rev = 'v2'
+$d = 'output/vanishing-dog'
+$s = 'skills/optical-illusion-video/scripts'
+$py = (python -B "$s/preflight.py" | ConvertFrom-Json).python
+if ($rev -notin 'v1','v2') { throw 'v3 仅提供分镜，请使用下一段命令' }
+$movie = "$d/vanishing-dog-$rev.mp4"
+if (!(Test-Path -LiteralPath $movie)) {
+    & $py -B "$d/source/$rev/encode.py" $movie --seed 77
+    if ($LASTEXITCODE) { throw '编码失败' }
+}
+& $py -B "$s/verify.py" $movie --size 1920x1080 --fps 60 --seconds 15
+```
+
+### 只重建 v3 分镜
+
+以下命令会从原片生成本地运动缓存，重建分镜与分层图并检查 900 帧。会读取 v2 的骨架参数，无需 v2 视频。重建会写入同名分镜文件，有本地修改时请先备份。
+
+```powershell
+$py = (python -B skills/optical-illusion-video/scripts/preflight.py | ConvertFrom-Json).python
+$src = 'output/vanishing-dog/source/v3'
+& $py -B "$src/reference.py"
+& $py -B "$src/storyboard.py"
+& $py -B "$src/details.py"
+```
+
+**审核记录**　初稿把躯干盖在两侧腿上。修订稿按右侧近、左侧远重排，保留整体躯干和全部关节轨迹。查看 [分层图](analysis/v3/layers.png) 中 F028、F070 和 F084 的肩、髋和腹下交叉。近侧腿为绿色，远侧腿为橙色。
