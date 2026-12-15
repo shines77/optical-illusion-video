@@ -68,8 +68,8 @@ def ensure(workspace, language):
     return dict(
         result,
         status="manual",
-        instruction=f"Please download the original video manually and save it to {path}",
-        urls=[f"https://{h}/{REPO}/blob/master/examples/{NAME}" for h in hosts],
+        instruction=f"Open either examples directory, select {NAME}, download it and save it to {path}",
+        urls=[f"https://{h}/{REPO}/tree/master/examples" for h in hosts],
     )
 
 

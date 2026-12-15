@@ -27,7 +27,7 @@ $py = $envInfo.python
 
 The default check attempts to supply missing NumPy, OpenCV, FFmpeg, ffprobe and H.264 encoding support. It reuses a working environment or creates a virtual environment in the user cache for Python packages. Use the returned `$py` throughout. Refresh PATH and check again if needed. Install any additional dependencies for the selected technique. If permissions, connectivity or authorization prevent installation, explain what is missing and complete independent work. Use `--check-only` for a read-only check. Environment setup does not confirm a revision.
 
-On first use in each workspace, follow the [running dog download policy](examples/running-dog.md) before showing the brief. Set `$language` from the user's prompt to `zh-Hans` for Simplified Chinese, otherwise `en` (also when uncertain). Run `& $py -B "$s/ensure_reference.py" --language $language` at the workspace root. Reuse the verified local file. For `manual`, show both download links and the absolute destination. This setup does not start production.
+On first use in each workspace, follow the [running dog download policy](examples/running-dog.md) before showing the brief. Set `$language` from the user's prompt to `zh-Hans` for Simplified Chinese, otherwise `en` (also when uncertain). Run `& $py -B "$s/ensure_reference.py" --language $language` at the workspace root. Reuse the verified local file. For `manual`, show both `examples/` directory links, the filename and the absolute destination. This setup does not start production.
 
 ## Collect the brief and confirm the revision
 

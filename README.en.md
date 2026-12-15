@@ -16,7 +16,7 @@ In our reconstruction, colored strokes follow the dog's bones while the backgrou
 
 Choose one language pack. Ask your agent to read its `SKILL.md` directly or copy the entire skill directory into the host's skill folder, such as `~/.codex/skills/` for Codex. Keep the scripts, references and examples together.
 
-Both skills share the [original reference clip](skills/optical-illusion-video-en/examples/running-dog.md) in the workspace’s `examples/` folder. First use checks its size and SHA-256. A full checkout already includes the clip. If the clip is missing, the script tries Gitee first for Simplified Chinese prompts and GitHub first for other or unknown languages. It requests raw files anonymously and falls back to the other host. If both fail, the agent provides file pages and the destination. For a private repository, sign in with read access to download manually or copy from a full checkout.
+Both skills share the [original reference clip](skills/optical-illusion-video-en/examples/running-dog.md) in the workspace’s `examples/` folder. First use checks its size and SHA-256. A full checkout already includes the clip. If the clip is missing, the script tries Gitee first for Simplified Chinese prompts and GitHub first for other or unknown languages. It requests raw files anonymously and falls back to the other host. If both fail, the agent links to both repositories’ `examples/` directories and gives the destination. Open either directory and select `GPT-6.3-Astra-running-dog.mp4` to download the clip.
 
 You can also ask your agent to install the skill.
 

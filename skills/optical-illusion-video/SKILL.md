@@ -28,7 +28,7 @@ $py = $envInfo.python
 
 默认检查并补装 NumPy、OpenCV、FFmpeg、ffprobe 及 H.264 编码支持。优先复用可用环境，Python 缺包时使用用户缓存下的独立虚拟环境，后续统一使用返回的 `$py`。若安装后可执行文件未加入 PATH，更新当前会话 PATH 再复检。按所选方案检查额外依赖，缺什么先补什么。权限、网络或授权受阻时，说明具体缺项并先完成不依赖它的工作。使用 `--check-only` 可只读诊断。环境准备不代表作品或版本已获确认。
 
-每个工作区首次使用时，在展示需求提示前按 [奔狗原片下载策略](examples/running-dog.md) 准备参考片。根据提示词判断，简体中文将 `$language` 设为 `zh-Hans`，其他语种或无法判断时设为 `en`。在工作区根目录执行 `& $py -B "$s/ensure_reference.py" --language $language`。后续复用校验通过的文件。返回 `manual` 时提供两个下载页面和目标绝对路径。这一步不启动作品制作。
+每个工作区首次使用时，在展示需求提示前按 [奔狗原片下载策略](examples/running-dog.md) 准备参考片。根据提示词判断，简体中文将 `$language` 设为 `zh-Hans`，其他语种或无法判断时设为 `en`。在工作区根目录执行 `& $py -B "$s/ensure_reference.py" --language $language`。后续复用校验通过的文件。返回 `manual` 时提供两个 `examples/` 目录链接、原片文件名和目标绝对路径。这一步不启动作品制作。
 
 ## 收集需求与确认版本
 
