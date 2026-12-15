@@ -2,6 +2,30 @@
 
 [作品索引](../README.md) · [原作 v5](../vanishing-gallop/source/v5/README.md) · [沿用分镜](../vanishing-gallop/analysis/v5/rig-board.png) · [720p 横版](../vanishing-gallop-720p/README.md)
 
+## v2 原创配乐《逐风》
+
+```text
+$optical-illusion-video
+为 vanishing-gallop-square 的 1:1 方形 v1 加入欢快、节奏鲜明的原创背景音乐，另存为 v2。与另一条奔狗视频使用不同的曲子。保留 v1 画面、1080x1080、60 帧/秒、15 秒和五轮步态。音画首尾连贯，保留原片。
+```
+
+[乐谱](source/v2/score.py)使用 D 大调、160 BPM、4/4 拍。钢琴主奏，弦乐铺底，低音、底鼓和军鼓推动节奏。每轮 8 拍，按四蹄接地相位加木质敲击。全曲 10 小节。[共用脚本](../soundtrack.py)用 NumPy 合成立体声，把余音和混响接回开头，不需要外部音源。曲名、节拍和编曲为本次制作选择。
+
+本地成片为 `vanishing-gallop-square-v2.mp4`，独立配乐为 `assets/v2/bgm.wav`。在仓库根目录运行。脚本保留已有文件，重建时请使用空闲的输出路径或干净的工作区。
+
+```powershell
+$s = 'skills/optical-illusion-video/scripts'
+$py = (python -B "$s/preflight.py" | ConvertFrom-Json).python
+$d = 'output/vanishing-gallop-square'
+if (!(Test-Path "$d/vanishing-gallop-square-v1.mp4")) { & $py -B output/render_variant.py "$d/source/v1/camera.json" }
+$m = "$d/vanishing-gallop-square-v2.mp4"
+if (!(Test-Path $m)) { & $py -B "$d/source/v2/score.py" }
+& $py -B "$s/verify.py" $m --size 1080x1080 --fps 60 --seconds 15
+ffmpeg -hide_banner -i $m -vn -af ebur128=peak=true -f null -
+```
+
+成片的 H.264 视频流与 v1 的 SHA-256 一致。完整解码 900 帧，AAC 立体声为 48 kHz，音视频均从 0 秒开始，时长均为 15 秒。综合响度 −11.6 LUFS，真峰值 −2.1 dBTP。已检查片尾接片头的节奏以及解码后的采样跳变，测量记录在本地 `analysis/v2/audio.json`。
+
 ## v1 调用提示词
 
 ```text
