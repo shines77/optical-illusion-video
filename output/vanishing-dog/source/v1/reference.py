@@ -7,7 +7,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "analysis/v1"
-VIDEO = ROOT.parents[1] / "skills/optical-illusion-video/examples/running-dog.mp4"
+VIDEO = ROOT.parents[1] / "examples/GPT-6.3-Astra-running-dog.mp4"
 
 
 def recover():
