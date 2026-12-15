@@ -1,5 +1,25 @@
 # 奔跑的狗 v3 · 整体躯干与承重脚掌
 
+## 15 秒循环修订版
+
+已确认保留 15 秒、60 fps，改为 5 轮，每轮 180 帧。新文件为 `vanishing-dog-v3-loop.mp4`，原始非循环版及下方的历史对照全部保留。先在仓库根目录运行以下命令。
+
+```powershell
+$s = "skills/optical-illusion-video/scripts"
+$py = (python -B "$s/preflight.py" | ConvertFrom-Json).python
+$d = "output/vanishing-dog"
+$m = "$d/vanishing-dog-v3-loop.mp4"
+if (!(Test-Path -LiteralPath $m)) { & $py -B "$d/source/v3/encode.py" $m --loop }
+& $py -B "$s/verify.py" $m --size 1920x1080 --fps 60 --seconds 15
+& $py -B "$d/source/v3/loop.py" $m --frames 900
+```
+
+步频下降约 6.22%。保持原轨迹，接地脚爪从每帧左移 12.8 像素变为 12.004 像素，背景同步从 12 降至 11.2533 像素。原随机场裁出 10128 像素的周期条带，保留首屏及骨段笔触。第 900 帧只在内存中验证，与第 0 帧渲染结果逐像素相同。实际仅编码 0–899 帧。
+
+完整解码后，帧 899 到帧 0 的灰度绝对差均值为 36.60，片内四次同相位跨步为 37.19–37.57。压缩会带来像素差。可在本地 `analysis/v3/loop-join.mp4` 中查看接缝，第一秒为片尾，第二秒为片头。
+
+## 原始版本
+
 [12 格分镜](../../analysis/v3/rig-board.png) · [原片、v2、v3 躯干和足端分层](../../analysis/v3/layers.png) · 同相位完整剪影（本地 `reference-comparison.png`）
 
 [作品提示词及编码命令](../../README.md) · 本地成片 `output/vanishing-dog/vanishing-dog-v3.mp4`，1920×1080、60 fps、15 秒、900 帧、无声 H.264 MP4。每轮 168.8 帧，原速截取约 5.33 轮，整片不做首尾无缝循环。右侧分层分镜已确认。成片使用同一个姿态函数，未改变关节轨迹。

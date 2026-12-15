@@ -8,18 +8,20 @@ from pathlib import Path
 
 import cv2
 from dog import STRIDE
+from loop import LOOP_SPEED, LoopScene, phase
 from render import FPS, SCROLL, H, Scene, W
 
 
-def init_worker(seed, count, stride, scroll, profile):
-    global scene, step
+def init_worker(seed, count, stride, scroll, profile, closed):
+    global scene, step, loop_frames
     cv2.setNumThreads(1)
-    scene = Scene(seed, count, scroll=scroll, profile=profile)
+    loop_frames = count if closed else None
+    scene = (LoopScene if closed else Scene)(seed, count, scroll=scroll, profile=profile)
     step = stride
 
 
 def render_frame(i):
-    return scene.render(i, (i / step) % 1)
+    return scene.render(i, phase(i, loop_frames, 5) if loop_frames else (i / step) % 1)
 
 
 def main():
@@ -31,7 +33,17 @@ def main():
     ap.add_argument("--crf", type=int, default=16)
     ap.add_argument("--scroll", type=float, default=SCROLL, help="background speed in pixels per frame")
     ap.add_argument("--profile", choices=("study", "final"), default="final")
+    ap.add_argument(
+        "--loop",
+        action="store_true",
+        help="Five seamless strides in 900 frames, with matching background speed",
+    )
     args = ap.parse_args()
+    if args.loop:
+        if args.frames != 900 or args.stride != STRIDE or args.scroll != SCROLL or args.profile != "final":
+            ap.error("--loop sets its own stride, background and duration. Use default options.")
+        args.stride = 180
+        args.scroll = LOOP_SPEED
     count = args.frames
     if count < 1 or args.stride < 1 or args.scroll <= 0:
         ap.error("Use a positive duration, stride and speed.")
@@ -78,7 +90,7 @@ def main():
         ProcessPoolExecutor(
             4,
             initializer=init_worker,
-            initargs=(args.seed, count, args.stride, args.scroll, args.profile),
+            initargs=(args.seed, count, args.stride, args.scroll, args.profile, args.loop),
         ) as pool,
         subprocess.Popen(cmd, stdin=subprocess.PIPE) as enc,
     ):
