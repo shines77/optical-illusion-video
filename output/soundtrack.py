@@ -1,4 +1,4 @@
-"""Stereo synthesizer and seamless 15-second soundtrack export for the square v2 scores."""
+"""Stereo synthesizer and seamless 15-second soundtrack export for square videos."""
 
 import json
 import subprocess
@@ -139,10 +139,12 @@ class Band:
 
 
 def export(script, band):
-    root = Path(script).resolve().parents[2]
+    source = Path(script).resolve()
+    root = source.parents[2]
+    version = source.parent.name
     original = root / f"{root.name}-v1.mp4"
-    final = root / f"{root.name}-v2.mp4"
-    wav = root / "assets/v2/bgm.wav"
+    final = root / f"{root.name}-{version}.mp4"
+    wav = root / "assets" / version / "bgm.wav"
     if not original.is_file():
         raise FileNotFoundError(original)
     if final.exists() or wav.exists():
@@ -157,12 +159,12 @@ def export(script, band):
         "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
         "-b:a", "256k", "-movflags", "+faststart", str(final),
     ], check=True)
-    check(root)
+    check(root, version)
 
 
-def check(root):
+def check(root, version="v2"):
     original = root / f"{root.name}-v1.mp4"
-    final = root / f"{root.name}-v2.mp4"
+    final = root / f"{root.name}-{version}.mp4"
 
     def video_hash(path):
         return subprocess.check_output([
@@ -195,6 +197,6 @@ def check(root):
     print(report)
     if peak >= 1 or edge > usual:
         raise ValueError("Check clipping or seam.")
-    dest = root / "analysis/v2"
+    dest = root / "analysis" / version
     dest.mkdir(exist_ok=True, parents=True)
     (dest / "audio.json").write_text(json.dumps(report, indent=2), encoding="utf8")

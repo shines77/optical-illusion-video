@@ -186,6 +186,7 @@ deploy/compose.env
 !/output/render_variant.py
 !/output/check_variant.py
 !/output/soundtrack.py
+!/output/dance.py
 !/output/*/
 !/output/*/README.md
 !/output/*/source/
