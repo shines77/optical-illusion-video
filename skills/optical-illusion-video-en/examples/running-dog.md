@@ -8,6 +8,8 @@ Keep one copy at `examples/GPT-6.3-Astra-running-dog.mp4` under the user's works
 
 ## Automatic download (raw)
 
+The script uses Python’s `http.client.HTTPSConnection` with a 25-second socket timeout. It follows up to five HTTPS redirects, including GitHub’s `raw.githubusercontent.com` and Gitee’s `raw.giteeusercontent.com`. Keep query parameters intact and let HTTP/1.1 manage the connection until the response has been read. For a live check, use an empty workspace and verify that `source` is the intended host and `errors` is empty.
+
 [GitHub](https://github.com/shines77/optical-illusion-video/raw/refs/heads/master/examples/GPT-6.3-Astra-running-dog.mp4) · [Gitee](https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-Astra-running-dog.mp4)
 
 ## Manual download from the examples directory
