@@ -28,10 +28,16 @@ Essayez cette demande dans une session compatible.
 
 ```text
 $optical-illusion-video-en
-Crée une vidéo MP4 de 15 secondes au format 16:9, en 1080p à 60 images par seconde, montrant un cheval au galop.
+Crée une vidéo MP4 de 15 secondes montrant un cheval au galop, au format carré 1:1 (1080x1080) à 60 images par seconde, avec une musique de fond entraînante au rythme marqué.
 ```
 
 Vous pouvez aussi saisir uniquement le nom de la compétence. L’agent vous interroge sur **l’effet et l’action, les paramètres vidéo et les outils de génération d’images**, présente la référence et les options, puis confirme le titre et la version. Vous pouvez choisir MCP, une autre compétence ou vous passer d’images générées. Pour valider les poses, ajoutez « Montre-moi le découpage du squelette et attends mon accord avant le rendu. »
+
+## Format et musique pour la publication
+
+Pour ces illusions dans les fils d’actualité sur mobile, notamment sur X (Twitter, x.com), Douyin, TikTok et Xiaohongshu, nous recommandons le format carré **1:1**. Même sur ordinateur, la largeur de la colonne de lecture de X est limitée. Le carré permet d’afficher l’animal en plus grand. Si le public regarde surtout la vidéo sur ordinateur, par exemple sur Bilibili (bilibili.com), privilégiez le format paysage **16:9**.
+
+Choisissez une musique de fond (BGM) entraînante au rythme marqué. Faites coïncider les temps forts avec les appuis des pattes ou des sabots et veillez à la continuité du rythme à chaque boucle.
 
 ## Du squelette à la vidéo
 

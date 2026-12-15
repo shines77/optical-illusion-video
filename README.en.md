@@ -28,10 +28,16 @@ Try this request in a session that supports skills.
 
 ```text
 $optical-illusion-video-en
-Make a 16:9, 1080p, 60 fps, 15-second MP4 video of a galloping horse.
+Make a 15-second MP4 of a galloping horse in 1:1 at 1080x1080 and 60 fps, with upbeat background music and a clear beat.
 ```
 
 Or invoke the skill by name alone. The agent asks about **the effect and action, video settings and image tools or models**, shows the reference and available options, then confirms the title and revision. You can specify MCP, another skill or no image generation. To review the motion first, add “Show me the skeleton storyboard and wait for approval before rendering.”
+
+## Choosing a format and soundtrack
+
+For motion illusions on mobile feeds such as X (Twitter, x.com), Douyin, TikTok and Xiaohongshu, we recommend a **1:1** square frame. Even on desktop, X limits the width of the reading column. A square frame gives the running animal more room at that width. For a primarily desktop audience, such as viewers on Bilibili (bilibili.com), we recommend **16:9** landscape.
+
+Choose upbeat background music (BGM) with a clear beat. Match strong beats to paw or hoof strikes and keep the rhythm steady across the loop.
 
 ## From rig to video
 
