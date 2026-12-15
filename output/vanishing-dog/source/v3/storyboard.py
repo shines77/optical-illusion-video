@@ -34,9 +34,20 @@ def panel(frame, extend=True):
     joints = {}
     labels, _ = pose(frame / STRIDE, joints, extend=extend)
     tile = np.full((1080, 1920, 3), DARK, np.uint8)
-    tile[labels != 0] = [76, 63, 50]
-    owners = list(joints)
-    tile[labels == owners.index("torso") + 1] = [117, 87, 55]
+    # Bone lines show hidden joints. The fill shows only the visible owner.
+    colors = [DARK]
+    for name in joints:
+        if name.startswith("near"):
+            colors.append((92, 102, 34))
+        elif name.startswith("far"):
+            colors.append((40, 73, 120))
+        elif name == "torso":
+            colors.append((117, 87, 55))
+        elif name.startswith("tail"):
+            colors.append((76, 63, 50))
+        else:
+            colors.append((117, 70, 93))
+    tile[:] = np.uint8(colors)[labels]
     bone(tile, joints["torso"][1], joints["neck"][0], CORE, True)
     cv.line(tile, (85, FLOOR), (1835, FLOOR), (90, 84, 72), 3, cv.LINE_AA)
     bone(tile, joints["torso"][0], joints["tail-0"][0], CORE, True)
@@ -70,7 +81,7 @@ def storyboard():
     board = np.full((1580, 1776, 3), BG, np.uint8)
     text(board, "CANINE GALLOP    /    03", (24, 53), CORE, 1.0)
     text(board, "ONE STRIDE    /    2.81 s    /    12 POSES", (504, 51), MUTED, 0.64)
-    for x, color, label in [(1160, NEAR, "NEAR"), (1345, FAR, "FAR"), (1500, CORE, "SPINE + TAIL")]:
+    for x, color, label in [(1070, NEAR, "RIGHT / NEAR"), (1330, FAR, "LEFT / FAR"), (1560, CORE, "AXIS")]:
         cv.circle(board, (x, 44), 7, color, -1, cv.LINE_AA)
         text(board, label, (x + 22, 51), color, 0.64)
     for i in range(12):
@@ -91,6 +102,14 @@ def audit():
         current = [part[0] for part in parts]
         if names is None:
             names = current
+        # The painter assigns increasing IDs. Check both legs at every overlap.
+        torso = current.index("torso")
+        for side in ("hind", "fore"):
+            for segment in range(4):
+                far = current.index(f"far-{side}-{segment}")
+                near = current.index(f"near-{side}-{segment}")
+                for part in ("neck", "head", "ear", "jaw"):
+                    assert far < torso < current.index(part) < near
         assert names == current and len(set(current)) == len(current)
         assert np.allclose(np.array([b[2] @ b[2].T for b in parts]), np.eye(2))
         assert cv.connectedComponents((labels != 0).astype(np.uint8))[0] == 2
@@ -105,6 +124,7 @@ def audit():
         "frames": 900,
         "stride_frames": STRIDE,
         "seamless_movie": False,
+        "front_to_back": ["right legs", "head and neck", "torso", "left legs", "tail"],
         "min_margins_px": np.min(boundaries, axis=0).tolist(),
         "pose_cycle_identical": True,
         "limbs": {},

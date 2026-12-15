@@ -48,11 +48,11 @@ def main():
     stages = {0: "REACH", 28: "LOAD", 56: "TOE OFF", 70: "TUCK", 84: "GATHER", 96: "PASS", 113: "PUSH"}
     board = np.full((1940, 1560, 3), BG, np.uint8)
     text(board, "TRUNK & PAWS     /     03", (30, 47), CORE, 0.94)
-    for j, (title, color) in enumerate([("TRUNK", BLUE), ("NECK", VIOLET), ("FAR", FAR), ("NEAR", NEAR)]):
+    for j, (title, color) in enumerate([("TRUNK", BLUE), ("NECK", VIOLET), ("LEFT", FAR), ("RIGHT", NEAR)]):
         x = 882 + j * 164
         cv.circle(board, (x, 38), 7, color, -1, cv.LINE_AA)
         text(board, title, (x + 18, 46), color, 0.65)
-    for j, title in enumerate(["ORIGINAL   /   MOTION", "V2   /   LAYERS", "V3   /   LAYERS"]):
+    for j, title in enumerate(["ORIGINAL   /   MOTION", "V2   /   LAYERS", "V3   /   RIGHT SIDE"]):
         text(board, title, (142 + 470 * j, 100), NEAR if j == 2 else CORE, 0.75)
     distances = [[], []]
     roll = [[], []]

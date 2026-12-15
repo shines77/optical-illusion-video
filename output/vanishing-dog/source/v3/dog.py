@@ -463,11 +463,6 @@ def pose(phase, joints=None, extend=True, *, natural=True):
 
     limb("far-hind")
     limb("far-fore")
-    limb("near-hind")
-    limb("near-fore")
-    # Taper the neck into the chest. The shoulder and the back of the neck
-    # stay behind the single torso, including on the near side.
-    segment("neck", chest + [4, -6], head, [12.3, 15.6, 15.3, 14])
     # A single rigid frame for the trunk. As the spine rounds, the perimeter
     # closes over the rear flank. No change in material scale or independent
     # translations across ribs, abdomen and pelvis.
@@ -529,6 +524,8 @@ def pose(phase, joints=None, extend=True, *, natural=True):
         ),
         k,
     )
+    # Draw back to front. The camera sees the right side of the dog.
+    segment("neck", chest + [4, -6], head, [12.3, 15.6, 15.3, 14])
     a = np.deg2rad(pitch)
     basis = rot(a)
 
@@ -569,4 +566,6 @@ def pose(phase, joints=None, extend=True, *, natural=True):
     tip = root + 30 * vector(angle)
     k = link("ear", root, tip)
     contour(root + np.array([[-5, -6], [3, -9], [17, -6], [31, 0], [24, 4], [11, 6], [0, 6]]) @ rot(angle), k)
+    limb("near-hind")
+    limb("near-fore")
     return labels, bones
