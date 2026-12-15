@@ -8,7 +8,11 @@ Keep one copy at `examples/GPT-6.3-Astra-running-dog.mp4` under the user's works
 
 ## Automatic download (raw)
 
-The script uses Python’s `http.client.HTTPSConnection` with a 25-second socket timeout. It follows up to five HTTPS redirects, including GitHub’s `raw.githubusercontent.com` and Gitee’s `raw.giteeusercontent.com`. Keep query parameters intact and let HTTP/1.1 manage the connection until the response has been read. For a live check, use an empty workspace and verify that `source` is the intended host and `errors` is empty.
+1. Try Python three times in total, in the order preferred host, alternate host, preferred host. Stop on the first verified download. Use `http.client.HTTPSConnection` with the HTTP/1.1 defaults and a 60-second socket timeout. Close the connection after reading. A redirect is part of the same attempt.
+2. Only after all three attempts fail, look for curl. If missing, try installing it with the system package manager and check again. Use curl once per host in the original order. Its connection and total time limits are 60 seconds per HTTP request. If installation or both transfers fail, give the manual instructions below.
+3. Both clients allow up to five HTTPS redirects, including GitHub’s `raw.githubusercontent.com` and Gitee’s `raw.giteeusercontent.com`. Preserve query parameters. Check the temporary file’s size and SHA-256 before publishing it. A valid cache or a local conflict skips all downloads and installation.
+
+The result lists the route in `attempts`. For a download, `method` and `source` identify the successful client and repository. A recovery from the alternate host counts as a fallback in site-specific tests.
 
 [GitHub](https://github.com/shines77/optical-illusion-video/raw/refs/heads/master/examples/GPT-6.3-Astra-running-dog.mp4) · [Gitee](https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-Astra-running-dog.mp4)
 

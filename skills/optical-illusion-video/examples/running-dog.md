@@ -8,7 +8,11 @@
 
 ## 自动下载（raw）
 
-脚本使用 Python 标准库 `http.client.HTTPSConnection`，套接字超时为 25 秒。最多跟随 5 次 HTTPS 跳转，支持 GitHub 的 `raw.githubusercontent.com` 和 Gitee 的 `raw.giteeusercontent.com`。保留查询参数，使用 HTTP/1.1 默认连接行为，读取结束后关闭连接。联网测试时使用空工作区，核对 `source` 是目标站点且 `errors` 为空。
+1. Python 一共尝试 3 次，顺序为首选站、备用站、首选站。任一次下载通过校验就停止。使用 `http.client.HTTPSConnection` 的 HTTP/1.1 默认连接行为，套接字超时 60 秒，读取结束后关闭连接。重定向计入同一次尝试。
+2. 仅在这 3 次全部失败后检测 curl。缺少时尝试通过系统包管理器安装并复检。curl 按原优先顺序依次尝试两站，每站一次，每个 HTTP 请求的连接超时和总时限均为 60 秒。安装失败或两站均失败时，提供下方的手动下载指引。
+3. 两种客户端均最多跟随 5 次 HTTPS 跳转，支持 GitHub 的 `raw.githubusercontent.com` 和 Gitee 的 `raw.giteeusercontent.com`，保留查询参数。先核对临时文件大小及 SHA-256，再保存原片。命中缓存或本地文件冲突时跳过下载和安装。
+
+返回值中的 `attempts` 按顺序列出每次尝试。下载成功时，`method` 和 `source` 标明最终使用的客户端和站点。分站测试时，备用站下载成功只计为回退。
 
 [GitHub](https://github.com/shines77/optical-illusion-video/raw/refs/heads/master/examples/GPT-6.3-Astra-running-dog.mp4) · [Gitee](https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-Astra-running-dog.mp4)
 

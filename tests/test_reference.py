@@ -2,6 +2,7 @@
 
 import importlib.util
 import io
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -30,10 +31,14 @@ class ReferenceTest(unittest.TestCase):
         self.data = (ROOT / "examples" / ref.NAME).read_bytes()
         self.replies = []
         self.requests = []
+        # An offline test must never launch an installer or network client.
+        runner = patch.object(ref.subprocess, "run", side_effect=AssertionError("Unexpected subprocess"))
+        self.run_command = runner.start()
+        self.addCleanup(runner.stop)
 
         # Replace only the socket. Exercise the real HTTP/1.1 request and response code offline.
         def connect(conn):
-            self.assertEqual(conn.timeout, 25)
+            self.assertEqual(conn.timeout, 60)
             stream = self.replies.pop(0)
             sock = Mock()
             sock.makefile.return_value = stream
@@ -70,10 +75,11 @@ class ReferenceTest(unittest.TestCase):
         for lang in ("zh-Hans", "zh-Hant", "en", ""):
             with self.subTest(lang=lang):
                 self.requests.clear()
-                self.replies = [reply(status=503), reply(status=404)]
-                result = ref.ensure(self.workspace, lang)
+                self.replies = [reply(status=503), reply(status=404), reply(status=503)]
+                with patch.object(ref, "ensure_curl", side_effect=OSError("curl unavailable")):
+                    result = ref.ensure(self.workspace, lang)
                 order = -1 if lang == "zh-Hans" else 1
-                self.assertEqual(self.requests, raw[::order])
+                self.assertEqual(self.requests, raw[::order] + raw[::order][:1])
                 self.assertEqual(result["status"], "manual")
                 self.assertEqual(result["urls"], pages[::order])
                 self.assertIn(ref.NAME, result["instruction"])
@@ -157,18 +163,117 @@ class ReferenceTest(unittest.TestCase):
         self.assertEqual(list(self.path.parent.iterdir()), [self.path])
         self.assertEqual(self.path.read_bytes(), self.data)
 
-    def test_manual_and_conflict(self):
-        self.replies = [reply(self.data + b"x"), reply(bytes(len(self.data)))]
-        result = ref.ensure(self.workspace, "fr")
+    def test_python_third_attempt_and_cache_never_probe_curl(self):
+        self.replies = [reply(status=503), reply(status=503), reply(self.data)]
+        with patch.object(ref, "ensure_curl") as curl:
+            result = ref.ensure(self.workspace, "zh-Hans")
+            self.assertEqual(result["method"], "python")
+            self.assertEqual(
+                [a["source"] for a in result["attempts"]], ["gitee.com", "github.com", "gitee.com"]
+            )
+            self.assertEqual(ref.ensure(self.workspace, "en")["status"], "cached")
+            curl.assert_not_called()
+
+    def test_curl_both_priorities_and_hash_fallback(self):
+        for lang, hosts in [("en", list(ref.RAW)), ("zh-Hans", list(reversed(ref.RAW)))]:
+            with self.subTest(lang=lang):
+                self.requests.clear()
+                self.replies = [reply(status=503) for _ in range(3)]
+                urls = []
+                signed = "https://raw.giteeusercontent.com/clip?a=b%2B1&expires=2"
+
+                def run(cmd, *, urls=urls, hosts=hosts, signed=signed, **kwargs):
+                    self.assertFalse(kwargs.get("shell"))
+                    self.assertEqual(cmd[:2], ["test-curl", "-q"])
+                    self.assertNotIn("--location", cmd)
+                    self.assertEqual(cmd[cmd.index("--connect-timeout") + 1], "60")
+                    self.assertEqual(cmd[cmd.index("--max-time") + 1], "60")
+                    self.assertEqual(kwargs["timeout"], 60)
+                    self.assertEqual(cmd[cmd.index("--max-filesize") + 1], str(ref.SIZE))
+                    urls.append(cmd[-1])
+                    target = Path(cmd[cmd.index("--output") + 1])
+                    if len(urls) == 1:
+                        target.write_bytes(bytes(len(self.data)))
+                    elif len(urls) == 2 and hosts[1] == "gitee.com":
+                        target.write_bytes(b"redirect")
+                        return subprocess.CompletedProcess(cmd, 0, "302\n" + signed)
+                    else:
+                        target.write_bytes(self.data)
+                    return subprocess.CompletedProcess(cmd, 0, "200\n")
+
+                self.run_command.side_effect = run
+                with (
+                    patch.object(ref.shutil, "which", return_value="test-curl"),
+                    patch.object(ref, "install_curl") as install,
+                ):
+                    result = ref.ensure(self.workspace, lang)
+                    install.assert_not_called()
+                self.assertEqual(
+                    urls, [ref.RAW[h] for h in hosts] + ([signed] if hosts[1] == "gitee.com" else [])
+                )
+                self.assertEqual([a["method"] for a in result["attempts"]], ["python"] * 3 + ["curl"] * 2)
+                self.assertEqual([a["source"] for a in result["attempts"]], hosts + [hosts[0]] + hosts)
+                self.assertEqual(result["source"], hosts[1])
+                self.assertEqual(result["method"], "curl")
+                self.assertIn("SHA-256", result["attempts"][3]["error"])
+                self.assertEqual(self.path.read_bytes(), self.data)
+                self.path.unlink()
+
+    def test_missing_curl_install_and_recheck(self):
+        self.replies = [reply(status=503) for _ in range(3)]
+        self.run_command.side_effect = None
+        with (
+            patch.object(ref.shutil, "which", side_effect=[None, "manager", "new-curl"]),
+            patch.object(ref, "curl_request") as transfer,
+        ):
+
+            def success(exe, target, pending):
+                self.assertEqual(exe, "new-curl")
+                self.assertEqual(target.hostname, "github.com")
+                pending.write_bytes(self.data)
+                return 200, None
+
+            transfer.side_effect = success
+            result = ref.ensure(self.workspace, "en")
+        self.run_command.assert_called_once()
+        self.assertIn("install", self.run_command.call_args.args[0])
+        self.assertTrue(self.run_command.call_args.kwargs["check"])
+        self.assertEqual(result["method"], "curl")
+        self.assertEqual(len(result["attempts"]), 4)
+
+    def test_curl_redirect_rejected_and_transfer_failure(self):
+        self.replies = [reply(status=503) for _ in range(3)]
+        self.run_command.side_effect = [
+            subprocess.CompletedProcess([], 0, "302\nhttp://other.example/test"),
+            subprocess.CompletedProcess([], 28, "", "Transfer timed out"),
+        ]
+        with patch.object(ref, "ensure_curl", return_value="test-curl"):
+            result = ref.ensure(self.workspace, "en")
         self.assertEqual(result["status"], "manual")
-        self.assertIn("exceeds", result["errors"]["github.com"])
+        self.assertEqual(self.run_command.call_count, 2)
+        self.assertIn("Unexpected", result["errors"]["github.com"])
+        self.assertIn("curl exit 28", result["errors"]["gitee.com"])
+        self.assertFalse(list(self.path.parent.iterdir()))
+
+    def test_manual_and_conflict(self):
+        self.replies = [reply(self.data + b"x"), reply(bytes(len(self.data))), reply(status=500)]
+        with (
+            patch.object(ref, "install_curl", side_effect=PermissionError("install denied")),
+            patch.object(ref.shutil, "which", return_value=None),
+        ):
+            result = ref.ensure(self.workspace, "fr")
+        self.assertEqual(result["status"], "manual")
+        self.assertIn("exceeds", result["attempts"][0]["error"])
         self.assertIn("SHA-256", result["errors"]["gitee.com"])
+        self.assertEqual(result["errors"]["curl"], "install denied")
         self.assertEqual(Path(result["path"]), self.path)
         self.assertFalse(list(self.path.parent.iterdir()))
         self.path.write_bytes(b"mine")
-        self.assertIn("local", ref.ensure(self.workspace, "en")["errors"])
+        with patch.object(ref, "ensure_curl") as curl:
+            self.assertIn("local", ref.ensure(self.workspace, "en")["errors"])
+            curl.assert_not_called()
         self.assertEqual(self.path.read_bytes(), b"mine")
-        self.assertEqual(len(self.requests), 2)
+        self.assertEqual(len(self.requests), 3)
 
 
 if __name__ == "__main__":
