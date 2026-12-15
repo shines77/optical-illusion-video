@@ -6,10 +6,16 @@
 | --- | --- | --- | --- |
 | [消失的奔马](vanishing-gallop/README.md) | [v1](vanishing-gallop/source/v1/)、[v2](vanishing-gallop/source/v2/)、[v3](vanishing-gallop/source/v3/)、[v4](vanishing-gallop/source/v4/)、[v5](vanishing-gallop/source/v5/README.md) | 无 | [v5 分镜](vanishing-gallop/analysis/v5/rig-board.png) · [分层对照](vanishing-gallop/analysis/v5/layers.png) |
 | [奔跑的狗](vanishing-dog/README.md) | [v1](vanishing-dog/source/v1/)、[v2](vanishing-dog/source/v2/)、[v3](vanishing-dog/source/v3/README.md)（含 15 秒循环版）、[v4](vanishing-dog/source/v4/README.md)、[v5](vanishing-dog/source/v5/README.md) | 无 | [v5 沿用 v4 分镜](vanishing-dog/analysis/v5/rig-board.png) · [原片与 v3、v4 分层对照](vanishing-dog/analysis/v4/layers.png) |
+| [奔跑的狗 · 1080×1080](vanishing-dog-square/README.md) | [v1](vanishing-dog-square/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-dog/analysis/v5/rig-board.png) |
+| [奔跑的狗 · 1280×720](vanishing-dog-720p/README.md) | [v1](vanishing-dog-720p/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-dog/analysis/v5/rig-board.png) |
+| [消失的奔马 · 1080×1080](vanishing-gallop-square/README.md) | [v1](vanishing-gallop-square/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-gallop/analysis/v5/rig-board.png) |
+| [消失的奔马 · 1280×720](vanishing-gallop-720p/README.md) | [v1](vanishing-gallop-720p/source/v1/camera.json) | 无 | [沿用原作 v5](vanishing-gallop/analysis/v5/rig-board.png) |
+
+四个新画幅各自从 v1 开始，采用 60 fps、15 秒无声循环。共用[画幅渲染器](render_variant.py)与[运动检查脚本](check_variant.py)。同一动物的两个画幅共用一套 1K 封面，详见[奔狗封面提示词](vanishing-dog-square/source/v1/covers.json)和[奔马封面提示词](vanishing-gallop-square/source/v1/covers.json)。
 
 ## 重新拉取后使用
 
-1. 在仓库根目录运行 `python -B skills/optical-illusion-video/scripts/preflight.py`。需要 Python 3.10+、NumPy、OpenCV、FFmpeg、ffprobe 和 libx264。以下作品均使用程序化图形，无需外部生图服务。
+1. 在仓库根目录运行 `python -B skills/optical-illusion-video/scripts/preflight.py`。需要 Python 3.10+、NumPy、OpenCV、FFmpeg、ffprobe 和 libx264。所有视频画面均由程序生成。单独的宣传封面使用 ChatGPT ImageGen。
 2. 在上表打开作品，按说明选择版本，用预检返回的解释器运行脚本。成片在本地生成，默认文件名为 `{video_title}-vN.mp4`。代码和种子可复现动作与纹理，编码环境不同可能导致文件字节不同。
 3. 新创作前用 `python -B skills/optical-illusion-video/scripts/version.py vanishing-dog` 查询下一个空闲号。它也读取 `source/vN/`，即使本地没有视频也能接续编号。续做待确认的分镜沿用原版号，无需再次预留。
 
