@@ -12,6 +12,25 @@ import cv2
 import numpy as np
 
 
+def camera_bounds(cfg, r):
+    """Return the viewport width, height, left crop and native layer's top inset."""
+    w, h = cfg["size"]
+    if "viewport" in cfg:
+        view = cfg["viewport"]
+        width, height = view["width"], view["height"]
+        left, top = view["left"], view["top_pad"]
+    elif "square" in cfg:
+        view = cfg["square"]
+        width = height = view["side"]
+        left, top = view["left"], view["top_pad"]
+    else:
+        width, height, left, top = r.W, r.H, 0, 0
+    if not (w > 0 and h > 0 and w * height == h * width
+            and 0 <= left <= r.W - width and 0 <= top <= height - r.H):
+        raise ValueError("Camera bounds or aspect ratio invalid.")
+    return width, height, left, top
+
+
 def expanded_strip(r, period, height, seed):
     # Generate one taller field, with v5's density and overlapping tile edges.
     # Use a separate RNG so the foreground maps retain their exact v5 samples.
@@ -50,22 +69,16 @@ def main():
     cv2.setNumThreads(1)
     scene = r.Scene(seed=cfg["seed"])
     w, h = cfg["size"]
-    square = cfg.get("square")
-    if square:
-        side, left, top = square["side"], square["left"], square["top_pad"]
-        if not (w == h and 0 <= left <= r.W - side and 0 <= top <= side - r.H):
-            parser.error("Invalid square camera.")
-        scene.strip = expanded_strip(r, scene.period, side, cfg["seed"])
-    elif w * r.H != h * r.W:
-        parser.error("The native camera requires a 16:9 output.")
+    width, height, left, top = camera_bounds(cfg, r)
+    if height > r.H:
+        scene.strip = expanded_strip(r, scene.period, height, cfg["seed"])
 
     def compose(index, layer):
         image = scene.background(index)
-        native = image[top:top + r.H] if square else image
+        native = image[top:top + r.H]
         # resolve indexes the flat 1920-wide canvas. Crop only after compositing.
         r.resolve(native, layer, r.SCALE)
-        if square:
-            image = image[:, left:left + side]
+        image = image[:, left:left + width]
         return cv2.resize(image, (w, h), interpolation=cv2.INTER_LANCZOS4)
 
     if not np.array_equal(compose(0, scene.layer(0)), compose(r.FRAMES, scene.layer(r.FRAMES))):
@@ -79,12 +92,20 @@ def main():
         "-g", str(r.STRIDE), "-keyint_min", str(r.STRIDE), "-sc_threshold", "0",
         "-movflags", "+faststart", str(dest),
     ]
+    # Look ahead into the next loop so rate control treats the last stride
+    # like the others. Trim on the closed GOP boundary without re-encoding.
+    extra = cfg.get("postroll_frames", 0)
+    count = r.FRAMES + extra
+    if extra and r.FRAMES % r.STRIDE:
+        parser.error("Postroll requires a complete final GOP.")
     # Cache only the foreground for one stride. The background spans all 900 frames.
     with (
         tempfile.TemporaryDirectory(prefix=f"{project.name}-stride-") as tmp,
         ThreadPoolExecutor(max_workers=3) as pool,
-        subprocess.Popen(cmd, stdin=subprocess.PIPE) as enc,
     ):
+        if extra:
+            cmd[-1] = str(Path(tmp) / "extended.mp4")
+
         def frame(i):
             path = Path(tmp) / f"{i % r.STRIDE}.npz"
             if i < r.STRIDE:
@@ -95,19 +116,25 @@ def main():
                     data = [cache[f"arr_{j}"] for j in range(3)]
             return compose(i, data)
 
-        pending = {}
-        try:
-            for i in range(r.FRAMES):
-                while len(pending) < 5 and i + len(pending) < r.FRAMES:
-                    k = i + len(pending)
-                    pending[k] = pool.submit(frame, k)
-                enc.stdin.write(pending.pop(i).result())
-                if (i + 1) % r.STRIDE == 0:
-                    print(f"{dest.name} {i + 1}/{r.FRAMES}", flush=True)
-        finally:
-            enc.stdin.close()
-        if enc.wait():
-            raise RuntimeError("Encoding failed")
+        with subprocess.Popen(cmd, stdin=subprocess.PIPE) as enc:
+            pending = {}
+            try:
+                for i in range(count):
+                    while len(pending) < 5 and i + len(pending) < count:
+                        k = i + len(pending)
+                        pending[k] = pool.submit(frame, k)
+                    enc.stdin.write(pending.pop(i).result())
+                    if (i + 1) % r.STRIDE == 0 or i + 1 == count:
+                        print(f"{dest.name} {i + 1}/{count}", flush=True)
+            finally:
+                enc.stdin.close()
+            if enc.wait():
+                raise RuntimeError("Encoding failed")
+        if extra:
+            subprocess.run([
+                "ffmpeg", "-v", "error", "-n", "-i", cmd[-1], "-c:v", "copy",
+                "-frames:v", str(r.FRAMES), "-movflags", "+faststart", str(dest),
+            ], check=True)
 
 
 if __name__ == "__main__":

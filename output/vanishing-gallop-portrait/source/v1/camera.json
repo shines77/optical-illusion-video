@@ -1,0 +1,13 @@
+{
+  "base": "vanishing-gallop",
+  "size": [720, 1280],
+  "viewport": {
+    "width": 1674,
+    "height": 2976,
+    "left": 89,
+    "top_pad": 998
+  },
+  "seed": 77,
+  "crf": 14,
+  "postroll_frames": 60
+}

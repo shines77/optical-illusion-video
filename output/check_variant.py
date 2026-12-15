@@ -7,6 +7,7 @@ from pathlib import Path
 
 import cv2 as cv
 import numpy as np
+from render_variant import camera_bounds
 
 
 def main():
@@ -24,21 +25,19 @@ def main():
 
     cv.setNumThreads(1)
     w, h = cfg["size"]
-    camera = cfg.get("square")
-    width = camera["side"] if camera else r.W
+    width, height, left, top = camera_bounds(cfg, r)
     travel = r.PERIOD * w / (width * r.FRAMES)
     shift = np.float32([[1, 0, -travel], [0, 1, 0]])
     end = w - int(np.ceil(travel)) - 2
     masks = []
     for i in range(r.STRIDE):
         owners, _ = r.pose(i / r.STRIDE)
-        if camera:
-            left, top = camera["left"], camera["top_pad"]
+        if width != r.W or height != r.H:
             x, _, dx, _ = cv.boundingRect(owners)
             if x <= left or x + dx >= left + width:
                 raise ValueError(f"Animal cropped at phase {i}")
             owners = cv.copyMakeBorder(
-                owners[:, left:left + width], top, width - r.H - top, 0, 0, cv.BORDER_CONSTANT
+                owners[:, left:left + width], top, height - r.H - top, 0, 0, cv.BORDER_CONSTANT
             )
         mask = cv.resize(owners, (w, h), interpolation=cv.INTER_NEAREST)
         masks.append(cv.compare(mask, 0, cv.CMP_NE))

@@ -1,0 +1,12 @@
+{
+  "base": "vanishing-dog",
+  "size": [720, 1280],
+  "viewport": {
+    "width": 1674,
+    "height": 2976,
+    "left": 119,
+    "top_pad": 969
+  },
+  "seed": 77,
+  "crf": 14
+}
