@@ -1475,3 +1475,270 @@ skills/optical-illusion-video-en/examples/running-dog.mp4
 
 两个远端仓库我都设置为 public 了，不再是私有的仓库，你可以测试下载 mp4 范例文件了。
 ```
+
+## Me
+
+```text
+先搞清楚 Python 下载脚本多次出现读取超时的原因是什么？你再尝试一下，还是一直超时吗？还是暂时的网络故障？
+```
+
+## AI
+
+已采用方案 A，**不改写 Git 历史，不推送远端**，由你自行 push。
+
+## 一、手动下载入口已修改
+
+自动下载继续使用 raw 地址，手动下载改为打开仓库的 `examples` 目录。
+
+- [GitHub · examples 目录](https://github.com/shines77/optical-illusion-video/tree/master/examples)
+- [Gitee · examples 目录](https://gitee.com/shines77/optical-illusion-video/tree/master/examples)
+
+两个目录均已实测可以正常访问，并能看到原片文件。
+
+中英文技能、下载脚本、第二版反推提示词、AGENTS.md 和中英文 README 已同步更新。
+
+## 二、之前提到的旧路径
+
+这是项目名称从复数改为单数之前的历史路径。
+
+| 提交 | 变化 |
+|---|---|
+| `f5c4985` | 新增 `skills/optical-illusion-videos/examples/running-dog.mp4` |
+| `86037e9` | 更名为 `skills/optical-illusion-video/examples/running-dog.mp4` |
+| `2bcf04c` | 删除技能包内的 MP4 |
+
+区别就是 `video` 末尾的那个 `s`。
+
+旧路径只存在于历史提交中，当前工作区已经不存在，而且仍然共享同一个 Git 文件对象，无须额外处理。
+
+## 三、公开仓库下载实测
+
+| 测试项目 | GitHub | Gitee |
+|---|---|---|
+| 目录页面访问 | ✅ HTTP 200 | ✅ HTTP 200 |
+| raw 文件下载 | ✅ 成功 | ✅ 成功 |
+| 文件大小 | 10,127,514 字节 | 10,127,514 字节 |
+| SHA-256 校验 | ✅ 一致 | ✅ 一致 |
+| Python 技能脚本直接下载 | ⚠️ 读取超时 | ✅ 成功 |
+
+GitHub 使用 curl 成功下载并通过完整解码验证，但 Python 下载脚本多次出现读取超时。英文技能在 GitHub 超时后，成功自动切换至 Gitee，下载并校验通过。
+
+这次也实际验证了备用下载机制的有效性。
+
+## 四、Git 提交
+
+```text
+f9917d4 fix: [技能]将原片手动下载入口改为两个仓库的示例目录
+```
+
+5 项自动化测试全部通过，工作区干净，当前本地领先远端跟踪分支 1 个提交，未执行 push。
+
+## Me
+
+```text
+先搞清楚 Python 下载脚本多次出现读取超时的原因是什么？你再尝试一下，还是一直超时吗？还是暂时的网络故障？
+```
+
+## AI
+
+**已经找到触发超时的关键因素了。反复测试后仍然可以复现，基本可以排除偶发性的网络故障。**
+
+## 一、问题原因
+
+Python 的 `urllib.request.urlopen()` 默认会发送请求头：
+
+```http
+Connection: close
+```
+
+我检查了当前 Python 3.14.3 的标准库源码，确认这个请求头由 `urllib` 自动设置。
+
+在当前网络环境下，GitHub 的原片下载对这个请求头非常敏感。
+
+## 二、实际对照测试
+
+所有测试均使用同一个 MP4 文件，保持 25 秒读取超时设置不变。
+
+| 测试方式 | 结果 |
+|---|---|
+| 原版 Python 下载脚本 | ❌ 多次超时 |
+| curl 默认请求 | ✅ 成功 |
+| curl 模拟 Python 请求头 | ❌ 超时 |
+| Python 直连，携带 `Connection: close` | ❌ 超时 |
+| Python 直连，省略该请求头 | ✅ 两次成功 |
+| 原脚本仅临时省略该请求头 | ✅ 14.03 秒 |
+| 恢复原脚本请求头 | ❌ 超时 |
+| 再次省略该请求头 | ✅ 10.60 秒 |
+
+所有成功下载的文件均通过了 SHA-256 校验。
+
+另外，超时发生的位置也很有意思：
+
+| 测试 | 已下载字节数 | 完成度 |
+|---|---:|---:|
+| 第一次 | 9,074,304 | 89.6% |
+| 第二次 | 9,695,552 | 95.7% |
+| 第三次 | 9,563,264 | 94.4% |
+| 第四次 | 9,255,407 | 91.4% |
+
+每次都是下载接近完成时突然停止接收数据，随后等待 25 秒并触发超时。
+
+目前可以确定 `Connection: close` 是当前环境下的关键触发条件。至于具体是 GitHub CDN、网络中间设备还是链路对连接关闭的处理异常，还无法准确归因。
+
+## 三、建议的解决方案
+
+我建议将下载实现由 `urllib.request.urlopen()` 改为 Python 标准库的 `http.client.HTTPSConnection`。
+
+- 使用 HTTP/1.1 默认的持久连接行为。
+- 正确处理 GitHub 的 302 重定向。
+- 下载完成后主动关闭连接。
+- 保留现有校验机制、下载地址和镜像回退策略。
+- 不增加任何第三方依赖。
+
+单纯增加超时时间意义不大，之前将读取超时延长至 90 秒也失败过。
+
+**目前仅进行了诊断和临时对照实验，没有修改仓库中的脚本，也没有提交或推送。**
+
+## Me
+
+```text
+那就按你建议的方案，改用 `http.client.HTTPSConnection`，同步修改中英文版 skill 的下载脚本和相关测试，修改完成后分别从 GitHub 和 Gitee 多次实测下载，看看还有没有超时的问题。
+```
+
+## AI
+
+已完成修改。**最终连续实测下载 8 次，全部成功，未再出现读取超时。**
+
+## 一、实际下载测试结果
+
+每次均使用全新的临时目录，禁用已有文件复用，中英文技能交替测试。
+
+| 测试轮次 | GitHub | Gitee |
+|---|---:|---:|
+| 第 1 次 | 20.43 秒 ✅ | 10.14 秒 ✅ |
+| 第 2 次 | 13.90 秒 ✅ | 9.60 秒 ✅ |
+| 第 3 次 | 16.85 秒 ✅ | 10.76 秒 ✅ |
+| 第 4 次 | 16.43 秒 ✅ | 10.95 秒 ✅ |
+| **平均耗时** | **16.90 秒** | **10.36 秒** |
+| **成功率** | **100%** | **100%** |
+| 超时次数 | 0 | 0 |
+| 备用站点回退次数 | 0 | 0 |
+
+所有下载文件均通过以下检查。
+
+- 文件大小为 10,127,514 字节。
+- SHA-256 与原片完全一致。
+- 逐字节比较完全一致。
+- 再次执行时正确复用本地缓存。
+
+## 二、下载脚本改进
+
+- 改用 Python 标准库 `http.client.HTTPSConnection`，无新增依赖。
+- 使用 HTTP/1.1 默认连接行为，避免发送 `Connection: close`。
+- 保持原来的 25 秒超时设置。
+- 支持最多 5 次 HTTPS 重定向。
+- 支持 GitHub 和 Gitee 各自的原始文件服务器，保留重定向查询参数。
+- 保留原有语言优先级、备用站点、文件校验和手动下载机制。
+
+首次调试时发现 Gitee 也会重定向至 `raw.giteeusercontent.com`，已补充支持并重新完成全部测试。
+
+## 三、同步修改的文件
+
+- [中文版下载脚本](skills/optical-illusion-video/scripts/ensure_reference.py)
+- [英文版下载脚本](skills/optical-illusion-video-en/scripts/ensure_reference.py)
+- [中文版下载策略](skills/optical-illusion-video/examples/running-dog.md)
+- [英文版下载策略](skills/optical-illusion-video-en/examples/running-dog.md)
+- [自动化测试](tests/test_reference.py)
+
+自动化测试由原来的 5 项增加至 **10 项，全部通过**。
+
+## 四、Git 提交
+
+```text
+d55398a fix: [技能]改用 HTTPSConnection 下载原片并验证两站跳转
+```
+
+从目前的实测结果看，之前 GitHub 下载接近完成时发生的超时问题已经解决。未来仍可能遇到普通网络故障，现有回退机制会继续发挥作用。
+
+未执行 push，保留了你对 `docs/prompt-logs.md` 的修改。
+
+## Me
+
+```text
+既然 curl 可以成功下载，那把 curl 作为兜底。默认不需要安装 curl，如果 python 脚本多次下载失败（3次），使用 curl 下载，如果用户未安装 curl，再下载安装。两个站点的优先顺序和回退策略保持不变。
+
+然后，把这次 GitHub 和 Gitee 的实际下载测试连同上面的修改，也整理成一个独立的测试脚本，放到 tests/ 目录下，支持指定下载次数，并把使用方法更新到 AGENTS.md 中。另外，把这次解决 Python 下载超时的经验也补充到 docs/reverse-prompt.md 的第二版提示词中。
+
+哦，忘了，把下载超时设置为 60 秒。
+```
+
+## AI
+
+已完成，**Python 和 curl 下载超时均已设置为 60 秒**，中英文技能同步更新。
+
+## 一、下载回退策略
+
+| 尝试次数 | 下载工具 | 简体中文 | 其他语言 |
+|---|---|---|---|
+| 第 1 次 | Python | Gitee | GitHub |
+| 第 2 次 | Python | GitHub | Gitee |
+| 第 3 次 | Python | Gitee | GitHub |
+| 第 4 次 | curl | Gitee | GitHub |
+| 第 5 次 | curl | GitHub | Gitee |
+
+任意一次下载通过校验即停止。
+
+- 默认不检查、不安装 curl。
+- Python 连续失败 3 次后才检查 curl，缺少时尝试自动安装。
+- 全部失败后提供手动下载目录及保存路径。
+- 保留文件大小、SHA-256 校验及缓存复用机制。
+
+## 二、最新联网实测
+
+使用 60 秒超时配置，每种模式、每个站点分别测试两次。
+
+| 下载方式 | GitHub 平均耗时 | Gitee 平均耗时 | 成功率 |
+|---|---:|---:|---:|
+| Python | 14.03 秒 | 14.40 秒 | 4/4 |
+| curl 兜底 | 13.31 秒 | 15.39 秒 | 4/4 |
+
+**8 次真实下载全部成功，未出现超时。**
+
+curl 模式通过模拟 Python 连续失败三次触发，随后真实联网下载。由于本机已有 curl，自动安装分支通过模拟测试验证。
+
+14 项离线测试也全部通过。
+
+## 三、独立测试脚本
+
+新增 [tests/test_reference_live.py](tests/test_reference_live.py)。
+
+```powershell
+# 正常下载，每个站点测试 4 次
+python -B tests/test_reference_live.py --count 4
+
+# 测试 curl 兜底，每个站点测试 3 次
+python -B tests/test_reference_live.py --count 3 --mode curl
+
+# 同时测试两种方式，合计 8 次下载
+python -B tests/test_reference_live.py --count 2 --mode both
+```
+
+脚本会自动统计下载耗时、成功率、实际下载来源及文件校验结果。
+
+## 四、文档和 Git
+
+已同步更新：
+
+- [AGENTS.md](AGENTS.md)
+- [第二版反推提示词](docs/reverse-prompt.md#v2)，保留首版原文
+- 中英文 README、SKILL.md 和下载策略
+
+本次完成三个本地提交。
+
+```text
+3f74447 feat: [技能]原片下载超时设为 60 秒并按需启用 curl 兜底
+fe8d05e test: [原片]增加可指定次数的双站联网下载测试
+046890a docs: [提示词]补充第二版下载超时排查与回退经验
+```
+
+未执行 push，保留了你对 `docs/prompt-logs.md` 的修改。
