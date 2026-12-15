@@ -1288,13 +1288,76 @@ v4 正片已完成，完整解码确认是 1920×1080、60 fps、15 秒，共 90
 奔马第5版的骨骼分镜看起来不错，就按这版分镜和你建议的纹理处理方案制作第5版奔马的视错觉视频吧，视频规格、时长和奔跑速度跟第4版保持一致，制作完成后跟第4版对比一下效果，保留所有历史版本的资源和脚本。把新的经验也更新到中英文版 skill 里，把奔马第5版也放到 skill 的 examples 中，要不要把奔马 v3, v4 范例的删除你来决定，我不太懂。类似的，奔狗也把第5版加到 skill 的 examples 中，但奔狗的 v4 范例要不要删除也是由你决定。
 ```
 
+## AI
+
+## 一、奔马 v5 制作完成
+
+[观看奔马 v5 正片](output/vanishing-gallop/vanishing-gallop-v5.mp4) ｜ [v4 与 v5 同步对照视频](output/vanishing-gallop/analysis/v5/v4-v5.mp4) ｜ [循环接缝预览](output/vanishing-gallop/analysis/v5/loop-join.mp4)
+
+视频保持 1920×1080、60 fps、15 秒、900 帧，每轮 180 帧，共五轮，已通过循环检查。
+
+本版采用确认过的骨骼分镜，为 38 个部件独立绑定纹理，并针对马蹄着地时的辨识度进行了额外优化。
+
+![奔马第四版与第五版效果对照](output/vanishing-gallop/analysis/v5/compare-075.png)
+
+左侧为 v4，右侧为 v5。上排是实际画面，下排是消除背景运动后的差分图。
+
+| 对比指标 | v4 | v5 |
+|---|---:|---:|
+| 承重蹄运动信号 | 21.76 | 23.46 |
+| 前景与背景平均灰度差 | 0.732 | 0.463 |
+| 纹理自相关半宽 | 4.45 px | 5.63 px |
+| 运动轮廓交并比 | 88.47% | 88.57% |
+
+**v5 的马蹄运动信号增强约 7.8%，杂纹更粗、略暗，暂停时前后景亮度更接近。** 整体运动轮廓覆盖率变化较小，部分内部接缝仍可能被察觉。以上结论来自逐帧解码、差分图和静帧分析，实际观感还需要你播放确认。
+
+所有历史版本的成片、资源和脚本均已保留。
+
+## 二、解决参考视频重复存储问题
+
+已删除两个技能包中的重复 MP4，当前 Git 跟踪的视频仅剩仓库根目录的原片，工作区减少约 19.3 MiB 的重复文件。
+
+新增下载策略和脚本。
+
+- [中文版下载策略](skills/optical-illusion-video/examples/running-dog.md)
+- [英文版下载策略](skills/optical-illusion-video-en/examples/running-dog.md)
+- [自动下载脚本](skills/optical-illusion-video/scripts/ensure_reference.py)
+
+| 用户语言 | 首选 | 备用 |
+|---|---|---|
+| 简体中文 | Gitee | GitHub |
+| 其他语言或无法判断 | GitHub | Gitee |
+
+首次使用时自动检查并下载，后续校验 SHA-256 后直接复用。两个地址都失败时提供手动下载链接和保存路径。
+
+**需要注意**，联网实测中 Gitee 返回 403，GitHub 返回 404。下载回退、文件校验和本地复用均已通过离线测试，远程实际下载成功仍需等仓库地址可访问后验证。
+
+## 三、中英文 Skill 更新
+
+已同步更新两套技能，版本号保持 `1.0.0`。
+
+- [中文版奔马 v5 制作经验](skills/optical-illusion-video/references/gallop-v5.md)
+- [英文版奔马 v5 制作经验](skills/optical-illusion-video-en/references/gallop-v5.md)
+
+我决定保留以下历史示例，方便 Agent 根据不同需求选择实现方法。
+
+| 示例 | 保留价值 |
+|---|---|
+| 奔马 v3 | 基础骨骼与局部纹理绑定 |
+| 奔马 v4 | 定长骨骼、逆运动学与接地约束 |
+| 奔马 v5 | 分层遮挡、纹理边缘平滑、承重纹理选择 |
+| 奔狗 v4 | 分层贴图与抗锯齿 |
+| 奔狗 v5 | 斜切笔触与暂停隐形优化 |
+
+示例仅保存源码、必要参数及分镜，不附带成片。已验证独立技能包可以重建奔马 v5 试片，293 个文档链接检查全部通过。
+
+本次完成了 **4 个本地 Git 提交**，未推送，保留了你已有的两份文档修改。
 
 ## Me
 
 ```text
 - 使用最新的经验，更新 `docs/reverse-prompt.md`，在原来的基础上，不修改原来的版本，新增第二版反推提示词；
 - 把最近的更新同步到 `AGENTS.md` 和中英文 `README.md` 中，并把之前对中英文的 `README.md` 的更新同步到其他所有语种中；
-
 
 GitHub 和 Gitee 上的仓库我已经创建了，但目前设置为私有的，所以下载失败是正常的。不过我发现之前给你的下载地址有问题，tree/master 应该改为 blob/master，实际下载时应该使用 raw 地址，帮我检查一下中英文版 skill 里的下载策略和脚本是否正确，我仍未开放私有仓库。
 
@@ -1303,5 +1366,112 @@ GitHub 和 Gitee 上的仓库我已经创建了，但目前设置为私有的，
 - https://github.com/shines77/optical-illusion-video/raw/refs/heads/master/examples/GPT-6.3-Astra-running-dog.mp4
 - https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-Astra-running-dog.mp4
 
+- 还有一个问题，原来 skill 目录中的 `examples/running-dog.mp4` 文件，已经推送到远端仓库了，本地虽然删除了，但仍在 git 历史记录中。有没有代价最低的永久移除这两个 mp4 的方式。目前本地有一部分的更新还未推送到远端仓库，你要怎么解决，先给方案，我许可后再执行。
+```
 
+## AI
+
+## 一、文档与技能更新完成
+
+| 文件 | 更新内容 |
+|---|---|
+| [docs/reverse-prompt.md](docs/reverse-prompt.md#v2) | 新增第二版中英文反推提示词，第一版原文完整保留 |
+| [AGENTS.md](AGENTS.md) | 更新项目索引、下载策略和验证命令 |
+| [README.md](README.md) | 更新第五版制作经验、参考片获取及反推提示词入口 |
+| [README.en.md](README.en.md) | 同步英文版 |
+| 其他十种语言 README | 全部同步至最新内容 |
+
+第二版反推提示词已经包含奔马、奔狗第五版的制作经验，重点增加分层贴图、子像素边缘平滑、承重纹理选择、无缝循环验收和版本归档。
+
+12 种语言的导航、安装地址及 581 个本地链接均检查通过。
+
+## 二、参考视频下载策略已修正
+
+中英文技能的下载脚本和说明已经同步。
+
+| 用途 | GitHub | Gitee |
+|---|---|---|
+| 自动下载 | [raw 地址](https://github.com/shines77/optical-illusion-video/raw/refs/heads/master/examples/GPT-6.3-Astra-running-dog.mp4) | [raw 地址](https://gitee.com/shines77/optical-illusion-video/raw/master/examples/GPT-6.3-Astra-running-dog.mp4) |
+| 手动下载 | [blob 页面](https://github.com/shines77/optical-illusion-video/blob/master/examples/GPT-6.3-Astra-running-dog.mp4) | [blob 页面](https://gitee.com/shines77/optical-illusion-video/blob/master/examples/GPT-6.3-Astra-running-dog.mp4) |
+
+原来的 Gitee raw 地址是正确的，GitHub 已切换到你提供的地址。安装技能目录的链接仍使用 `tree/master`。
+
+新增的地址与回退顺序测试通过，全部 5 项离线测试通过。考虑到仓库目前私有，尚未验证公开网络下载。
+
+## 三、关于永久移除 Git 历史中的重复视频
+
+**检查后，我建议优先考虑不改写 Git 历史。**
+
+因为我发现了一个关键事实，三个 MP4 文件在 Git 中的对象 ID 完全相同。
+
+```text
+cdd952328aaf39bc57480264748658b3ada6dd9b
+```
+
+Git 实际只存储了一份视频数据，三个路径共享同一个对象。
+
+| 项目 | 当前情况 |
+|---|---|
+| 原片大小 | 9.66 MiB |
+| 删除两个副本节省的工作区空间 | 19.32 MiB |
+| 改写历史可额外节省的视频数据 | 0 MiB |
+| GitHub、Gitee 本地跟踪的远端提交 | `7c7a760` |
+| 当前本地提交 | `db59c53` |
+| 本地领先两个远端跟踪分支 | 28 个提交 |
+
+### 方案 A：保留历史，正常推送（推荐）
+
+当前版本已经删除了两份重复视频，正常推送之后，新克隆的仓库也只会检出一份原片。
+
+- 无须强制推送。
+- 所有历史提交 ID 保持不变。
+- 不影响本地尚未推送的 28 个提交。
+- 历史版本仍能看到原来的重复文件路径。
+
+这是代价最低的方案。
+
+### 方案 B：彻底清除历史中的技能视频路径
+
+如果你希望项目在公开之前拥有干净的提交历史，我建议使用 `git-filter-repo`，在独立的临时仓库中操作。
+
+需要清除以下三个历史路径，包括技能更名前的旧目录。
+
+```text
+skills/optical-illusion-videos/examples/running-dog.mp4
+skills/optical-illusion-video/examples/running-dog.mp4
+skills/optical-illusion-video-en/examples/running-dog.mp4
+```
+
+执行步骤如下。
+
+1. 备份完整本地 Git 仓库及未提交修改。
+2. 核实 GitHub 和 Gitee 的最新分支状态。
+3. 从当前本地仓库创建独立副本，包含全部尚未推送的提交。
+4. 精确过滤上述三个历史路径，保留根目录原片及其他所有资源。
+5. 验证历史路径、提交内容、当前文件树和视频完整性。
+6. 使用带保护的 `--force-with-lease` 分别更新两个远端，防止覆盖意外新增的远端提交。
+7. 同步本地分支，恢复未提交修改并复检。
+
+预计涉及重写 **47 个提交**，其中包括本地尚未推送的 28 个提交。原有修改内容可以保留，但相关提交 ID 会改变。
+
+该方案可以清除正常分支历史中的重复路径，无法保证托管平台内部缓存、备份或其他已有克隆也立即消失。
+
+### 我的建议
+
+如果目的是减少仓库体积，选择**方案 A**。如果希望趁项目尚未公开，彻底整理历史路径，选择**方案 B**，现在确实是比较合适的时机。
+
+**请确认选择 A 还是 B。** 在你许可之前，我不会改写历史或推送任何内容。
+
+本次文档和技能更新已完成三个独立的本地提交，原有 `docs/prompt-logs.md` 修改保持不动。
+
+## Me
+
+```text
+既然三个文件在 Git 中实际只存储了一份，那就采用方案 A 吧，不需要改写 Git 历史了，也不用帮我推送，我自己手动 push。
+
+- 手动下载页改成了 blob/master。-- 手动下载还是改回 tree/master，要让他看到项目的目录结构，不然会很懵逼的，他要下载自己会点进去到 blob/master，会用 github 的人都懂的。
+
+你之前思考时说的：“还发现中文版技能更名前有一个旧路径，如果你决定清除历史，也需要一并处理。”这是什么意思，什么旧路径？
+
+两个远端仓库我都设置为 public 了，不再是私有的仓库，你可以测试下载 mp4 范例文件了。
 ```
