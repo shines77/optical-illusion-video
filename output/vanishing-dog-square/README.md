@@ -2,7 +2,7 @@
 
 [作品索引](../README.md) · [原作 v5](../vanishing-dog/source/v5/README.md) · [沿用分镜](../vanishing-dog/analysis/v5/rig-board.png) · [720p 横版](../vanishing-dog-720p/README.md)
 
-## v5 配乐《街角小跑》待试听确认
+## v5 配乐《街角小跑》
 
 ```text
 $optical-illusion-video
@@ -13,7 +13,7 @@ $optical-illusion-video
 
 120 BPM，前 3 拍用贝斯、小鼓和刮碟声起句，接 6 小节与 3 拍回转。缩短铜管尾音，留出吉他应答和鼓点间隙。种子 586。根据参考的频段电平调整混音，未使用原录音片段。
 
-[参考音频](../../examples/vanishing-dog-square-v1.aac) · [候选乐谱](source/v5/score.py) · [试听导出](../preview_music.py) · [基础音频函数](../soundtrack.py)
+[参考音频](../../examples/vanishing-dog-square-v1.aac) · [确认版乐谱](source/v5/score.py) · [试听导出](../preview_music.py) · [基础音频函数](../soundtrack.py)
 
 从仓库根目录运行。仅需 Python 和 NumPy，无需视频或示例文件。已有同名音频时保留原件。
 
@@ -23,7 +23,27 @@ if (!(Test-Path "$d/assets/v5/bgm-03.wav")) { python -B "$d/source/v5/score.py" 
 Get-FileHash -Algorithm SHA256 "$d/assets/v5/bgm-03.wav"
 ```
 
-本地试听文件 `assets/v5/bgm-03.wav` 为 48 kHz、16 位双声道 WAV，每声道 720000 个采样。已试听全曲与首尾衔接，综合响度 −10.3 LUFS，真峰值 −1.9 dBTP。当前文件 SHA-256 为 `77f13e683b5a0b5e13d82240e6f42d82fbd889505619facdb18cb152e38cc293`。尚未制作 v5 视频。确认后直接使用选定的 WAV，继续同一版号。
+本地试听文件 `assets/v5/bgm-03.wav` 为 48 kHz、16 位双声道 WAV，每声道 720000 个采样。已试听全曲与首尾衔接，综合响度 −10.3 LUFS，真峰值 −1.9 dBTP。当前文件 SHA-256 为 `77f13e683b5a0b5e13d82240e6f42d82fbd889505619facdb18cb152e38cc293`。
+
+用户确认采用 `bgm-03.wav`。在仓库根目录完成依赖预检后运行以下命令。校验值对应本地确认的原件，如重新合成的 WAV 因环境不同而不一致，请先复核音频。已有成片时跳过封装。
+
+```powershell
+$d = 'output/vanishing-dog-square'
+$wav = "$d/assets/v5/bgm-03.wav"
+$m = "$d/vanishing-dog-square-v5.mp4"
+if ((Get-FileHash -LiteralPath $wav -Algorithm SHA256 -ErrorAction Stop).Hash -ne '77f13e683b5a0b5e13d82240e6f42d82fbd889505619facdb18cb152e38cc293') { throw "WAV hash mismatch" }
+if (!(Test-Path "$d/vanishing-dog-square-v1.mp4")) { python -B output/render_variant.py "$d/source/v1/camera.json" }
+if (!(Test-Path $m)) {
+    ffmpeg -v error -n -i "$d/vanishing-dog-square-v1.mp4" -i $wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -movflags +faststart $m
+    if ($LASTEXITCODE) { throw "Mux failed" }
+}
+python -B skills/optical-illusion-video/scripts/verify.py $m --size 1080x1080 --fps 60 --seconds 15
+if ($LASTEXITCODE) { throw "Video verification failed" }
+python -B -c "import sys; from pathlib import Path; sys.path.insert(0, 'output'); from soundtrack import check; check(Path('$d'), 'v5')"
+if ($LASTEXITCODE) { throw "Audio verification failed" }
+```
+
+成片 `vanishing-dog-square-v5.mp4` 已完整解码。1080×1080、60 fps、900 帧，H.264 视频流哈希与 v1 一致。音视频均从零开始、持续 15 秒。双声道 AAC 采样率为 48 kHz，综合响度 −10.3 LUFS，真峰值 −1.8 dBTP。已试听编码后首尾衔接，检查记录见本地 `analysis/v5/audio.json`。
 
 ## v4 原创放克配乐《街角巡游》
 

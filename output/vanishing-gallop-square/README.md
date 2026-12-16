@@ -2,7 +2,7 @@
 
 [作品索引](../README.md) · [原作 v5](../vanishing-gallop/source/v5/README.md) · [沿用分镜](../vanishing-gallop/analysis/v5/rig-board.png) · [720p 横版](../vanishing-gallop-720p/README.md)
 
-## v5 配乐《踏拍疾行》待试听确认
+## v5 配乐《踏拍疾行》
 
 ```text
 $optical-illusion-video
@@ -13,7 +13,7 @@ $optical-illusion-video
 
 128 BPM，8 小节。参考曲约 125 BPM，稍提速以便整轮循环。低音闷拨和高八度弹拨交替，第四小节后半收住底鼓，第 7.5 秒加入拍手、踩镲和哇音吉他。种子 205。根据参考的频段电平调整混音，未使用原录音片段。
 
-[参考音频](../../examples/vanishing-gallop-square-v1.aac) · [候选乐谱](source/v5/score.py) · [试听导出](../preview_music.py) · [基础音频函数](../soundtrack.py)
+[参考音频](../../examples/vanishing-gallop-square-v1.aac) · [确认版乐谱](source/v5/score.py) · [试听导出](../preview_music.py) · [基础音频函数](../soundtrack.py)
 
 从仓库根目录运行。仅需 Python 和 NumPy，无需视频或示例文件。已有同名音频时保留原件。
 
@@ -23,7 +23,27 @@ if (!(Test-Path "$d/assets/v5/bgm-02.wav")) { python -B "$d/source/v5/score.py" 
 Get-FileHash -Algorithm SHA256 "$d/assets/v5/bgm-02.wav"
 ```
 
-本地试听文件 `assets/v5/bgm-02.wav` 为 48 kHz、16 位双声道 WAV，每声道 720000 个采样。已试听全曲与首尾衔接，综合响度 −12.2 LUFS，真峰值 −1.9 dBTP。当前文件 SHA-256 为 `18f21f721922a1cb6c23f977613884ead1429bb8055fce6e8e75a8beb8f4238d`。尚未制作 v5 视频。确认后直接使用选定的 WAV，继续同一版号。
+本地试听文件 `assets/v5/bgm-02.wav` 为 48 kHz、16 位双声道 WAV，每声道 720000 个采样。已试听全曲与首尾衔接，综合响度 −12.2 LUFS，真峰值 −1.9 dBTP。当前文件 SHA-256 为 `18f21f721922a1cb6c23f977613884ead1429bb8055fce6e8e75a8beb8f4238d`。
+
+用户确认采用 `bgm-02.wav`。在仓库根目录完成依赖预检后运行以下命令。校验值对应本地确认的原件，如重新合成的 WAV 因环境不同而不一致，请先复核音频。已有成片时跳过封装。
+
+```powershell
+$d = 'output/vanishing-gallop-square'
+$wav = "$d/assets/v5/bgm-02.wav"
+$m = "$d/vanishing-gallop-square-v5.mp4"
+if ((Get-FileHash -LiteralPath $wav -Algorithm SHA256 -ErrorAction Stop).Hash -ne '18f21f721922a1cb6c23f977613884ead1429bb8055fce6e8e75a8beb8f4238d') { throw "WAV hash mismatch" }
+if (!(Test-Path "$d/vanishing-gallop-square-v1.mp4")) { python -B output/render_variant.py "$d/source/v1/camera.json" }
+if (!(Test-Path $m)) {
+    ffmpeg -v error -n -i "$d/vanishing-gallop-square-v1.mp4" -i $wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -movflags +faststart $m
+    if ($LASTEXITCODE) { throw "Mux failed" }
+}
+python -B skills/optical-illusion-video/scripts/verify.py $m --size 1080x1080 --fps 60 --seconds 15
+if ($LASTEXITCODE) { throw "Video verification failed" }
+python -B -c "import sys; from pathlib import Path; sys.path.insert(0, 'output'); from soundtrack import check; check(Path('$d'), 'v5')"
+if ($LASTEXITCODE) { throw "Audio verification failed" }
+```
+
+成片 `vanishing-gallop-square-v5.mp4` 已完整解码。1080×1080、60 fps、900 帧，H.264 视频流哈希与 v1 一致。音视频均从零开始、持续 15 秒。双声道 AAC 采样率为 48 kHz，综合响度 −12.2 LUFS，真峰值 −1.9 dBTP。已试听编码后首尾衔接，检查记录见本地 `analysis/v5/audio.json`。
 
 ## v4 原创放克配乐《踏风回弹》
 
