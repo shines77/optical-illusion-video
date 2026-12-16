@@ -30,14 +30,15 @@ def modules(python):
     ]
 
 
-def binaries():
+def binaries(with_audio=False):
     missing = [name for name in ("ffmpeg", "ffprobe") if not working([name, "-version"])]
     if not missing:
         encoders = subprocess.check_output(
             ["ffmpeg", "-hide_banner", "-encoders"], text=True, errors="replace"
         )
-        if not any(row.split()[1:2] == ["libx264"] for row in encoders.splitlines()):
-            missing.append("libx264")
+        required = ["libx264"] + (["aac"] if with_audio else [])
+        available = {parts[1] for parts in map(str.split, encoders.splitlines()) if len(parts) >= 2}
+        missing.extend(codec for codec in required if codec not in available)
     return missing
 
 
@@ -90,6 +91,7 @@ def ensure_python(env, check_only):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check-only", action="store_true", help="Audit without installing")
+    ap.add_argument("--with-audio", action="store_true", help="Also require FFmpeg's native AAC encoder")
     ap.add_argument(
         "--env",
         type=Path,
@@ -101,10 +103,10 @@ def main():
     args = ap.parse_args()
     if sys.version_info < (3, 10):  # noqa: UP036 - bootstrap also runs on older interpreters
         ap.error("Use Python 3.10 or newer")
-    missing = binaries()
+    missing = binaries(args.with_audio)
     if missing and not args.check_only:
         install_ffmpeg()
-        missing = binaries()
+        missing = binaries(args.with_audio)
     python, packages = ensure_python(args.env.absolute(), args.check_only)
     print(
         json.dumps(

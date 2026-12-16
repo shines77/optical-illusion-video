@@ -31,6 +31,8 @@ On first use in each workspace, follow the [MP4 and AAC example policy](examples
 
 For agent-produced music or a request to preview demos, run `& $py -B "$s/ensure_reference.py" --language $language --asset bgm` in the same workspace to verify or fetch both AAC tracks. Select `dog-bgm` or `gallop-bgm` for one track. Inspect each group result and link the available local files. Skip audio setup for user-managed music or a silent video.
 
+When the agent will add music, run `& $py -B "$s/preflight.py" --with-audio` to check the AAC encoder and supply missing dependencies. Use the returned interpreter. If the check fails, report the missing encoder and continue with independent WAV previews. Skip the encoder requirement for silent videos and listening to demos.
+
 ## Collect the brief and confirm the revision
 
 Read the request and conversation first. Discover image tools as described below. If the user invokes the skill without requirements, present these four items, include a clickable link to the original reference or its download pages and wait for a reply. Before confirmation, do not create a project folder, images, scripts or renders.
