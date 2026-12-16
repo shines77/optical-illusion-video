@@ -39,7 +39,7 @@ Read the request and conversation first. Discover image tools as described below
 2. **Video settings.** Ask where the video will be posted and whether most viewers will use phones or computers. Ask for aspect ratio, resolution, frame rate, duration and file format. Explain that seamless looping is the default. Use the publishing guidance below for unspecified settings.
 3. **Image generation.** Will the project need generated assets? Show the host default first, then all other available tools and versions. Allow custom models, MCP, another skill or no generated assets.
 4. **Background music (BGM).** Who will handle the soundtrack? Offer two options.
-   1. Have the agent create the music and mix it into the video.
+   1. Have the agent create a standalone track for me to hear and approve before adding it to the video.
    2. I will find and add my own music. Have the agent produce the video only.
 
 In the brief and when troubleshooting motion camouflage, link to the verified workspace file `examples/GPT-6.3-Astra-running-dog.mp4` when available. Explain that the animal appears during playback and dissolves into texture when paused. Invite the user to describe another illusion. Keep reference audio and video outside the skill. Save trials and finished videos in their own `output/{video_title}/` folders. Examples may include storyboards and scripts.
@@ -61,7 +61,8 @@ Include relevant recommendations under video settings. Honor explicit choices ab
 - Recommend **1:1**, for example **1080x1080**, for mobile feeds on X (Twitter, x.com), Douyin, TikTok and Xiaohongshu. Prefer square on desktop X as well because the reading column limits the display width. Recommend **16:9** landscape for viewing primarily on computers, for example on Bilibili (bilibili.com).
 - When adapting a motion illusion to a square frame, check the bounds over the entire motion cycle. Scale the subject uniformly and extend the continuous texture above and below to preserve the head, tail and limbs.
 - Keep music out of the one-line example. If the choice is unclear, ask alongside the other settings. For user-managed music, silence or video only, deliver a video without an audio track. Skip music search, generation and mixing. An explicit request to generate and add music selects option 1.
-- For agent-produced music, listen to the user’s reference or the workspace AAC demos first. Follow [soundtrack production and checks](references/bgm.md) for genre, opening hook, tempo and looping. Use timbre, groove and changes in arrangement to guide the style. Do not assume electronic music or use a demo recording as the final soundtrack by default. When replacing only music, copy the original video stream and replace its audio in a new revision.
+- For agent-produced music, listen to the user’s reference or the workspace AAC demos first. Follow [soundtrack production and checks](references/bgm.md) for genre, opening hook, tempo and looping. Use timbre, groove and changes in arrangement to guide the style. Do not assume electronic music or use a demo recording as the final soundtrack by default.
+- **Let the user listen and approve each track before adding it to the video.** Export the full music separately, share playable files and wait. Selecting option 1 or confirming the video plan does not approve a specific recording. Submit revisions for another listen. When replacing only music, copy the original video stream into a new revision with the approved audio and preserve earlier versions.
 
 ## Discover image generation options
 
