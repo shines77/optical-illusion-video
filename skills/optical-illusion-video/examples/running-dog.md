@@ -2,6 +2,8 @@
 
 两套技能共用工作区根目录的 `examples/`。用 Python 3.10+ 运行 [ensure_reference.py](../scripts/ensure_reference.py)。技能包仅附说明与脚本，完整仓库内的三个原文件可离线复用。
 
+两首 AAC 署名 shines77，采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。分享时保留署名、来源及许可链接，注明改动，分享改编作品时遵循相同方式共享条款。MP4 仅作参考，原权利人保留权利，本项目未另行授权。详见[示例媒体许可与署名示例](https://github.com/shines77/optical-illusion-video/tree/master/examples)。
+
 | --asset | 文件名 | 字节 | SHA-256 |
 | --- | --- | ---: | --- |
 | `video` | `GPT-6.3-Astra-running-dog.mp4` | 10127514 | `67f2486f1248f727577ebcd45f1d19619cbff98dfa7b5100064d15db8dd7ca27` |

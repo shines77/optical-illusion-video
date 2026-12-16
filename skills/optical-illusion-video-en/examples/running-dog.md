@@ -2,6 +2,8 @@
 
 Both skills share the workspace’s `examples/` directory. Run [ensure_reference.py](../scripts/ensure_reference.py) with Python 3.10+. Each skill ships instructions and scripts only. A full checkout provides all three files offline.
 
+The two AAC demos are credited to shines77 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Preserve the credit, source and license link, state changes and follow ShareAlike when distributing adaptations. The MP4 is for reference only. Its original rights holder reserves all rights and the project grants no additional license. See [media terms and credit examples](https://github.com/shines77/optical-illusion-video/tree/master/examples).
+
 | --asset | Filename | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
 | `video` | `GPT-6.3-Astra-running-dog.mp4` | 10127514 | `67f2486f1248f727577ebcd45f1d19619cbff98dfa7b5100064d15db8dd7ca27` |

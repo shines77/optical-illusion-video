@@ -43,6 +43,8 @@ Use `beats = seconds × BPM / 60`. A bar of 4/4 has four beats. Align accents wi
 | Horse v3 | 144 BPM, 36 beats, nine bars | Eurodance with offbeat bass, octave doubles and a wide detuned synth stack. A one-bar drum fill leads eight bars of melody back to the start. |
 | Dog v4 | 120 BPM, two pickup beats and seven bars | Syncopated guitar answered short brass phrases. The listener found v4 only fair and slightly preferred v3. |
 | Horse v4 | 128 BPM, 32 beats, eight bars | Plucked bass led into a full drum groove at 7.5 seconds. The listener found both v3 and v4 acceptable. |
+| Dog v5 | 120 BPM, 30 beats | Shorter brass releases left room for guitar and snare. The listener approved take 03. |
+| Horse v5 | 128 BPM, eight bars | Muted and popped notes alternate before the full kit enters at 7.5 seconds. The listener approved take 02. |
 
 The listener felt both v4 scores still sounded quite different from their AAC references. Ask separately whether the listener likes the music and how close it sounds to the reference. Even when tempo, instruments and structure align, compare the melody, timbre, accents and space by ear.
 
@@ -53,6 +55,8 @@ For synthesis, derive sample positions from absolute beats to prevent cumulative
 1. Export a full-length stereo WAV matching the video duration under the project's `assets/vN/`, for example `bgm-01.wav`. If an older script automatically muxes the MP4 after rendering music, separate these steps in the new revision. Run only the audio export during review.
 2. Listen to the whole track alongside the reference. Check the opening, transitions and loop point. Share playable audio links labeled by project and take, with a brief account of audible differences. If you cannot listen, disclose that limitation and still provide the audio for review.
 3. **Stop here and wait for the user to approve a specific track for each video.** Keep previous takes, save revisions as `bgm-02.wav` and so on, and submit them for another listen. Record the selected filename and use that exact file to avoid changes from regeneration.
+
+For both v5 tracks, broad frequency levels helped balance the mix against the demos. The scores use synthesized sounds without excerpts from the recordings. Save the SHA-256 of each approved WAV and check it immediately before muxing. Resume the same revision. If the file changed, locate the approved take or request another listen.
 
 ## Mux and verify after approval
 
