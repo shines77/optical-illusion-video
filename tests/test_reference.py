@@ -1,7 +1,8 @@
-"""Exercise both standalone installers offline with the repository's original clip."""
+"""Exercise both standalone installers offline with the original clip and music demos."""
 
 import importlib.util
 import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -63,6 +64,58 @@ class ReferenceTest(unittest.TestCase):
     def test_identical_packages(self):
         other = ROOT / "skills/optical-illusion-video-en/scripts"
         self.assertEqual((other / "ensure_reference.py").read_bytes(), Path(ref.__file__).read_bytes())
+
+    def test_music_download_mirrors_cache_and_size_limit(self):
+        for key, lang, first in (("dog-bgm", "zh-Hans", "gitee.com"), ("gallop-bgm", "en", "github.com")):
+            with self.subTest(key=key):
+                asset = ref.ASSETS[key]
+                data = (ROOT / "examples" / asset.name).read_bytes()
+                self.requests.clear()
+                self.replies = [reply(data + b"x"), reply(data)]
+                result = ref.ensure(self.workspace, lang, key)
+                self.assertIn("exceeds", result["errors"][first])
+                self.assertEqual(result["status"], "downloaded")
+                self.assertEqual(self.requests, [asset.raw[first], asset.raw[result["source"]]])
+                self.assertNotEqual(first, result["source"])
+                self.assertEqual(Path(result["path"]).read_bytes(), data)
+                self.assertEqual(ref.ensure(self.workspace, lang, key)["status"], "cached")
+        self.assertFalse(self.path.exists())
+
+    def test_music_curl_uses_audio_limit(self):
+        asset = ref.ASSETS["gallop-bgm"]
+        data = (ROOT / "examples" / asset.name).read_bytes()
+        self.replies = [reply(bytes(len(data))) for _ in range(3)]
+
+        def transfer(cmd, **kwargs):
+            self.assertEqual(cmd[cmd.index("--max-filesize") + 1], str(len(data)))
+            self.assertEqual(cmd[-1], asset.raw["gitee.com"])
+            Path(cmd[cmd.index("--output") + 1]).write_bytes(data)
+            return subprocess.CompletedProcess(cmd, 0, "200\n")
+
+        self.run_command.side_effect = transfer
+        with patch.object(ref, "ensure_curl", return_value="test-curl"):
+            result = ref.ensure(self.workspace, "zh-Hans", "gallop-bgm")
+        self.assertEqual(result["method"], "curl")
+        self.assertEqual(len(result["attempts"]), 4)
+        self.assertIn("SHA-256", result["attempts"][0]["error"])
+
+    def test_group_preserves_conflict_and_continues(self):
+        self.path.parent.mkdir()
+        self.path.write_bytes(self.data)
+        conflict = self.path.parent / ref.ASSETS["dog-bgm"].name
+        conflict.write_bytes(b"local copy")
+        other = ref.ASSETS["gallop-bgm"]
+        self.replies = [reply((ROOT / "examples" / other.name).read_bytes())]
+        args = ["ensure_reference.py", "--workspace", str(self.workspace), "--asset", "all"]
+        with patch("sys.argv", args), patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(ref.main(), 1)
+        results = json.loads(out.getvalue())
+        self.assertEqual(results["video"]["status"], "cached")
+        self.assertEqual(results["dog-bgm"]["status"], "manual")
+        self.assertIn(str(conflict), results["dog-bgm"]["instruction"])
+        self.assertEqual(conflict.read_bytes(), b"local copy")
+        self.assertEqual(results["gallop-bgm"]["status"], "downloaded")
+        self.assertEqual(self.requests, [other.raw["github.com"]])
 
     def test_raw_requests_and_manual_directories(self):
         base = "shines77/optical-illusion-video"
@@ -227,7 +280,8 @@ class ReferenceTest(unittest.TestCase):
             patch.object(ref, "curl_request") as transfer,
         ):
 
-            def success(exe, target, pending):
+            def success(exe, target, pending, size):
+                self.assertEqual(size, len(self.data))
                 self.assertEqual(exe, "new-curl")
                 self.assertEqual(target.hostname, "github.com")
                 pending.write_bytes(self.data)

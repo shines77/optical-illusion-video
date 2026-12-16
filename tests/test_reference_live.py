@@ -25,7 +25,8 @@ def load_skill(name):
     return module
 
 
-def trial(skill, host, mode):
+def trial(skill, host, mode, key="video"):
+    asset = skill.ASSETS[key]
     lang = SITES[host]
     other = next(site for site in SITES if site != host)
     expected = [("python", host)]
@@ -36,20 +37,20 @@ def trial(skill, host, mode):
         expected += [("python", other), ("python", host), ("curl", host)]
     with tempfile.TemporaryDirectory() as folder, simulation:
         workspace = Path(folder)
-        target = workspace / "examples" / skill.NAME
+        target = workspace / "examples" / asset.name
         start = time.monotonic()
-        result = skill.ensure(workspace, lang)
+        result = skill.ensure(workspace, lang, key)
         elapsed = time.monotonic() - start
         attempts = [(a["method"], a["source"]) for a in result["attempts"]]
         route = " -> ".join(f"{method}/{site}" for method, site in attempts)
         data = target.read_bytes() if target.is_file() else b""
-        valid = len(data) == skill.SIZE and hashlib.sha256(data).hexdigest() == skill.SHA
-        original = ROOT / "examples" / skill.NAME
+        valid = len(data) == asset.size and hashlib.sha256(data).hexdigest() == asset.sha
+        original = ROOT / "examples" / asset.name
         if original.is_file():
             valid = valid and data == original.read_bytes()
         cached = False
         if valid:
-            repeat = skill.ensure(workspace, lang)
+            repeat = skill.ensure(workspace, lang, key)
             cached = repeat["status"] == "cached" and not repeat["attempts"]
         ok = (
             attempts == expected
@@ -69,7 +70,10 @@ def trial(skill, host, mode):
 
 
 def main():
+    names = ("optical-illusion-video", "optical-illusion-video-en")
+    skills = [load_skill(name) for name in names]
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--asset", choices=(*skills[0].ASSETS, *skills[0].GROUPS), default="video")
     parser.add_argument("--count", type=int, default=4, help="Downloads per site and mode (default 4)")
     parser.add_argument(
         "--mode",
@@ -83,20 +87,20 @@ def main():
     modes = ("python", "curl") if args.mode == "both" else (args.mode,)
     if "curl" in modes and not shutil.which("curl.exe" if os.name == "nt" else "curl"):
         parser.error("The simulated fallback test needs an existing curl executable")
-    names = ("optical-illusion-video", "optical-illusion-video-en")
-    skills = [load_skill(name) for name in names]
+    keys = skills[0].GROUPS.get(args.asset, (args.asset,))
     durations = defaultdict(list)
     for mode in modes:
         for i in range(args.count):
             for j, host in enumerate(SITES):
                 k = (i + j) % 2
-                print(f"{mode} {i + 1}/{args.count} {names[k]} {host}", flush=True)
-                value = trial(skills[k], host, mode)
-                durations[mode, host].append(value)
-    for (mode, host), values in durations.items():
+                for key in keys:
+                    print(f"{key} {mode} {i + 1}/{args.count} {names[k]} {host}", flush=True)
+                    value = trial(skills[k], host, mode, key)
+                    durations[key, mode, host].append(value)
+    for (key, mode, host), values in durations.items():
         passed = [v for v in values if v is not None]
         average = f"{mean(passed):.2f}s" if passed else "n/a"
-        print(f"{mode} {host}: {len(passed)}/{len(values)} passed, mean {average}")
+        print(f"{key} {mode} {host}: {len(passed)}/{len(values)} passed, mean {average}")
     return int(any(None in values for values in durations.values()))
 
 

@@ -1,4 +1,4 @@
-"""Fetch the running-dog reference once per workspace using HTTPSConnection with a lazy curl fallback."""
+"""Verify or fetch the shared video and music demos with a lazy curl fallback."""
 
 import argparse
 import hashlib
@@ -11,25 +11,52 @@ import tempfile
 from contextlib import closing
 from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
+from typing import NamedTuple
 from urllib.parse import urljoin, urlsplit
 
-NAME = "GPT-6.3-Astra-running-dog.mp4"
-SIZE = 10127514
-SHA = "67f2486f1248f727577ebcd45f1d19619cbff98dfa7b5100064d15db8dd7ca27"
 REPO = "shines77/optical-illusion-video"
-RAW = {
-    "github.com": f"https://github.com/{REPO}/raw/refs/heads/master/examples/{NAME}",
-    "gitee.com": f"https://gitee.com/{REPO}/raw/master/examples/{NAME}",
+
+
+class Asset(NamedTuple):
+    name: str
+    size: int
+    sha: str
+
+    @property
+    def raw(self):
+        return {
+            "github.com": f"https://github.com/{REPO}/raw/refs/heads/master/examples/{self.name}",
+            "gitee.com": f"https://gitee.com/{REPO}/raw/master/examples/{self.name}",
+        }
+
+
+ASSETS = {
+    "video": Asset(
+        "GPT-6.3-Astra-running-dog.mp4", 10127514,
+        "67f2486f1248f727577ebcd45f1d19619cbff98dfa7b5100064d15db8dd7ca27",
+    ),
+    "dog-bgm": Asset(
+        "vanishing-dog-square-v1.aac", 372529,
+        "7bf7f3e4f011d74339591d0d437144c1579920fc34568a55260870f67d892b13",
+    ),
+    "gallop-bgm": Asset(
+        "vanishing-gallop-square-v1.aac", 372598,
+        "17d7f75b4d1d684f96968d63e4da72a5c6ec635c72b31e0bae38a8db769121a5",
+    ),
 }
+GROUPS = {"bgm": ("dog-bgm", "gallop-bgm"), "all": tuple(ASSETS)}
+# The original single-video interface stays available to existing callers.
+NAME, SIZE, SHA = ASSETS["video"]
+RAW = ASSETS["video"].raw
 DOWNLOAD_TIMEOUT = 60
 MAX_REDIRECTS = 5
 DOWNLOAD_HOSTS = {*RAW, "raw.githubusercontent.com", "raw.giteeusercontent.com"}
 
 
-def valid(path):
-    if not path.is_file() or path.stat().st_size != SIZE:
+def valid(path, asset=ASSETS["video"]):
+    if not path.is_file() or path.stat().st_size != asset.size:
         return False
-    return hashlib.sha256(path.read_bytes()).hexdigest() == SHA
+    return hashlib.sha256(path.read_bytes()).hexdigest() == asset.sha
 
 
 def install_curl():
@@ -83,7 +110,7 @@ def ensure_curl():
     return executable
 
 
-def python_request(target, pending):
+def python_request(target, pending, size):
     path = target.path or "/"
     if target.query:
         path += "?" + target.query
@@ -94,13 +121,13 @@ def python_request(target, pending):
             if response.status == 200:
                 with pending.open("xb") as out:
                     while chunk := response.read(256 * 1024):
-                        if out.tell() + len(chunk) > SIZE:
+                        if out.tell() + len(chunk) > size:
                             raise ValueError("Response exceeds reference size")
                         out.write(chunk)
             return response.status, response.getheader("Location")
 
 
-def curl_request(executable, target, pending):
+def curl_request(executable, target, pending, size):
     # Handle each hop here so curl and Python enforce the same redirect policy.
     cmd = [
         executable,
@@ -115,7 +142,7 @@ def curl_request(executable, target, pending):
         "--max-time",
         str(DOWNLOAD_TIMEOUT),
         "--max-filesize",
-        str(SIZE),
+        str(size),
         "--output",
         str(pending),
         "--write-out",
@@ -134,7 +161,7 @@ def curl_request(executable, target, pending):
     return int(status), location.strip()
 
 
-def download(url, pending, curl=None):
+def download(url, pending, size, curl=None):
     """Validate each HTTPS redirect, including signed Gitee query strings."""
     for _ in range(MAX_REDIRECTS + 1):
         target = urlsplit(url)._replace(fragment="")
@@ -146,9 +173,9 @@ def download(url, pending, curl=None):
         ):
             raise ValueError("Unexpected reference download URL")
         if curl:
-            status, location = curl_request(curl, target, pending)
+            status, location = curl_request(curl, target, pending, size)
         else:
-            status, location = python_request(target, pending)
+            status, location = python_request(target, pending, size)
         if status == 200:
             return
         if status not in (301, 302, 303, 307, 308):
@@ -159,11 +186,11 @@ def download(url, pending, curl=None):
     raise ValueError("Too many reference redirects")
 
 
-def fetch(host, path, curl=None):
+def fetch(host, path, asset, curl=None):
     with tempfile.TemporaryDirectory(dir=path.parent) as folder:
-        pending = Path(folder) / NAME
-        download(RAW[host], pending, curl)
-        if not valid(pending):
+        pending = Path(folder) / asset.name
+        download(asset.raw[host], pending, asset.size, curl)
+        if not valid(pending, asset):
             raise ValueError("Wrong size or SHA-256")
         # Publish the verified file atomically without replacing an existing file.
         if os.name == "nt":
@@ -172,10 +199,11 @@ def fetch(host, path, curl=None):
             os.link(pending, path)
 
 
-def ensure(workspace, language):
-    path = workspace.resolve() / "examples" / NAME
+def ensure(workspace, language, key="video"):
+    asset = ASSETS[key]
+    path = workspace.resolve() / "examples" / asset.name
     lang = language.lower().replace("_", "-")
-    hosts = list(RAW)
+    hosts = list(asset.raw)
     if lang in ("zh-cn", "zh-sg") or lang.split("-")[:2] == ["zh", "hans"]:
         hosts.reverse()
     result = {"path": str(path), "errors": {}, "attempts": []}
@@ -184,7 +212,7 @@ def ensure(workspace, language):
         path.parent.mkdir(parents=True, exist_ok=True)
         # Three Python attempts in total, followed by one curl attempt per mirror.
         for index, host in enumerate([*hosts, hosts[0], *hosts]):
-            if valid(path):
+            if valid(path, asset):
                 return dict(result, status="cached")
             if path.exists() or path.is_symlink():
                 raise FileExistsError("Local file differs. Preserve it and resolve the conflict first.")
@@ -198,7 +226,7 @@ def ensure(workspace, language):
             attempt = {"method": method, "source": host}
             result["attempts"].append(attempt)
             try:
-                fetch(host, path, curl)
+                fetch(host, path, asset, curl)
                 return dict(result, status="downloaded", source=host, method=method)
             except (OSError, HTTPException, ValueError, subprocess.SubprocessError) as error:
                 if isinstance(error, OSError) and error.filename is not None:
@@ -206,23 +234,30 @@ def ensure(workspace, language):
                 message = str(error) or type(error).__name__
                 attempt["error"] = message
                 result["errors"][host] = message
-        if valid(path):
+        if valid(path, asset):
             return dict(result, status="cached")
     except OSError as error:
         result["errors"]["local"] = str(error)
     return dict(
         result,
         status="manual",
-        instruction=f"Open either examples directory, select {NAME}, download it and save it to {path}",
+        instruction=f"Open either examples directory, select {asset.name}, download it and save it to {path}",
         urls=[f"https://{h}/{REPO}/tree/master/examples" for h in hosts],
     )
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--language", default="en", help="Use zh-Hans for a Simplified Chinese request.")
+    parser.add_argument("--asset", choices=(*ASSETS, *GROUPS), default="video",
+                        help="One example or a group. Defaults to the original video.")
     args = parser.parse_args()
-    info = ensure(args.workspace, args.language)
-    print(json.dumps(info))
-    raise SystemExit(int(info["status"] == "manual"))
+    keys = GROUPS.get(args.asset, (args.asset,))
+    results = {key: ensure(args.workspace, args.language, key) for key in keys}
+    print(json.dumps(results if args.asset in GROUPS else results[args.asset]))
+    return int(any(info["status"] == "manual" for info in results.values()))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
