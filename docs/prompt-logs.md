@@ -1742,3 +1742,193 @@ fe8d05e test: [原片]增加可指定次数的双站联网下载测试
 ```
 
 未执行 push，保留了你对 `docs/prompt-logs.md` 的修改。
+
+## Me
+
+```text
+奔跑的狗和奔跑的马，两个视频都新起两个不同的版本，两个版本都启用新的{video_title}：
+
+1. 1080x1080的 60FPS、15秒的 MP4；
+2. 1280x720的 60FPS、15秒的 MP4；
+
+并且两个都做 4:3、3:4、16:9 宽高比的1K分辨率的视频封面，画面内容你构思一下，要求字体清晰可见，主题鲜明，画面吸引人（流量高的作图方法，面向的对象是中国15-50岁的网民）
+```
+
+## AI
+
+我会用项目的 optical-illusion-video 技能沿用奔狗、奔马 v5 的动作和纹理，给四个新规格各建独立作品目录。封面会用 ImageGen 制作，先按每个动物一套、每套三种比例设计，并检查中文标题在缩略图里是否清楚。
+
+## Me
+
+```text
+很遗憾，我其实是想做竖版的 720x1280 分辨率的，1280x720 的版本保留，两个版本都再做 720x1280 分辨率，其他规格一样。封面复制之前的就行。
+```
+
+## AI
+
+抱歉，以后未经你明确要求，不再主动打包文件。本次临时压缩包已删除。
+
+两个竖版视频均已完成。
+
+| 作品 | 成片 | 制作记录 |
+|---|---|---|
+| 奔跑的狗 | [播放视频](output/vanishing-dog-portrait/vanishing-dog-portrait-v1.mp4) | [README](output/vanishing-dog-portrait/README.md) |
+| 奔跑的马 | [播放视频](output/vanishing-gallop-portrait/vanishing-gallop-portrait-v1.mp4) | [README](output/vanishing-gallop-portrait/README.md) |
+
+- **720×1280、9:16、60 FPS、15 秒。**
+- 均通过完整解码和循环衔接检查。
+- 三种比例的封面已原样复制。
+- 原有横版、方形版及历史资源全部保留。
+
+已提交本地 Git，未推送。
+
+## Me
+
+```text
+把这条经验写到所有语种的 README.md 和 skill，如果视频要发布到 x.com(twitter)或抖音、TikTok、小红书等手机视频平台，推荐使用 1:1 宽高比会获得更好的效果，如果是更偏PC端的平台，比如：哔哩哔哩(bilibili.com)，才使用 16:9 的宽高比，x.com 即使是PC端，由于其阅读页面的限制，也更适合使用 1:1 宽高比。并且要配上欢快、节奏鲜明的 BGM，才能获得更好的效果。
+
+在反推提示词里（更新第二版），包括所有地方的一句话要求（示例）的宽高比都改为 1:1，1080x1080 的规格。
+
+如果有拿不准的修改地方，可以询问我以后再改。
+```
+
+## AI
+
+已完成更新，涵盖全部 **12 种语言的 README、中英文技能和第二版反推提示词**。
+
+### 发布建议
+
+| 发布平台 | 推荐画幅 |
+|---|---|
+| X（Twitter），包括电脑端 | 1:1 |
+| 抖音、TikTok、小红书 | 1:1 |
+| 哔哩哔哩等偏电脑端的平台 | 16:9 |
+
+同时增加欢快、节奏鲜明的 BGM 建议，以及节拍匹配、音画同步和无缝循环检查。
+
+### 新版一句话要求
+
+> 一句话要求：帮我制作一个宽高比 1:1、分辨率 1080x1080、60 帧/秒、时长 15 秒的 MP4 视频，画面是一匹奔跑中的马，配上欢快、节奏鲜明的背景音乐。
+
+现行示例已统一更新。[第二版反推提示词](docs/reverse-prompt.md#v2) 也同步调整了方形取景和配乐制作要求。
+
+反推提示词首版及历史作品复现记录暂时保留原始规格。
+
+全部检查通过，已分三次提交本地 Git，未推送。
+
+## Me
+
+```text
+GPT-6.3-Astra能生成欢快、节奏鲜明的背景音乐吗？对1:1的奔马和奔狗分别加上BGM生成v2版，要求两首BGM不能相同。
+```
+
+## AI
+
+可以！这次通过程序化编曲和音色合成，分别创作了两首欢快、节奏鲜明的原创 BGM，并完成了两个方形视频的 v2 版本。
+
+| 作品 | 视频 | 独立 BGM |
+|---|---|---|
+| 奔跑的狗 v2 | [播放 MP4](output/vanishing-dog-square/vanishing-dog-square-v2.mp4) | [《晴天小步》](output/vanishing-dog-square/assets/v2/bgm.wav) |
+| 奔跑的马 v2 | [播放 MP4](output/vanishing-gallop-square/vanishing-gallop-square-v2.mp4) | [《逐风》](output/vanishing-gallop-square/assets/v2/bgm.wav) |
+
+### 两首配乐的区别
+
+| 特点 | 奔狗《晴天小步》 | 奔马《逐风》 |
+|---|---|---|
+| 风格 | 活泼、俏皮、轻松 | 明快、奔放、富有力量 |
+| 速度 | 120 BPM | 160 BPM |
+| 节拍 | 3/4 拍 | 4/4 拍 |
+| 主奏 | 马林巴琴、拨弦、口哨 | 钢琴、弦乐、鼓组 |
+| 调性 | C 大调 | D 大调 |
+
+两首 BGM 都根据动物的落脚时机加入了打击乐，并进行了首尾循环处理。
+
+**视频规格保持不变**，均为 1080×1080、60 FPS、15 秒，48 kHz 立体声。视频流哈希与 v1 完全一致，原有视错觉画面没有损失。
+
+已保留全部历史版本、独立音频、乐谱及生成脚本，完成本地 Git 提交，未打包、未推送。
+
+## Me
+
+```text
+这两首 BGM 都不行，只能说还行，要那种经典的欧美节奏欢快的流行电子音乐，短视频流行的热门BGM音乐。所有地方的一句话要求里都不要写添加BGM，但 skill 的生成选项里可以询问用户，BGM的制作方式：
+
+1. 由 Agent 生成并合成；
+2. 自行找配乐合成，你只管视频生成；
+
+重新生成音乐，并把 BGM 的方法和经验也整理到中英文版 skill 里。
+```
+
+## AI
+
+已重新制作两首原创电子舞曲，生成方形视频 **v3 版**，这次更偏向欧美流行电音和短视频热门 BGM 的风格。
+
+## 新版视频
+
+| 作品 | 视频 | 独立配乐 |
+|---|---|---|
+| 奔跑的狗 v3 | [播放 MP4](output/vanishing-dog-square/vanishing-dog-square-v3.mp4) | [《霓虹追球》](output/vanishing-dog-square/assets/v3/bgm.wav) |
+| 奔跑的马 v3 | [播放 MP4](output/vanishing-gallop-square/vanishing-gallop-square-v3.mp4) | [《极速升空》](output/vanishing-gallop-square/assets/v3/bgm.wav) |
+
+- **奔狗**采用 Disco House，128 BPM，切分贝斯、模拟人声切片，旋律轻快俏皮。
+- **奔马**采用 Eurodance，144 BPM，反拍低音、多层合成器，节奏更有冲击力。
+
+两首均为原创合成音乐，参考热门电音的编曲风格。视频画面保持原样，均已通过循环和音画同步检查。
+
+## 技能及文档更新
+
+已从全部 12 种语言的 README、双语技能和第二版反推提示词的一句话示例中移除配乐要求。
+
+技能新增第四项 **BGM 制作方式**。
+
+1. 由 Agent 生成音乐并合成到视频中。
+2. 用户自行寻找配乐并合成，Agent 只负责生成视频。
+
+同时整理了曲风选择、旋律设计、节拍计算、混音和循环验收经验。
+
+- [中文版配乐指南](skills/optical-illusion-video/references/bgm.md)
+- [英文版配乐指南](skills/optical-illusion-video-en/references/bgm.md)
+
+已保留所有历史版本，完成本地 Git 提交，未打包、未推送。
+
+## Me
+
+```text
+不一定是要电音，我给你两个 BGM 的参考 demo，AAC格式，不知道你能识别么。
+
+- `examples/vanishing-dog-square-v1.aac`
+- `examples/vanishing-gallop-square-v1.aac`
+
+帮我把这两个文件也提交到 git，并且也纳入下载 mp4 examples 的体系里，并更新中英文 skill；
+```
+
+## AI
+
+可以识别 AAC，两首 BGM 我都完整试听了。现在更清楚你想要的音乐风格了。
+
+| 参考音乐 | 估算速度 | 听感特点 |
+|---|---:|---|
+| [奔狗 BGM](examples/vanishing-dog-square-v1.aac) | 120 BPM | 吉他切分、弹跳贝斯、明亮的铜管式旋律 |
+| [奔马 BGM](examples/vanishing-gallop-square-v1.aac) | 125 BPM | 重复的低音动机、拨弦、富有层次的鼓组 |
+
+两首都带有明显的 Funk、Disco 式律动，重点是**节奏感、旋律记忆点和乐器之间的配合**，不必限定为电子音乐。
+
+### 已完成更新
+
+- 两个 AAC 原文件已提交至 Git。
+- 纳入 MP4 共用的示例下载、缓存、SHA-256 校验及双站回退体系。
+- 中英文技能增加配乐参考和试听分析方法，技能包不重复存储音频。
+- 更新中英文 README、AGENTS.md 和相关测试。
+- 全部 18 项离线测试通过。
+
+相关文档：[中文示例下载策略](skills/optical-illusion-video/examples/running-dog.md) · [中文配乐指南](skills/optical-illusion-video/references/bgm.md) · [英文配乐指南](skills/optical-illusion-video-en/references/bgm.md)
+
+已完成三次本地 Git 提交，未推送。AAC 远端下载需要等你推送后才能实测。
+
+## Me
+
+```text
+
+```
+
+
+
