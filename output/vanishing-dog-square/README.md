@@ -2,6 +2,34 @@
 
 [作品索引](../README.md) · [原作 v5](../vanishing-dog/source/v5/README.md) · [沿用分镜](../vanishing-dog/analysis/v5/rig-board.png) · [720p 横版](../vanishing-dog-720p/README.md)
 
+## v4 原创放克配乐《街角巡游》
+
+```text
+$optical-illusion-video
+把 vanishing-dog-square 的方形视频迭代到 v4，保持 1080x1080、60 帧/秒、15 秒，保留原画面、步态、循环及全部历史版本。
+
+配乐方式选 1，由 Agent 创作并合成。参考 examples/vanishing-dog-square-v1.aac 的配器、律动和段落变化，让切分吉他与铜管短句互相应答。
+```
+
+乐曲速度为 120 BPM。前两拍用贝斯、小鼓和模拟刮碟声起句，接七个四拍小节。铜管奏出主旋律，吉他在空隙里应答。共 30 拍，正好循环 15 秒。随机种子为 445。所有音色均由脚本合成，未采样参考录音。
+
+[参考音频](../../examples/vanishing-dog-square-v1.aac) · [乐谱](source/v4/score.py) · [音色与混音](../groove.py) · [合成与验收](../soundtrack.py) · [配乐方法](../../skills/optical-illusion-video/references/bgm.md)
+
+本地视频为 `vanishing-dog-square-v4.mp4`，配乐为 `assets/v4/bgm.wav`。从仓库根目录运行以下命令。合成只需 v1 无声画面和脚本，已有成片会跳过生成并直接验收。
+
+```powershell
+$s = 'skills/optical-illusion-video/scripts'
+$py = (python -B "$s/preflight.py" | ConvertFrom-Json).python
+$d = 'output/vanishing-dog-square'
+if (!(Test-Path "$d/vanishing-dog-square-v1.mp4")) { & $py -B output/render_variant.py "$d/source/v1/camera.json" }
+$m = "$d/vanishing-dog-square-v4.mp4"
+if (!(Test-Path $m)) { & $py -B "$d/source/v4/score.py" }
+& $py -B "$s/verify.py" $m --size 1080x1080 --fps 60 --seconds 15
+ffmpeg -hide_banner -i $m -vn -af ebur128=peak=true -f null -
+```
+
+已完整解码 900 帧，视频流哈希与 v1 至 v3 一致。音视频均从零开始、持续 15 秒，音频为 48 kHz 双声道 AAC。综合响度 −11.9 LUFS，真峰值 −2.2 dBTP。已试听单声道混音和首尾衔接。视频流哈希和音轨信息见本地 `analysis/v4/audio.json`。
+
 ## v3 原创电子舞曲《霓虹追球》
 
 ```text
