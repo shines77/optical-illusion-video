@@ -2,6 +2,29 @@
 
 [作品索引](../README.md) · [原作 v5](../vanishing-dog/source/v5/README.md) · [沿用分镜](../vanishing-dog/analysis/v5/rig-board.png) · [720p 横版](../vanishing-dog-720p/README.md)
 
+## v5 配乐《街角小跑》待试听确认
+
+```text
+$optical-illusion-video
+为 vanishing-dog-square 的 1:1 方形视频制作 v5 配乐。沿用 1080x1080、60 帧/秒、15 秒的循环画面。
+
+尽量接近 examples/vanishing-dog-square-v1.aac 的听感，先单独生成完整音乐给我试听，等我确认后再合成到视频中。
+```
+
+120 BPM，前 3 拍用贝斯、小鼓和刮碟声起句，接 6 小节与 3 拍回转。缩短铜管尾音，留出吉他应答和鼓点间隙。种子 586。根据参考的频段电平调整混音，未使用原录音片段。
+
+[参考音频](../../examples/vanishing-dog-square-v1.aac) · [候选乐谱](source/v5/score.py) · [试听导出](../preview_music.py) · [基础音频函数](../soundtrack.py)
+
+从仓库根目录运行。仅需 Python 和 NumPy，无需视频或示例文件。已有同名音频时保留原件。
+
+```powershell
+$d = 'output/vanishing-dog-square'
+if (!(Test-Path "$d/assets/v5/bgm-03.wav")) { python -B "$d/source/v5/score.py" }
+Get-FileHash -Algorithm SHA256 "$d/assets/v5/bgm-03.wav"
+```
+
+本地试听文件 `assets/v5/bgm-03.wav` 为 48 kHz、16 位双声道 WAV，每声道 720000 个采样。已试听全曲与首尾衔接，综合响度 −10.3 LUFS，真峰值 −1.9 dBTP。当前文件 SHA-256 为 `77f13e683b5a0b5e13d82240e6f42d82fbd889505619facdb18cb152e38cc293`。尚未制作 v5 视频。确认后直接使用选定的 WAV，继续同一版号。
+
 ## v4 原创放克配乐《街角巡游》
 
 ```text
