@@ -65,6 +65,16 @@ class ReferenceTest(unittest.TestCase):
         other = ROOT / "skills/optical-illusion-video-en/scripts"
         self.assertEqual((other / "ensure_reference.py").read_bytes(), Path(ref.__file__).read_bytes())
 
+    def test_example_catalog_matches_checkout_and_policies(self):
+        for asset in ref.ASSETS.values():
+            self.assertTrue(ref.valid(ROOT / "examples" / asset.name, asset))
+            for package in ("optical-illusion-video", "optical-illusion-video-en"):
+                base = ROOT / "skills" / package / "examples"
+                policy = (base / "running-dog.md").read_text(encoding="utf8")
+                self.assertFalse((base / asset.name).exists())
+                for value in (asset.name, str(asset.size), asset.sha, *asset.raw.values()):
+                    self.assertIn(value, policy)
+
     def test_music_download_mirrors_cache_and_size_limit(self):
         for key, lang, first in (("dog-bgm", "zh-Hans", "gitee.com"), ("gallop-bgm", "en", "github.com")):
             with self.subTest(key=key):

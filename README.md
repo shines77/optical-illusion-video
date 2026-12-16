@@ -45,7 +45,11 @@ $optical-illusion-video
 
 配乐方式可单独选择。可以让 Agent 生成音乐并合成到视频中，也可以只生成视频，由你自行选曲和合成。
 
-建议配上欢快、节奏鲜明的背景音乐（BGM）。让重拍呼应脚爪或马蹄落地的瞬间，循环时保持节拍连贯。
+试听参考（AAC） · [奔狗](examples/vanishing-dog-square-v1.aac) · [奔马](examples/vanishing-gallop-square-v1.aac)
+
+两首示例与 MP4 共用工作区 `examples/`。选择 Agent 配乐或想试听时，按[示例下载策略](skills/optical-illusion-video/examples/running-dog.md)用 `--asset bgm` 准备两首 AAC。用户自行配乐时可跳过。参考文件的 v1 编号独立于成片版本。
+
+建议选择欢快、节奏鲜明的背景音乐（BGM）。吉他切分、弹跳的贝斯或鼓组的收放都能带出律动。可对照[配乐指南](skills/optical-illusion-video/references/bgm.md)听两首参考的差异，让重拍呼应落脚动作，循环时保持节拍连贯。
 
 ## 从骨骼分镜到成片
 

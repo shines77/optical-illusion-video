@@ -9,6 +9,23 @@
 
 A one-line visual example does not select music. Reuse any explicit choice.
 
+## Listen before choosing a genre
+
+Use the [shared example policy](../examples/running-dog.md) to prepare the files. Prioritize the user's current reference. The AAC files are independent listening examples. Their v1 label identifies the references, separate from the silent v1 movies and later original scores.
+
+| Workspace file | Listening cues |
+| --- | --- |
+| `examples/vanishing-dog-square-v1.aac` | About 120 BPM. Short guitar-like syncopations interlock with bass. A drum fill brings in bright brass-like phrases. Listen for rests and call-and-response. |
+| `examples/vanishing-gallop-square-v1.aac` | About 125 BPM. A springy bass figure answers clipped plucked notes. The arrangement thins around 7–8 seconds before the drums fill out in the second half. |
+
+Both files are stereo AAC-LC at 44.1 kHz. Tempos are onset-based estimates and timbres are listening impressions. Compare the opening, transitions and ending for groove, bass, lead and space. Funk or disco syncopation can convey a cheerful mood. Plan a new phrase around the target duration even if the reference does not loop cleanly.
+
+If a player cannot open AAC directly, decode a temporary WAV for listening and keep the original. Substitute the actual input and diagnostic path. State when only metadata was inspected.
+
+```sh
+ffmpeg -v error -xerror -n -i examples/vanishing-dog-square-v1.aac -c:a pcm_s16le preview.wav
+```
+
 ## Start with a two-bar hook
 
 - Identify the sound first. A lilting waltz and four-on-the-floor dance pop can both feel cheerful. For a short Western dance-pop clip, introduce drums, bass and a singable hook immediately. Repeat the rhythm with a change in register or ending. Matching every footfall alone may miss the requested style.

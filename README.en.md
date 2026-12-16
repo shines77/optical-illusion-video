@@ -39,7 +39,11 @@ For motion illusions on mobile feeds such as X (Twitter, x.com), Douyin, TikTok 
 
 Choose music separately. The agent can compose and mix the soundtrack, or deliver video only so you can select and add your own music.
 
-Choose upbeat background music (BGM) with a clear beat. Match strong beats to paw or hoof strikes and keep the rhythm steady across the loop.
+Listen to the AAC references · [Running dog](examples/vanishing-dog-square-v1.aac) · [Galloping horse](examples/vanishing-gallop-square-v1.aac)
+
+The tracks share the workspace’s `examples/` folder with the MP4. For agent-produced music or a preview, use `--asset bgm` under the [example download policy](skills/optical-illusion-video-en/examples/running-dog.md). Skip this step if you handle music yourself. Reference IDs are independent of movie revisions.
+
+Choose upbeat background music (BGM) with a clear beat. Guitar syncopation, a springy bass line or a change in drum intensity can all create a groove. Compare the [listening notes](skills/optical-illusion-video-en/references/bgm.md), match accents to footfalls and keep the rhythm steady across the loop.
 
 ## From rig to video
 

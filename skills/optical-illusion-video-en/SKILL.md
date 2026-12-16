@@ -27,7 +27,9 @@ $py = $envInfo.python
 
 The default check attempts to supply missing NumPy, OpenCV, FFmpeg, ffprobe and H.264 encoding support. It reuses a working environment or creates a virtual environment in the user cache for Python packages. Use the returned `$py` throughout. Refresh PATH and check again if needed. Install any additional dependencies for the selected technique. If permissions, connectivity or authorization prevent installation, explain what is missing and complete independent work. Use `--check-only` for a read-only check. Environment setup does not confirm a revision.
 
-On first use in each workspace, follow the [running dog download policy](examples/running-dog.md) before showing the brief. Set `$language` from the user's prompt to `zh-Hans` for Simplified Chinese, otherwise `en` (also when uncertain). Run `& $py -B "$s/ensure_reference.py" --language $language` at the workspace root. Reuse the verified local file. Only check for curl after three failed Python attempts, installing it if missing. For `manual`, show both `examples/` directory links, the filename and the absolute destination. This setup does not start production.
+On first use in each workspace, follow the [MP4 and AAC example policy](examples/running-dog.md) before showing the brief. Set `$language` from the user's prompt to `zh-Hans` for Simplified Chinese, otherwise `en` (also when uncertain). Run `& $py -B "$s/ensure_reference.py" --language $language` at the workspace root. Reuse the verified local file. Only check for curl after three failed Python attempts, installing it if missing. For `manual`, show both `examples/` directory links, the filename and the absolute destination. This setup does not start production.
+
+For agent-produced music or a request to preview demos, run `& $py -B "$s/ensure_reference.py" --language $language --asset bgm` in the same workspace to verify or fetch both AAC tracks. Select `dog-bgm` or `gallop-bgm` for one track. Inspect each group result and link the available local files. Skip audio setup for user-managed music or a silent video.
 
 ## Collect the brief and confirm the revision
 
@@ -40,7 +42,7 @@ Read the request and conversation first. Discover image tools as described below
    1. Have the agent create the music and mix it into the video.
    2. I will find and add my own music. Have the agent produce the video only.
 
-In the brief and when troubleshooting motion camouflage, link to the verified workspace file `examples/GPT-6.3-Astra-running-dog.mp4` when available. Explain that the animal appears during playback and dissolves into texture when paused. Invite the user to describe another illusion. Keep all videos outside the skill. Save trials and finished videos in their own `output/{video_title}/` folders. Examples may include storyboards and scripts.
+In the brief and when troubleshooting motion camouflage, link to the verified workspace file `examples/GPT-6.3-Astra-running-dog.mp4` when available. Explain that the animal appears during playback and dissolves into texture when paused. Invite the user to describe another illusion. Keep reference audio and video outside the skill. Save trials and finished videos in their own `output/{video_title}/` folders. Examples may include storyboards and scripts.
 
 When no requirements are supplied, end the reply with the exact example below, after all questions, reference links and available models. For an incomplete brief, ask only about missing items and optionally finish with the same example. Append nothing after it. These example settings and the horse do not establish defaults.
 
@@ -59,7 +61,7 @@ Include relevant recommendations under video settings. Honor explicit choices ab
 - Recommend **1:1**, for example **1080x1080**, for mobile feeds on X (Twitter, x.com), Douyin, TikTok and Xiaohongshu. Prefer square on desktop X as well because the reading column limits the display width. Recommend **16:9** landscape for viewing primarily on computers, for example on Bilibili (bilibili.com).
 - When adapting a motion illusion to a square frame, check the bounds over the entire motion cycle. Scale the subject uniformly and extend the continuous texture above and below to preserve the head, tail and limbs.
 - Keep music out of the one-line example. If the choice is unclear, ask alongside the other settings. For user-managed music, silence or video only, deliver a video without an audio track. Skip music search, generation and mixing. An explicit request to generate and add music selects option 1.
-- For agent-produced music, follow [soundtrack production and checks](references/bgm.md) for genre, opening hook, tempo and looping. When replacing only music, copy the original video stream and replace its audio in a new revision.
+- For agent-produced music, listen to the user’s reference or the workspace AAC demos first. Follow [soundtrack production and checks](references/bgm.md) for genre, opening hook, tempo and looping. Use timbre, groove and changes in arrangement to guide the style. Do not assume electronic music or use a demo recording as the final soundtrack by default. When replacing only music, copy the original video stream and replace its audio in a new revision.
 
 ## Discover image generation options
 

@@ -14,7 +14,7 @@
 ## 架构设计与项目目录
 
 - [中文技能](skills/optical-illusion-video/SKILL.md) 与 [纯英文技能](skills/optical-illusion-video-en/SKILL.md) 可独立使用。同步维护元数据、入口、脚本和示例，英文包内的说明和提示使用英文。
-- 项目文档使用仓库根目录的 [原始样片](examples/GPT-6.3-Astra-running-dog.mp4)。[中文下载策略](skills/optical-illusion-video/examples/running-dog.md) 与 [英文下载策略](skills/optical-illusion-video-en/examples/running-dog.md) 共用工作区原片，技能包不附视频。
+- 工作区 [examples](examples/) 统一存放[奔狗原片](examples/GPT-6.3-Astra-running-dog.mp4)、[奔狗配乐](examples/vanishing-dog-square-v1.aac)和[奔马配乐](examples/vanishing-gallop-square-v1.aac)。[中文下载策略](skills/optical-illusion-video/examples/running-dog.md)与[英文下载策略](skills/optical-illusion-video-en/examples/running-dog.md)共用根目录文件，技能包不附媒体。
 - [作品与版本索引](output/README.md) 记录归档规则。每次迭代同步索引与作品 README 的调用提示词、复现命令和状态，保留历史版本。
 - 按 [.gitignore](.gitignore) 提交每版源码、必要参数和选定分镜。成片、试片、可重建素材与一般诊断仅保留在本地。
 
@@ -26,12 +26,13 @@
 $s = 'skills/optical-illusion-video/scripts'
 python -B "$s/preflight.py" --check-only
 python -B tests/test_reference.py
+python -B "$s/ensure_reference.py" --language zh-Hans --asset all
 python -B "$s/version.py" vanishing-dog
 python -B "$s/plan_loop.py" --seconds 15 --fps 60 --period 168.8
 ```
 
-- [原片离线测试](tests/test_reference.py) 覆盖两包一致性、60 秒超时、两站跳转、校验复用、3 次 Python 失败后按需安装 curl 和手动下载入口。
-- [原片联网测试](tests/test_reference_live.py) 单独运行 `python -B tests/test_reference_live.py --count 2 --mode both`。每站每模式各测 2 次，合计 8 轮。默认每站 4 次，`python` 走正常流程，`curl` 模拟 3 次 Python 失败后真实下载，`both` 两项都跑。模拟兜底需已有 curl。跨站回退不计为首选站成功。
+- [示例离线测试](tests/test_reference.py) 覆盖两包一致性、60 秒超时、两站跳转、MP4 与 AAC 校验复用及冲突保护、3 次 Python 失败后按需安装 curl 和手动下载入口。
+- [示例联网测试](tests/test_reference_live.py) 默认只测 MP4，增加 `--asset bgm` 测两首 AAC，`--asset all` 测三份素材。单独运行 `python -B tests/test_reference_live.py --count 2 --mode both`。每份素材每站每模式各测 2 次，合计 8 轮。默认每站 4 次，`python` 走正常流程，`curl` 模拟 3 次 Python 失败后真实下载，`both` 两项都跑。模拟兜底需已有 curl。跨站回退不计为首选站成功。
 - 预留版本、分析参考片、检查成片的命令见 [技能主流程](skills/optical-illusion-video/SKILL.md)。区分规格检查、逐帧分析与实际观看结果。
 
 ## 项目文档
@@ -39,6 +40,7 @@ python -B "$s/plan_loop.py" --seconds 15 --fps 60 --period 168.8
 详细说明按需放入 `docs/`，此处保留索引和简短介绍。
 
 - [简体中文首页](README.md) 和 [英文首页](README.en.md) 随日常变更同步更新。其余十种语言在阶段性定稿时统一更新。每页保留标题下的徽章、语言栏和项目仓库链接，当前语言不加链接。
+- [配乐制作与验收](skills/optical-illusion-video/references/bgm.md)说明两首 AAC 的试听要点、自行配乐与 Agent 制作的分工。
 - [局部纹理绑定](skills/optical-illusion-video/references/skeletal-animation.md)、[定长骨骼及接地检查](skills/optical-illusion-video/references/gallop-v4.md) 与 [奔马 v5 分层和蹄端取样](skills/optical-illusion-video/references/gallop-v5.md) 说明奔马示例和复现方法。
 - [奔狗 v2–v5](skills/optical-illusion-video/references/running-dog.md) 说明分层贴图、斜切笔触、承重与静帧检查，附 v4 和 v5 重建命令。默认无缝循环，时长与速度冲突时按技能流程先确认取舍。
 - [原始需求](docs/project-prompt.md) 与 [提示词历史](docs/prompt-logs.md) 供按需追溯，历史名称和路径保持原样。
