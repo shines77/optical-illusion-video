@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | [日本語](README.ja.md) | 한국어 | [Tiếng Việt](README.vi.md) |
 
@@ -31,13 +31,17 @@ $optical-illusion-video-en
 달리는 말을 주제로 화면비 1:1, 해상도 1080x1080, 초당 60프레임, 길이 15초의 MP4 동영상을 만들어 주세요.
 ```
 
-스킬 이름만 입력해도 됩니다. 에이전트가 **효과와 동작, 영상 사양, 이미지 생성 도구와 모델**을 묻고 참고 영상과 선택지를 보여 준 뒤 작품명과 버전을 확인합니다. MCP나 다른 스킬을 지정하거나 이미지 생성을 생략할 수 있습니다. 동작을 먼저 검토하려면 “뼈대 스토리보드를 먼저 보여 주고 승인 후 렌더링해 주세요”라고 덧붙이세요.
+스킬 이름만 입력해도 됩니다. 에이전트가 **효과와 동작, 영상 사양, 이미지 생성 도구와 모델, 배경 음악 제작 방식**을 묻고 참고 영상과 선택지를 보여 준 뒤 작품명과 버전을 확인합니다. MCP나 다른 스킬을 지정하거나 이미지 생성을 생략할 수 있습니다. 동작을 먼저 검토하려면 “뼈대 스토리보드를 먼저 보여 주고 승인 후 렌더링해 주세요”라고 덧붙이세요.
 
 ## 게시할 플랫폼에 맞는 화면비와 음악
 
 X(트위터, x.com), 더우인(Douyin), TikTok, 샤오홍슈(Xiaohongshu) 등의 모바일 피드에 이런 착시 영상을 게시할 때는 **1:1** 정사각형 화면을 권장합니다. X는 PC에서도 게시물 영역의 폭이 제한되어 있어 정사각형 화면에서 달리는 동물이 더 크게 보입니다. 비리비리(Bilibili, bilibili.com)처럼 주로 PC로 시청하는 이용자를 대상으로 한다면 **16:9** 가로 화면을 권장합니다.
 
-음악 제작 방식은 따로 선택할 수 있습니다. 에이전트에게 작곡과 영상 합성을 맡기거나 영상만 받아 직접 음악을 골라 넣을 수 있습니다.
+에이전트가 음악을 만들면 먼저 각 곡을 처음부터 끝까지 들어볼 수 있습니다. 승인한 곡만 영상에 추가합니다. 오디오 트랙이 없는 영상을 받아 직접 음악을 넣어도 됩니다.
+
+AAC · [달리는 개](examples/vanishing-dog-square-v1.aac) · [질주하는 말](examples/vanishing-gallop-square-v1.aac) · [음악 제작 가이드](skills/optical-illusion-video-en/references/bgm.md)
+
+[다운로드 안내](skills/optical-illusion-video-en/examples/running-dog.md)에 따라 `--asset bgm`으로 AAC 두 곡을 받습니다. 에이전트가 음악을 만들 때는 사전 점검에 `--with-audio`를 추가해 AAC 인코더를 확인합니다. 예시 음원의 v1은 영상 버전과 별개입니다.
 
 박자가 뚜렷하고 경쾌한 배경 음악(BGM)을 선택하세요. 개의 발이나 말발굽이 땅에 닿는 순간을 강박에 맞추고 반복 재생 시에도 박자가 자연스럽게 이어지도록 하세요.
 
@@ -84,4 +88,6 @@ output/
 
 ## 라이선스
 
-[shines77](mailto:gz_shines@msn.com)의 프로젝트이며 [MIT 라이선스](LICENSE)를 따릅니다.
+[shines77](mailto:gz_shines@msn.com)의 코드와 문서에는 [MIT 라이선스](LICENSE)가, 두 AAC 파일에는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 라이선스가 적용됩니다. 참고용 MP4의 모든 권리는 원 권리자에게 있으며 이 프로젝트는 별도의 사용 허가를 부여하지 않습니다.
+
+[미디어 이용 조건](examples/README.md) · [변경 이력](CHANGELOG.md)

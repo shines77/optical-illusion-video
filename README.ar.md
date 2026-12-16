@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | العربية | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
 
@@ -31,13 +31,17 @@ $optical-illusion-video-en
 أنشئ فيديو MP4 مدته 15 ثانية لحصان يعدو بنسبة عرض إلى ارتفاع 1:1 وبدقة 1080x1080 وبمعدل 60 إطارًا في الثانية.
 ```
 
-يمكنك إدخال اسم المهارة فقط. سيسألك الوكيل عن **التأثير والحركة وإعدادات الفيديو وأدوات توليد الصور**، ويعرض الفيديو المرجعي والخيارات ثم يؤكد معك العنوان والإصدار. يمكنك اختيار MCP أو مهارة أخرى أو الاستغناء عن توليد الصور. لمراجعة الحركة أضف «اعرض عليّ لوحة وضعيات الهيكل العظمي أولًا وانتظر موافقتي قبل التصيير».
+يمكنك إدخال اسم المهارة فقط. سيسألك الوكيل عن **التأثير والحركة وإعدادات الفيديو وأدوات توليد الصور ومن سيتولى إعداد الموسيقى**، ويعرض الفيديو المرجعي والخيارات ثم يؤكد معك العنوان والإصدار. يمكنك اختيار MCP أو مهارة أخرى أو الاستغناء عن توليد الصور. لمراجعة الحركة أضف «اعرض عليّ لوحة وضعيات الهيكل العظمي أولًا وانتظر موافقتي قبل التصيير».
 
 ## أبعاد الفيديو والموسيقى عند النشر
 
 لنشر هذا النوع من الخدع البصرية على منصات يتصفحها الجمهور غالبًا بالهاتف مثل X (تويتر، x.com) وDouyin وTikTok وXiaohongshu، نوصي بإطار مربّع **1:1**. حتى على الحاسوب، يظل عرض عمود القراءة في X محدودًا، فيظهر الحيوان بحجم أكبر داخل الإطار المربّع. إذا كان جمهورك يشاهد الفيديو أساسًا على الحاسوب، كما في Bilibili (bilibili.com)، فنوصي بإطار أفقي **16:9**.
 
-يمكنك اختيار طريقة إضافة الموسيقى بشكل مستقل. اطلب من الوكيل تأليف الموسيقى ودمجها مع الفيديو، أو اطلب الفيديو فقط لتختار الموسيقى وتضيفها بنفسك.
+إذا تولّى الوكيل تأليف الموسيقى، فسيتيح لك الاستماع إلى كل مقطوعة كاملة قبل إضافتها إلى الفيديو بعد موافقتك عليها. يمكنك أيضًا طلب فيديو بلا مسار صوتي وإضافة الموسيقى بنفسك.
+
+AAC · [كلب يركض](examples/vanishing-dog-square-v1.aac) · [حصان يعدو](examples/vanishing-gallop-square-v1.aac) · [دليل الموسيقى](skills/optical-illusion-video-en/references/bgm.md)
+
+استخدم `--asset bgm` للحصول على ملفّي AAC وفق [دليل التنزيل](skills/optical-illusion-video-en/examples/running-dog.md). إذا أعدّ الوكيل الموسيقى، فأضف `--with-audio` إلى الفحص الأولي للتحقق من توفر مُرمّز AAC. رقم v1 للعينات مستقل عن إصدارات الفيديو.
 
 اختر موسيقى خلفية (BGM) مرحة ذات إيقاع واضح. زامن النبضات القوية مع لحظات ملامسة أقدام الكلب أو حوافر الحصان للأرض، وحافظ على استمرارية الإيقاع عند تكرار الفيديو.
 
@@ -84,4 +88,6 @@ output/
 
 ## الترخيص
 
-مشروع [shines77](mailto:gz_shines@msn.com) متاح بموجب [ترخيص MIT](LICENSE).
+يتيح [shines77](mailto:gz_shines@msn.com) الشيفرة والوثائق بموجب [ترخيص MIT](LICENSE). يخضع ملفّا AAC لترخيص [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). يحتفظ صاحب الحقوق الأصلي بجميع حقوق فيديو MP4 المرجعي، ولا يمنح المشروع ترخيصًا إضافيًا له.
+
+[حقوق الوسائط](examples/README.md) · [سجل التغييرات](CHANGELOG.md)

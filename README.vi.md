@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | Tiếng Việt |
 
@@ -31,13 +31,17 @@ $optical-illusion-video-en
 Hãy tạo video MP4 dài 15 giây về một con ngựa phi nước đại, tỷ lệ 1:1, độ phân giải 1080x1080 và tốc độ 60 khung hình mỗi giây.
 ```
 
-Bạn cũng có thể chỉ nhập tên kỹ năng. Tác nhân sẽ hỏi về **hiệu ứng và hành động, thông số video, công cụ và mô hình tạo ảnh**, giới thiệu video tham khảo cùng các lựa chọn rồi xác nhận tên và phiên bản. Bạn có thể chọn MCP, kỹ năng khác hoặc bỏ qua bước tạo ảnh. Để xem trước chuyển động, hãy thêm “Cho tôi xem bảng phân cảnh bộ xương và chờ tôi duyệt trước khi kết xuất”.
+Bạn cũng có thể chỉ nhập tên kỹ năng. Tác nhân sẽ hỏi về **hiệu ứng và hành động, thông số video, công cụ tạo ảnh và người phụ trách nhạc nền**, giới thiệu video tham khảo cùng các lựa chọn rồi xác nhận tên và phiên bản. Bạn có thể chọn MCP, kỹ năng khác hoặc bỏ qua bước tạo ảnh. Để xem trước chuyển động, hãy thêm “Cho tôi xem bảng phân cảnh bộ xương và chờ tôi duyệt trước khi kết xuất”.
 
 ## Tỷ lệ khung hình và nhạc nền khi đăng video
 
 Khi đăng video ảo giác kiểu này lên các nền tảng thường được xem trên điện thoại như X (Twitter, x.com), Douyin, TikTok và Xiaohongshu, bạn nên chọn khung hình vuông **1:1**. Ngay cả trên máy tính, cột hiển thị bài viết của X vẫn có chiều rộng hạn chế nên khung hình vuông giúp con vật đang chạy hiện lên lớn hơn. Nếu khán giả chủ yếu xem trên máy tính, chẳng hạn như trên Bilibili (bilibili.com), bạn nên chọn khung hình ngang **16:9**.
 
-Bạn có thể chọn riêng cách thêm nhạc. Tác nhân có thể sáng tác và ghép nhạc vào video, hoặc chỉ tạo video để bạn tự chọn và ghép nhạc.
+Nếu tác nhân sáng tác nhạc, bạn sẽ được nghe trọn từng bản trước. Tác nhân chỉ ghép bản nhạc vào video sau khi bạn duyệt. Bạn cũng có thể nhận video không có âm thanh để tự ghép nhạc.
+
+AAC · [Chó chạy](examples/vanishing-dog-square-v1.aac) · [Ngựa phi](examples/vanishing-gallop-square-v1.aac) · [Hướng dẫn làm nhạc](skills/optical-illusion-video-en/references/bgm.md)
+
+Dùng `--asset bgm` để lấy hai bản AAC theo [hướng dẫn tải](skills/optical-illusion-video-en/examples/running-dog.md). Nếu tác nhân phụ trách phần nhạc, hãy thêm `--with-audio` khi kiểm tra môi trường để xác nhận có bộ mã hóa AAC. Số v1 của bản mẫu độc lập với phiên bản video.
 
 Hãy chọn nhạc nền (BGM) vui tươi với nhịp điệu rõ ràng. Căn phách mạnh vào lúc chân chó hoặc móng ngựa chạm đất và giữ nhịp liền mạch khi video lặp lại.
 
@@ -84,4 +88,6 @@ output/
 
 ## Giấy phép
 
-Dự án của [shines77](mailto:gz_shines@msn.com) theo [giấy phép MIT](LICENSE).
+Mã nguồn và tài liệu của [shines77](mailto:gz_shines@msn.com) dùng [giấy phép MIT](LICENSE). Hai tệp AAC dùng giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Chủ sở hữu gốc giữ mọi quyền đối với video MP4 tham khảo. Dự án không cấp thêm quyền sử dụng video này.
+
+[Quyền sử dụng nội dung](examples/README.md) · [Nhật ký thay đổi](CHANGELOG.md)

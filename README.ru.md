@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | Русский | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
 
@@ -31,13 +31,17 @@ $optical-illusion-video-en
 Создай 15-секундное видео MP4 со скачущей лошадью в формате 1:1 (1080x1080) при 60 кадрах в секунду.
 ```
 
-Можно указать только имя навыка. Агент спросит об **эффекте и движении, параметрах видео и инструментах генерации изображений**, покажет исходный ролик и варианты, затем согласует название и версию. Можно использовать MCP, другой навык или обойтись без генерации изображений. Для проверки поз добавьте «Сначала покажи раскадровку скелета и дождись моего согласия на рендеринг».
+Можно указать только имя навыка. Агент спросит об **эффекте и движении, параметрах видео, инструментах генерации изображений и выборе музыки**, покажет исходный ролик и варианты, затем согласует название и версию. Можно использовать MCP, другой навык или обойтись без генерации изображений. Для проверки поз добавьте «Сначала покажи раскадровку скелета и дождись моего согласия на рендеринг».
 
 ## Формат кадра и музыка для публикации
 
 Для таких иллюзий в мобильных лентах X (Twitter, x.com), Douyin, TikTok и Xiaohongshu рекомендуем квадратный кадр **1:1**. Даже на компьютере ширина ленты X ограничена, поэтому в квадратном кадре бегущее животное выглядит крупнее. Если зрители смотрят видео в основном на компьютере, например на Bilibili (bilibili.com), рекомендуем горизонтальный формат **16:9**.
 
-Музыку можно выбрать отдельно. Агент может сочинить её и наложить на видео или подготовить только видео, чтобы вы сами выбрали и добавили музыку.
+Если музыку создаёт агент, он сначала предоставит полные записи для прослушивания. Каждый трек попадёт в видео только после вашего одобрения. Можно также получить видео без звуковой дорожки и добавить музыку самостоятельно.
+
+AAC · [Бегущая собака](examples/vanishing-dog-square-v1.aac) · [Скачущая лошадь](examples/vanishing-gallop-square-v1.aac) · [Руководство по музыке](skills/optical-illusion-video-en/references/bgm.md)
+
+Загрузите оба трека AAC с помощью `--asset bgm` по [инструкции](skills/optical-illusion-video-en/examples/running-dog.md). Если музыку создаёт агент, добавьте `--with-audio` при проверке зависимостей для проверки кодировщика AAC. Индекс v1 у примеров не связан с версиями видео.
 
 Подберите бодрую фоновую музыку (BGM) с чётким ритмом. Совместите сильные доли с моментами касания земли лапами или копытами и проверьте, что при повторе ритм не сбивается.
 
@@ -84,4 +88,6 @@ output/
 
 ## Лицензия
 
-Проект [shines77](mailto:gz_shines@msn.com) распространяется по [лицензии MIT](LICENSE).
+Код и документация [shines77](mailto:gz_shines@msn.com) доступны по [лицензии MIT](LICENSE). Два файла AAC распространяются по лицензии [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Все права на образец MP4 сохраняет первоначальный правообладатель. Проект не предоставляет дополнительной лицензии на видеозапись.
+
+[Права на медиафайлы](examples/README.md) · [История изменений](CHANGELOG.md)

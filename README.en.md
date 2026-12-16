@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | [简体中文](README.md) | [繁體中文](README.zh-TW.md) | English | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
 
@@ -31,17 +31,17 @@ $optical-illusion-video-en
 Make a 15-second MP4 of a galloping horse in 1:1 at 1080x1080 and 60 fps.
 ```
 
-Or invoke the skill by name alone. The agent asks about **the effect and action, video settings and image tools or models**, shows the reference and available options, then confirms the title and revision. You can specify MCP, another skill or no image generation. To review the motion first, add “Show me the skeleton storyboard and wait for approval before rendering.”
+Or invoke the skill by name alone. The agent asks about **the effect and action, video settings, image tools or models, and who will handle music**, shows the reference and available options, then confirms the title and revision. You can specify MCP, another skill or no image generation. To review the motion first, add “Show me the skeleton storyboard and wait for approval before rendering.”
 
 ## Choosing a format and soundtrack
 
 For motion illusions on mobile feeds such as X (Twitter, x.com), Douyin, TikTok and Xiaohongshu, we recommend a **1:1** square frame. Even on desktop, X limits the width of the reading column. A square frame gives the running animal more room at that width. For a primarily desktop audience, such as viewers on Bilibili (bilibili.com), we recommend **16:9** landscape.
 
-Choose music separately. The agent can compose and mix the soundtrack, or deliver video only so you can select and add your own music.
+If the agent composes the music, listen to the full standalone tracks first. The agent adds each track to its video only after you approve that take. You can also request video without audio and add your own music.
 
-Listen to the AAC references · [Running dog](examples/vanishing-dog-square-v1.aac) · [Galloping horse](examples/vanishing-gallop-square-v1.aac)
+AAC · [Running dog](examples/vanishing-dog-square-v1.aac) · [Galloping horse](examples/vanishing-gallop-square-v1.aac) · [Music guide](skills/optical-illusion-video-en/references/bgm.md)
 
-The tracks share the workspace’s `examples/` folder with the MP4. For agent-produced music or a preview, use `--asset bgm` under the [example download policy](skills/optical-illusion-video-en/examples/running-dog.md). Skip this step if you handle music yourself. Reference IDs are independent of movie revisions.
+Use `--asset bgm` to prepare both AAC tracks under the [example download policy](skills/optical-illusion-video-en/examples/running-dog.md). Add `--with-audio` to preflight to check the AAC encoder for agent-produced music. Skip this step if you handle music yourself. Reference IDs are independent of movie revisions.
 
 Choose upbeat background music (BGM) with a clear beat. Guitar syncopation, a springy bass line or a change in drum intensity can all create a groove. Compare the [listening notes](skills/optical-illusion-video-en/references/bgm.md), match accents to footfalls and keep the rhythm steady across the loop.
 
@@ -88,4 +88,6 @@ output/
 
 ## License
 
-Released under the [MIT License](LICENSE) by [shines77](mailto:gz_shines@msn.com).
+Code and documentation by [shines77](mailto:gz_shines@msn.com) are available under the [MIT License](LICENSE). The two AAC files use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The original rights holder reserves all rights to the reference MP4. This project grants no additional license for it.
+
+[Media terms](examples/README.md) · [Changelog](CHANGELOG.md)

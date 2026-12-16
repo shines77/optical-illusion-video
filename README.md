@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | 简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
 
@@ -37,17 +37,17 @@ $optical-illusion-video
 一句话要求：帮我制作一个宽高比 1:1、分辨率 1080x1080、60 帧/秒、时长 15 秒的 MP4 视频，画面是一匹奔跑中的马。
 ```
 
-也可以只发送技能名。Agent 会询问**动画效果和要求、视频规格、ImageGen 工具和模型**，展示参考片和可用选项，再确认作品名与版本。可指定 MCP、其他技能或选择不生图。要先审动作，可在请求中加上“先给我骨骼分镜，确认后再渲染”。
+也可以只发送技能名。Agent 会询问**动画效果和要求、视频规格、ImageGen 工具和模型、配乐制作方式**，展示参考片和可用选项，再确认作品名与版本。可指定 MCP、其他技能或选择不生图。要先审动作，可在请求中加上“先给我骨骼分镜，确认后再渲染”。
 
 ## 发布画幅与配乐
 
 在 X（Twitter，x.com）、抖音、TikTok 和小红书等以手机浏览为主的平台发布这类视频时，推荐 **1:1** 方形画面。即使在电脑上，X 的阅读栏宽度也有限，方形画面能让奔跑的主体显示得更大。主要面向电脑端观看时，例如在哔哩哔哩（bilibili.com）发布，推荐 **16:9** 横屏。
 
-配乐方式可单独选择。可以让 Agent 生成音乐并合成到视频中，也可以只生成视频，由你自行选曲和合成。
+选择由 Agent 配乐时，先收到独立的完整音频。每首试听确认后，Agent 才将选定的音轨合成到视频中。也可以只生成无音轨视频，由你自行配乐。
 
-试听参考（AAC） · [奔狗](examples/vanishing-dog-square-v1.aac) · [奔马](examples/vanishing-gallop-square-v1.aac)
+AAC · [奔狗](examples/vanishing-dog-square-v1.aac) · [奔马](examples/vanishing-gallop-square-v1.aac) · [配乐指南](skills/optical-illusion-video/references/bgm.md)
 
-两首示例与 MP4 共用工作区 `examples/`。选择 Agent 配乐或想试听时，按[示例下载策略](skills/optical-illusion-video/examples/running-dog.md)用 `--asset bgm` 准备两首 AAC。用户自行配乐时可跳过。参考文件的 v1 编号独立于成片版本。
+按[示例下载策略](skills/optical-illusion-video/examples/running-dog.md)用 `--asset bgm` 准备两首 AAC。由 Agent 配乐时预检加 `--with-audio`，检查 AAC 编码器。自行配乐可跳过。示例 v1 编号与成片版本独立。
 
 建议选择欢快、节奏鲜明的背景音乐（BGM）。吉他切分、弹跳的贝斯或鼓组的收放都能带出律动。可对照[配乐指南](skills/optical-illusion-video/references/bgm.md)听两首参考的差异，让重拍呼应落脚动作，循环时保持节拍连贯。
 
@@ -94,4 +94,6 @@ output/
 
 ## 开源协议
 
-本项目采用 [MIT 许可证](LICENSE)。作者为 [shines77](mailto:gz_shines@msn.com)。
+代码与文档由 [shines77](mailto:gz_shines@msn.com) 按 [MIT 许可证](LICENSE)发布。两首 AAC 采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。参考 MP4 由原权利人保留权利，本项目未另行授权。
+
+[示例媒体许可](examples/README.md) · [更新日志](CHANGELOG.md)

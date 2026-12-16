@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | Ελληνικά | [العربية](README.ar.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
 
@@ -31,13 +31,17 @@ $optical-illusion-video-en
 Δημιούργησε ένα βίντεο MP4 διάρκειας 15 δευτερολέπτων με ένα άλογο που καλπάζει, σε αναλογία 1:1 (1080x1080) με 60 καρέ ανά δευτερόλεπτο.
 ```
 
-Μπορείτε επίσης να δώσετε μόνο το όνομα της δεξιότητας. Ο πράκτορας ρωτά για **το εφέ και την κίνηση, τις ρυθμίσεις βίντεο και τα εργαλεία δημιουργίας εικόνων**, παρουσιάζει το αρχικό βίντεο και τις επιλογές και επιβεβαιώνει τον τίτλο και την έκδοση. Μπορείτε να επιλέξετε MCP, άλλη δεξιότητα ή να παραλείψετε τη δημιουργία εικόνων. Για έλεγχο προσθέστε «Δείξε μου πρώτα τις στάσεις του σκελετού και περίμενε την έγκρισή μου πριν από την απόδοση».
+Μπορείτε επίσης να δώσετε μόνο το όνομα της δεξιότητας. Ο πράκτορας ρωτά για **το εφέ και την κίνηση, τις ρυθμίσεις βίντεο, τα εργαλεία δημιουργίας εικόνων και την επιλογή μουσικής**, παρουσιάζει το αρχικό βίντεο και τις επιλογές και επιβεβαιώνει τον τίτλο και την έκδοση. Μπορείτε να επιλέξετε MCP, άλλη δεξιότητα ή να παραλείψετε τη δημιουργία εικόνων. Για έλεγχο προσθέστε «Δείξε μου πρώτα τις στάσεις του σκελετού και περίμενε την έγκρισή μου πριν από την απόδοση».
 
 ## Αναλογία εικόνας και μουσική για δημοσίευση
 
 Για τέτοιες ψευδαισθήσεις στη ροή του κινητού σε πλατφόρμες όπως το X (Twitter, x.com), το Douyin, το TikTok και το Xiaohongshu, προτείνουμε τετράγωνο κάδρο **1:1**. Ακόμη και στον υπολογιστή, το πλάτος της στήλης ανάγνωσης στο X είναι περιορισμένο, οπότε το ζώο φαίνεται μεγαλύτερο σε τετράγωνο κάδρο. Αν το κοινό σας βλέπει τα βίντεο κυρίως σε υπολογιστή, για παράδειγμα στο Bilibili (bilibili.com), προτείνουμε οριζόντιο κάδρο **16:9**.
 
-Επιλέξτε ξεχωριστά πώς θα προστεθεί η μουσική. Ο βοηθός μπορεί να συνθέσει τη μουσική και να την ενσωματώσει στο βίντεο ή να σας δώσει μόνο το βίντεο για να επιλέξετε και να προσθέσετε τη μουσική εσείς.
+Αν ο πράκτορας συνθέσει τη μουσική, θα ακούσετε πρώτα κάθε κομμάτι ολόκληρο. Θα το προσθέσει στο βίντεο μόνο αφού το εγκρίνετε. Μπορείτε επίσης να ζητήσετε βίντεο χωρίς ήχο και να προσθέσετε δική σας μουσική.
+
+AAC · [Σκύλος που τρέχει](examples/vanishing-dog-square-v1.aac) · [Άλογο που καλπάζει](examples/vanishing-gallop-square-v1.aac) · [Οδηγός μουσικής](skills/optical-illusion-video-en/references/bgm.md)
+
+Χρησιμοποιήστε το `--asset bgm` για τα δύο αρχεία AAC σύμφωνα με τις [οδηγίες λήψης](skills/optical-illusion-video-en/examples/running-dog.md). Αν τη μουσική αναλάβει ο πράκτορας, προσθέστε το `--with-audio` στον αρχικό έλεγχο για να ελέγξετε τον κωδικοποιητή AAC. Η ένδειξη v1 των δειγμάτων είναι ανεξάρτητη από την έκδοση του βίντεο.
 
 Επιλέξτε χαρούμενη μουσική υπόκρουση (BGM) με έντονο ρυθμό. Συγχρονίστε τους δυνατούς χτύπους με τη στιγμή που τα πόδια ή οι οπλές αγγίζουν το έδαφος και διατηρήστε τον ρυθμό κατά την επανάληψη.
 
@@ -84,4 +88,6 @@ output/
 
 ## Άδεια χρήσης
 
-Έργο του [shines77](mailto:gz_shines@msn.com) με [άδεια MIT](LICENSE).
+Ο κώδικας και η τεκμηρίωση του [shines77](mailto:gz_shines@msn.com) διατίθενται με την [άδεια MIT](LICENSE). Τα δύο αρχεία AAC διατίθενται με την άδεια [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Ο αρχικός δικαιούχος διατηρεί όλα τα δικαιώματα στο βίντεο αναφοράς MP4. Το έργο δεν χορηγεί πρόσθετη άδεια για αυτό.
+
+[Δικαιώματα πολυμέσων](examples/README.md) · [Ιστορικό αλλαγών](CHANGELOG.md)

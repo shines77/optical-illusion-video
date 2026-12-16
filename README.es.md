@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Français](README.fr.md) | Español | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
 
@@ -31,13 +31,17 @@ $optical-illusion-video-en
 Crea un vídeo MP4 de 15 segundos de un caballo al galope en formato 1:1 (1080x1080) a 60 fotogramas por segundo.
 ```
 
-También puedes indicar solo el nombre de la habilidad. El agente pregunta por **el efecto y la acción, los ajustes del vídeo y las herramientas de generación de imágenes**, muestra la referencia y las opciones y confirma el título y la versión. Puedes usar MCP, otra habilidad o prescindir de imágenes generadas. Para revisar el movimiento, añade «Muéstrame el guion gráfico del esqueleto y espera mi aprobación antes de renderizar».
+También puedes indicar solo el nombre de la habilidad. El agente pregunta por **el efecto y la acción, los ajustes del vídeo, las herramientas de generación de imágenes y quién se encargará de la música**, muestra la referencia y las opciones y confirma el título y la versión. Puedes usar MCP, otra habilidad o prescindir de imágenes generadas. Para revisar el movimiento, añade «Muéstrame el guion gráfico del esqueleto y espera mi aprobación antes de renderizar».
 
 ## Formato y música para la publicación
 
 Para publicar estas ilusiones en plataformas que se consultan sobre todo desde el móvil, como X (Twitter, x.com), Douyin, TikTok y Xiaohongshu, recomendamos el formato cuadrado **1:1**. Incluso en el ordenador, X limita el ancho de la columna de lectura. Con el formato cuadrado, el animal se ve más grande. Si el público suele ver los vídeos en el ordenador, por ejemplo en Bilibili (bilibili.com), recomendamos el formato horizontal **16:9**.
 
-La música se elige por separado. El agente puede componerla e incorporarla al vídeo o entregarte solo el vídeo para que elijas y añadas la música por tu cuenta.
+Si el agente compone la música, primero podrás escuchar las pistas completas. El agente solo incorporará cada pista cuando la apruebes. También puedes pedir un vídeo sin audio y añadir tu propia música.
+
+AAC · [Perro corriendo](examples/vanishing-dog-square-v1.aac) · [Caballo al galope](examples/vanishing-gallop-square-v1.aac) · [Guía musical](skills/optical-illusion-video-en/references/bgm.md)
+
+Usa `--asset bgm` para obtener ambas pistas AAC según la [guía de descarga](skills/optical-illusion-video-en/examples/running-dog.md). Si el agente prepara la música, añade `--with-audio` a la comprobación previa para verificar el codificador AAC. El identificador v1 de los ejemplos es independiente de las versiones del vídeo.
 
 Elige música de fondo (BGM) alegre y con un ritmo marcado. Haz coincidir los tiempos fuertes con el contacto de las patas o los cascos con el suelo y mantén el ritmo al reiniciarse el bucle.
 
@@ -84,4 +88,6 @@ output/
 
 ## Licencia
 
-Proyecto de [shines77](mailto:gz_shines@msn.com) con [licencia MIT](LICENSE).
+El código y la documentación de [shines77](mailto:gz_shines@msn.com) se distribuyen bajo la [licencia MIT](LICENSE). Los dos archivos AAC usan [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). El titular original se reserva todos los derechos sobre el MP4 de referencia. El proyecto no concede ninguna licencia adicional sobre el vídeo.
+
+[Licencias de los medios](examples/README.md) · [Historial de cambios](CHANGELOG.md)

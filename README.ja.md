@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | 日本語 | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
 
@@ -31,13 +31,17 @@ $optical-illusion-video-en
 馬が疾走する様子を、画面比率 1:1、解像度 1080x1080、60 fps、15 秒の MP4 動画にしてください。
 ```
 
-スキル名だけでも呼び出せます。エージェントが**表現したい効果と動作、動画の仕様、画像生成ツールとモデル**を尋ね、参考動画と選択肢を示してから、作品名とバージョンを確認します。MCP、別のスキル、画像生成なしも選べます。先に動きを確認するには「骨格の絵コンテを見せて、承認後にレンダリングしてください」と付け加えます。
+スキル名だけでも呼び出せます。エージェントが**表現したい効果と動作、動画の仕様、画像生成ツールとモデル、BGM の制作方法**を尋ね、参考動画と選択肢を示してから、作品名とバージョンを確認します。MCP、別のスキル、画像生成なしも選べます。先に動きを確認するには「骨格の絵コンテを見せて、承認後にレンダリングしてください」と付け加えます。
 
 ## 投稿先に合わせた画面比率と音楽
 
 X（Twitter、x.com）、抖音（Douyin）、TikTok、小紅書（Xiaohongshu）などのスマートフォン向けフィードにこの種の錯視動画を投稿する場合は、正方形の **1:1** がおすすめです。X は PC でも投稿欄の幅が限られるため、正方形にすると走る動物をより大きく見せられます。哔哩哔哩（Bilibili、bilibili.com）などで PC からの視聴を主に想定する場合は、横長の **16:9** をおすすめします。
 
-BGM の制作方法は別に選べます。エージェントに作曲と動画への合成を任せるか、動画だけを受け取って自分で選曲し、音楽を付けるかを選んでください。
+エージェントに作曲を依頼すると、まず音源を最初から最後まで試聴できます。曲ごとに承認を得てから動画に追加します。音声トラックのない動画を受け取り、自分で音楽を付けることもできます。
+
+AAC · [走る犬](examples/vanishing-dog-square-v1.aac) · [疾走する馬](examples/vanishing-gallop-square-v1.aac) · [音楽制作ガイド](skills/optical-illusion-video-en/references/bgm.md)
+
+[ダウンロード手順](skills/optical-illusion-video-en/examples/running-dog.md)に従い、`--asset bgm` で AAC 音源を 2 曲取得します。エージェントが音楽を付ける場合は事前チェックに `--with-audio` を追加し、AAC エンコーダーを確認します。音源の v1 は動画のバージョンとは別の番号です。
 
 リズムのはっきりした軽快な BGM を選び、犬の足や馬のひづめが着地する瞬間に強拍を合わせます。ループのつなぎ目でも拍が途切れないようにします。
 
@@ -84,4 +88,6 @@ output/
 
 ## ライセンス
 
-[shines77](mailto:gz_shines@msn.com) によるプロジェクトです。[MIT ライセンス](LICENSE)を採用しています。
+[shines77](mailto:gz_shines@msn.com) が公開するコードとドキュメントには [MIT ライセンス](LICENSE)、2 曲の AAC 音源には [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) が適用されます。参考動画 MP4 の権利は原権利者に帰属し、本プロジェクトは追加の利用許諾を行いません。
+
+[メディアの利用条件](examples/README.md) · [変更履歴](CHANGELOG.md)

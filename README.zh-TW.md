@@ -1,6 +1,6 @@
 # Optical Illusion Video
 
-[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-videos-releases?label=release&color=111111)](https://github.com/shines77/optical-illusion-videos-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-videos?style=flat&color=111111)](https://github.com/shines77/optical-illusion-videos/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Release](https://img.shields.io/github/v/release/shines77/optical-illusion-video?label=release&color=111111)](https://github.com/shines77/optical-illusion-video/releases/latest) [![Stars](https://img.shields.io/github/stars/shines77/optical-illusion-video?style=flat&color=111111)](https://github.com/shines77/optical-illusion-video/stargazers)  [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 
 | [简体中文](README.md) | 繁體中文 | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [العربية](README.ar.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) |
 
@@ -31,13 +31,17 @@ $optical-illusion-video
 幫我製作一支寬高比 1:1、解析度 1080x1080、每秒 60 格、長度 15 秒的 MP4 影片，主角是一匹奔跑的馬。
 ```
 
-也可以只輸入技能名稱。代理會詢問**動畫效果與需求、影片規格、生圖工具與模型**，展示參考影片和選項，再確認作品名稱與版本。可指定 MCP、其他技能或不生圖。想先看動作，可加上「請先提供骨骼分鏡，等我確認再算圖」。
+也可以只輸入技能名稱。代理會詢問**動畫效果與需求、影片規格、生圖工具與模型、配樂方式**，展示參考影片和選項，再確認作品名稱與版本。可指定 MCP、其他技能或不生圖。想先看動作，可加上「請先提供骨骼分鏡，等我確認再算圖」。
 
 ## 發布比例與配樂
 
 在 X（Twitter，x.com）、抖音、TikTok 和小紅書等以手機瀏覽為主的平台發布這類影片時，建議採用 **1:1** 方形畫面。即使在電腦上，X 的閱讀欄寬度也有限，方形畫面能讓奔跑的主體顯得更大。若觀眾主要用電腦觀看，例如在嗶哩嗶哩（bilibili.com）發布，建議採用 **16:9** 橫式畫面。
 
-配樂方式可另外選擇。可以請代理產生音樂並合成到影片中，也可以只製作影片，由你自行選曲與合成。
+若由代理配樂，會先提供完整音檔供你試聽。逐首確認後，代理才會將選定的音軌加入影片。也可以只製作無音軌影片，由你自行配樂。
+
+AAC · [奔狗](examples/vanishing-dog-square-v1.aac) · [奔馬](examples/vanishing-gallop-square-v1.aac) · [配樂指南](skills/optical-illusion-video/references/bgm.md)
+
+依照[範例下載方式](skills/optical-illusion-video/examples/running-dog.md)使用 `--asset bgm` 取得兩首 AAC。由代理配樂時，預檢加上 `--with-audio` 檢查 AAC 編碼器。自行配樂可略過。範例的 v1 編號與影片版本無關。
 
 建議搭配輕快、節奏鮮明的背景音樂（BGM）。讓重拍呼應狗掌或馬蹄落地的瞬間，循環播放時也要保持節拍連貫。
 
@@ -84,4 +88,6 @@ output/
 
 ## 授權條款
 
-本專案採用 [MIT 授權條款](LICENSE)。作者為 [shines77](mailto:gz_shines@msn.com)。
+程式碼與文件由 [shines77](mailto:gz_shines@msn.com) 依 [MIT 授權條款](LICENSE)發布。兩首 AAC 採用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。參考 MP4 的權利由原權利人保留，本專案未另行授權。
+
+[範例媒體授權](examples/README.md) · [更新紀錄](CHANGELOG.md)
