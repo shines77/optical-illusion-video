@@ -28,7 +28,9 @@ class ReferenceTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.workspace = Path(temp.name)
-        self.path = self.workspace / "examples" / ref.NAME
+        # Keep the original input, but expect the resolved destination even
+        # when Windows supplies an 8.3 alias such as RUNNER~1 in TEMP.
+        self.path = self.workspace.resolve() / "examples" / ref.NAME
         self.data = (ROOT / "examples" / ref.NAME).read_bytes()
         self.replies = []
         self.requests = []
@@ -318,6 +320,17 @@ class ReferenceTest(unittest.TestCase):
         self.assertIn("Unexpected", result["errors"]["github.com"])
         self.assertIn("curl exit 28", result["errors"]["gitee.com"])
         self.assertFalse(list(self.path.parent.iterdir()))
+
+    def test_manual_path_uses_resolved_workspace(self):
+        # Exercise an alias on hosts where Windows short names are unavailable.
+        self.path.parent.mkdir()
+        self.path.write_bytes(b"local copy")
+        alias = self.workspace / "examples" / ".."
+        result = ref.ensure(alias, "en")
+        self.assertEqual(result["status"], "manual")
+        self.assertEqual(result["path"], str(self.path))
+        self.assertIn(str(self.path), result["instruction"])
+        self.assertEqual(self.path.read_bytes(), b"local copy")
 
     def test_manual_and_conflict(self):
         self.replies = [reply(self.data + b"x"), reply(bytes(len(self.data))), reply(status=500)]
